@@ -12,7 +12,7 @@ My portfolio is a small game. The letters of the headline are windows onto my wo
 
 **What I did.** I started with three directions: the work shown big, an app, and a game menu. I picked the opening of the first and the inside of the third, and the full stop ties them together. A pixel picture from my own game comes up inside a circle while the page loads. The circle drops into place as the full stop, and pressing start takes you through it. Each project arrives in black and white pixels, then turns into moving color. Filter keys show only sites, apps, games or design, and you can hold down more than one.
 
-**The result.** Eight projects on one page, all of them moving. On a phone it needs 0.6 MB before you can press start. It works by touch, mouse and keyboard, and it stays still for people who ask their device for less motion.
+**The result.** Eight projects on one page, all of them moving. On a phone it needs 0.7 MB before you can press start. It works by touch, mouse and keyboard, and it stays still for people who ask their device for less motion.
 
 Designed and tested by me, built with AI.
 
