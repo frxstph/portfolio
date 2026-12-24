@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games, Patrick Sandoval</title>
+<meta name="description" content="Up To Code, a dungeon game played by typing Java, and Up To Fate, a PSP-style action RPG. Both built in Godot and C# by Patrick Sandoval.">
+<meta property="og:title" content="Games, Patrick Sandoval">
+<meta property="og:description" content="Up To Code and Up To Fate, two games built in Godot and C#.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://frxstph.github.io/portfolio/games.html">
+<meta property="og:image" content="https://frxstph.github.io/portfolio/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3EPS%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<style>.contact h2{margin-top:0}.game-shots .tile-btn{width:100%}</style>
+</head>
+<body id="top">
+
+<header class="band grid wrap">
+  <div><a class="wordmark" href="index.html">Patrick Sandoval</a><span class="role">Websites, apps and automations</span></div>
+  <div><nav class="nav" aria-label="Main"><a href="index.html">All work</a><a href="#game">Up To Code</a><a href="#fate">Up To Fate</a><a href="design.html">Design</a></nav></div>
+  <div class="reach"><a class="btn" href="mailto:patrickangelosandoval@gmail.com?subject=Project%20or%20role%20for%20you">Email me</a></div>
+</header>
+
+<main>
+<section class="hero-head grid wrap" aria-labelledby="h1">
+  <h1 class="display rv" id="h1">Two games in Godot</h1>
+  <p class="hero-sub rv" style="--d:120ms">One teaches Java, one is an old-school action RPG. I build both in C#.</p>
+</section>
+
+<section class="game" id="game" aria-labelledby="game-h">
+  <div class="game-head grid wrap">
+    <h2 id="game-h" class="rv">Up To Code</h2>
+    <p class="rv" style="--d:90ms">My college capstone: a dungeon where the only controls are real Java code. A team of four made it, and I built the game.</p>
+  </div>
+  <div class="grid wrap">
+    <figure class="game-main rv">
+      <video src="img/game/up-to-code-gameplay.mp4" poster="img/game/gameplay-poster.webp" width="1280" height="720" muted loop playsinline autoplay preload="none" aria-label="Up To Code gameplay: a Java program sweeps a chamber row by row and the Slayer fights each monster with the right verb"></video>
+      <figcaption><b>Gameplay</b>Nested for loops and a switch sweep the chamber and pick the right attack for each monster.</figcaption>
+    </figure>
+    <div class="game-side">
+      <figure class="rv" style="--d:120ms">
+        <video src="img/game/up-to-code-autocomplete.mp4" poster="img/game/autocomplete-poster.webp" width="620" height="630" muted loop playsinline autoplay preload="none" aria-label="The in-game editor completing an if statement and expanding a switch template"></video>
+        <figcaption><b>The editor</b>Predictive text, and Tab templates like fight that write a whole switch.</figcaption>
+      </figure>
+      <ul class="game-facts rv" style="--d:200ms">
+        <li>Six units of first-semester Java, from println to method overloading.</li>
+        <li>Four monsters, four verbs: kill, pierce, smash and cast.</li>
+        <li>Its own Java interpreter, tech tree, lessons and guided tours.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="game-shots grid wrap">
+    <figure class="rv"><button class="tile-btn" type="button" data-n="73"><img src="img/game/00_title.webp" width="1280" height="720" alt="Up To Code title screen with pixel-art dungeon hall and menu" loading="lazy" decoding="async"></button><figcaption><b>Title screen</b></figcaption></figure>
+    <figure class="rv"><button class="tile-btn" type="button" data-n="74"><img src="img/game/03_tech_tree.webp" width="1280" height="720" alt="Up To Code tech tree showing owned and affordable Java concept nodes" loading="lazy" decoding="async"></button><figcaption><b>Tech tree of Java concepts</b></figcaption></figure>
+    <figure class="rv"><button class="tile-btn" type="button" data-n="75"><img src="img/game/04_lesson.webp" width="1280" height="720" alt="Up To Code lesson on if, else and switch with code examples" loading="lazy" decoding="async"></button><figcaption><b>A lesson card: selection</b></figcaption></figure>
+  </div>
+
+  <div class="fate grid wrap" id="fate">
+    <div class="fate-text">
+      <h2 class="rv">Up To Fate</h2>
+      <p class="fate-lead rv" style="--d:90ms">A PSP-era 3D action RPG I’m building. Hunt beasts, forge their hides into gear, break the Ironhide wall.</p>
+      <ul class="game-facts rv" style="--d:160ms">
+        <li>7 jobs, 178 items and 16 monsters, all defined in JSON data.</li>
+        <li>Game rules live in a plain C# core with xUnit tests, apart from Godot.</li>
+        <li>Monster Hunter style crafting, upgrade trees and job mastery.</li>
+      </ul>
+    </div>
+    <figure class="fate-main rv" style="--d:120ms">
+      <video src="img/game/up-to-fate-gameplay.mp4" poster="img/game/fate-poster.webp" width="1280" height="720" muted loop playsinline autoplay preload="none" aria-label="Up To Fate gameplay: the Swordsman crosses the bridge into Greenwood Meadow and fights slimes"></video>
+      <figcaption><b>Gameplay</b>Out of Greenwood Village, over the bridge and into the slimes of the meadow.</figcaption>
+    </figure>
+  </div>
+  <div class="game-shots fate-shots grid wrap">
+    <figure class="rv"><button class="tile-btn" type="button" data-n="76"><img src="img/game/fate_00_title.webp" width="1280" height="720" alt="Up To Fate title screen: a knight by a campfire at sunset" loading="lazy" decoding="async"></button><figcaption><b>Title screen</b></figcaption></figure>
+    <figure class="rv"><button class="tile-btn" type="button" data-n="77"><img src="img/game/fate_01_town.webp" width="1280" height="720" alt="Up To Fate isometric village plaza with fountain, market stalls and townsfolk" loading="lazy" decoding="async"></button><figcaption><b>Greenwood Village</b></figcaption></figure>
+    <figure class="rv"><button class="tile-btn" type="button" data-n="78"><img src="img/game/fate_04_gear.webp" width="1280" height="720" alt="Up To Fate gear menu showing the Swordsman in the Wolf set" loading="lazy" decoding="async"></button><figcaption><b>Gear: the full Wolf set</b></figcaption></figure>
+    <figure class="rv"><button class="tile-btn" type="button" data-n="79"><img src="img/game/fate_05_mastery.webp" width="1280" height="720" alt="Up To Fate mastery tree for the Swordsman job" loading="lazy" decoding="async"></button><figcaption><b>Swordsman mastery tree</b></figcaption></figure>
+  </div>
+  <p class="wrap fate-credit">Up To Fate art: Quaternius (CC0) and Synty POLYGON asset packs.</p>
+</section>
+</main>
+
+<section class="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Need something built?</h2>
+    <div class="cells">
+      <button class="cell" type="button" id="copy-mail" data-mail="patrickangelosandoval@gmail.com"><span id="copy-label" aria-live="polite">Copy patrickangelosandoval<wbr>@gmail.com</span></button>
+      <a class="cell" href="https://linkedin.com/in/patrick-sandoval-8133aa132">LinkedIn</a>
+      <a class="cell go" href="mailto:patrickangelosandoval@gmail.com?subject=Project%20or%20role%20for%20you">Email me</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <p class="foot-name" aria-hidden="true">Patrick Sandoval</p>
+  <div class="foot-row">
+    <p>© 2026 Patrick Sandoval.</p>
+    <nav aria-label="Elsewhere"><a href="https://github.com/frxstph" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/patrick-sandoval-8133aa132" target="_blank" rel="noopener">LinkedIn</a><a href="#top">Back to top</a></nav>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Full-size view">
+  <button class="lb-btn lb-close" type="button" data-close>Close</button>
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-bar"><p class="lb-cap" id="lb-cap"></p><button class="lb-btn" type="button" data-step="-1">Previous</button><button class="lb-btn" type="button" data-step="1">Next</button></div>
+</dialog>
+
+<script>
+(function(){
+  var doc=document.documentElement; doc.classList.add('js');
+  var FR=[{"src": "img/work/f/i007.webp", "w": 1024, "h": 1024, "cap": "123Rio, app icon"}, {"src": "img/work/f/i025.webp", "w": 1020, "h": 300, "cap": "123Rio, carousel banner, animated"}, {"src": "img/work/f/i010.webp", "w": 710, "h": 320, "cap": "123Rio, promo-list card"}, {"src": "img/work/f/i018.webp", "w": 920, "h": 720, "cap": "123Rio, pop-up, animated"}, {"src": "img/work/f/i028.webp", "w": 1440, "h": 996, "cap": "123Rio, phone guide"}, {"src": "img/work/f/i048.webp", "w": 1024, "h": 1024, "cap": "567Rio, app icon"}, {"src": "img/work/f/i053.webp", "w": 1020, "h": 300, "cap": "567Rio, carousel banner, animated"}, {"src": "img/work/f/i050.webp", "w": 710, "h": 320, "cap": "567Rio, promo-list card"}, {"src": "img/work/f/i052.webp", "w": 920, "h": 720, "cap": "567Rio, pop-up, animated"}, {"src": "img/work/f/i054.webp", "w": 1440, "h": 996, "cap": "567Rio, phone guide"}, {"src": "img/work/f/i000.webp", "w": 1024, "h": 1024, "cap": "11Rio, app icon"}, {"src": "img/work/f/i005.webp", "w": 1020, "h": 300, "cap": "11Rio, carousel banner, animated"}, {"src": "img/work/f/i001.webp", "w": 710, "h": 320, "cap": "11Rio, promo-list card"}, {"src": "img/work/f/i004.webp", "w": 920, "h": 720, "cap": "11Rio, pop-up, animated"}, {"src": "img/work/f/i006.webp", "w": 1440, "h": 996, "cap": "11Rio, phone guide"}, {"src": "img/work/f/i056.webp", "w": 1024, "h": 1024, "cap": "7FA.com, app icon"}, {"src": "img/work/f/i060.webp", "w": 1020, "h": 300, "cap": "7FA.com, carousel banner"}, {"src": "img/work/f/i059.webp", "w": 710, "h": 320, "cap": "7FA.com, promo-list card"}, {"src": "img/work/f/i062.webp", "w": 920, "h": 720, "cap": "7FA.com, pop-up, animated"}, {"src": "img/work/f/i063.webp", "w": 1440, "h": 996, "cap": "7FA.com, phone guide, animated"}, {"src": "img/work/f/i079.webp", "w": 1024, "h": 1024, "cap": "A66BET, app icon"}, {"src": "img/work/f/i084.webp", "w": 1500, "h": 300, "cap": "A66BET, banner"}, {"src": "img/work/f/i082.webp", "w": 1020, "h": 300, "cap": "A66BET, carousel banner, animated"}, {"src": "img/work/f/i083.webp", "w": 920, "h": 720, "cap": "A66BET, pop-up, animated"}, {"src": "img/work/f/i085.webp", "w": 1440, "h": 996, "cap": "A66BET, phone guide, animated"}, {"src": "img/work/f/i086.webp", "w": 1024, "h": 1024, "cap": "bb8bet, app icon"}, {"src": "img/work/f/i090.webp", "w": 1020, "h": 300, "cap": "bb8bet, carousel banner, animated"}, {"src": "img/work/f/i087.webp", "w": 710, "h": 320, "cap": "bb8bet, promo-list card"}, {"src": "img/work/f/i091.webp", "w": 920, "h": 720, "cap": "bb8bet, pop-up, animated"}, {"src": "img/work/f/i092.webp", "w": 1440, "h": 996, "cap": "bb8bet, phone guide, animated"}, {"src": "img/work/f/i041.webp", "w": 1024, "h": 1024, "cap": "4bbet, app icon"}, {"src": "img/work/f/i047.webp", "w": 1020, "h": 300, "cap": "4bbet, carousel banner"}, {"src": "img/work/f/i043.webp", "w": 710, "h": 320, "cap": "4bbet, promo-list card"}, {"src": "img/work/f/i046.webp", "w": 920, "h": 720, "cap": "4bbet, pop-up, animated"}, {"src": "img/work/f/i042.webp", "w": 1125, "h": 2436, "cap": "4bbet, splash screen"}, {"src": "img/work/f/i064.webp", "w": 1024, "h": 1024, "cap": "83ll.com, app icon"}, {"src": "img/work/f/i068.webp", "w": 1020, "h": 300, "cap": "83ll.com, carousel banner, animated"}, {"src": "img/work/f/i066.webp", "w": 710, "h": 320, "cap": "83ll.com, promo-list card"}, {"src": "img/work/f/i069.webp", "w": 920, "h": 720, "cap": "83ll.com, pop-up, animated"}, {"src": "img/work/f/i070.webp", "w": 1440, "h": 996, "cap": "83ll.com, phone guide, animated"}, {"src": "img/work/f/i034.webp", "w": 1024, "h": 1024, "cap": "365xv.com, app icon"}, {"src": "img/work/f/i038.webp", "w": 1020, "h": 300, "cap": "365xv.com, carousel banner"}, {"src": "img/work/f/i036.webp", "w": 710, "h": 320, "cap": "365xv.com, promo-list card"}, {"src": "img/work/f/i040.webp", "w": 920, "h": 720, "cap": "365xv.com, pop-up, animated"}, {"src": "img/work/f/i039.webp", "w": 1440, "h": 996, "cap": "365xv.com, phone guide, animated"}, {"src": "img/work/f/i077.webp", "w": 1024, "h": 1024, "cap": "KKKRIO, app icon"}, {"src": "img/work/f/i071.webp", "w": 1280, "h": 375, "cap": "KKKRIO, carousel banner"}, {"src": "img/work/f/i072.webp", "w": 1280, "h": 375, "cap": "KKKRIO, carousel banner"}, {"src": "img/work/f/i075.webp", "w": 520, "h": 234, "cap": "KKKRIO, promo-list card"}, {"src": "img/work/f/i076.webp", "w": 798, "h": 627, "cap": "KKKRIO, floating pop-up"}, {"src": "img/work/f/i025.webp", "w": 1020, "h": 300, "cap": "123Rio: Os membros VIP, carousel"}, {"src": "img/work/f/i024.webp", "w": 1020, "h": 300, "cap": "123Rio: Convide alguém, carousel"}, {"src": "img/work/f/i018.webp", "w": 920, "h": 720, "cap": "123Rio: Bônus de 100%, pop-up"}, {"src": "img/work/f/i012.webp", "w": 710, "h": 320, "cap": "123Rio: Os membros VIP, promo card"}, {"src": "img/work/f/i028.webp", "w": 1440, "h": 996, "cap": "123Rio: Missões, phone guide"}, {"src": "img/work/f/i016.webp", "w": 920, "h": 720, "cap": "123Rio: Convide 1 pessoa, pop-up"}, {"src": "img/work/f/i014.webp", "w": 710, "h": 320, "cap": "123Rio: Primeiro depósito, promo card"}, {"src": "img/work/f/i030.webp", "w": 1440, "h": 385, "cap": "123Rio: Junte-se Telegram, channel banner"}, {"src": "img/work/f/i020.webp", "w": 920, "h": 720, "cap": "123Rio: Os membros VIP, ad"}, {"src": "img/work/f/i008.webp", "w": 710, "h": 320, "cap": "123Rio: Ofertas triplas, promo card"}, {"src": "img/work/f/i021.webp", "w": 920, "h": 720, "cap": "123Rio: Baixe o app, ad with QR"}, {"src": "img/work/f/i023.webp", "w": 1020, "h": 300, "cap": "123Rio: 12 vezes ao dia, carousel"}, {"src": "img/work/f/i007.webp", "w": 1024, "h": 1024, "cap": "123Rio: App icon"}, {"src": "img/work/f/i015.webp", "w": 710, "h": 320, "cap": "123Rio: Bônus grátis, promo card"}, {"src": "img/work/f/i017.webp", "w": 920, "h": 720, "cap": "123Rio: Convide seus amigos, pop-up"}, {"src": "img/work/f/i032.webp", "w": 1280, "h": 720, "cap": "123Rio: Convide alguém, share card"}, {"src": "img/work/f/i011.webp", "w": 710, "h": 320, "cap": "123Rio: Use o código, promo card"}, {"src": "img/work/f/i029.webp", "w": 1440, "h": 996, "cap": "123Rio: Telegram gift code, phone guide"}, {"src": "img/work/f/i022.webp", "w": 920, "h": 720, "cap": "123Rio: Fundo de previdência, ad"}, {"src": "img/work/f/i026.webp", "w": 1020, "h": 300, "cap": "123Rio: Parcerias, carousel"}, {"src": "img/work/f/i031.webp", "w": 1440, "h": 385, "cap": "123Rio: Junte-se WhatsApp, channel banner"}, {"src": "img/work/f/i033.webp", "w": 960, "h": 224, "cap": "123Rio: Convide uma pessoa, share banner"}, {"src": "img/work/f/i019.webp", "w": 920, "h": 720, "cap": "123Rio: 12 vezes ao dia, ad"}, {"src": "img/game/00_title.webp", "w": 1280, "h": 720, "cap": "Up To Code: Title screen"}, {"src": "img/game/03_tech_tree.webp", "w": 1280, "h": 720, "cap": "Up To Code: Tech tree of Java concepts"}, {"src": "img/game/04_lesson.webp", "w": 1280, "h": 720, "cap": "Up To Code: A lesson card: selection"}, {"src": "img/game/fate_00_title.webp", "w": 1280, "h": 720, "cap": "Up To Fate: Title screen"}, {"src": "img/game/fate_01_town.webp", "w": 1280, "h": 720, "cap": "Up To Fate: Greenwood Village"}, {"src": "img/game/fate_04_gear.webp", "w": 1280, "h": 720, "cap": "Up To Fate: Gear: the full Wolf set"}, {"src": "img/game/fate_05_mastery.webp", "w": 1280, "h": 720, "cap": "Up To Fate: Swordsman mastery tree"}];
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* sheet frames: entrance stagger */
+  document.querySelectorAll('.run').forEach(function(run,ri){
+    run.querySelectorAll('.fr').forEach(function(f,fi){f.classList.add('rv');f.style.setProperty('--d',(Math.min(ri,4)*70+fi*45)+'ms');});
+  });
+
+  /* reveals */
+  var els=document.querySelectorAll('.rv, .shutter');
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('is-in');io.unobserve(en.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:0.12});
+    els.forEach(function(el){io.observe(el);});
+  } else { els.forEach(function(el){el.classList.add('is-in');}); }
+  setTimeout(function(){els.forEach(function(el){el.classList.add('is-in');});},2500);
+
+  /* videos: play only when visible */
+  var vids=document.querySelectorAll('video');
+  if(reduce){vids.forEach(function(v){v.removeAttribute('autoplay');v.pause();});}
+  else if('IntersectionObserver' in window){
+    var vo=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target; if(en.isIntersecting){v.preload='auto';var p=v.play(); if(p&&p.catch)p.catch(function(){});} else v.pause();});},{threshold:0.1});
+    vids.forEach(function(v){vo.observe(v);});
+  }
+
+  /* same promo, nine brands */
+  var lift=document.getElementById('lift'), liftImg=document.getElementById('lift-img'), liftBrand=document.getElementById('lift-brand');
+  document.querySelectorAll('.pick').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(b.classList.contains('is-on')) return;
+      document.querySelectorAll('.pick').forEach(function(o){o.classList.remove('is-on');o.setAttribute('aria-pressed','false');});
+      b.classList.add('is-on'); b.setAttribute('aria-pressed','true');
+      var brand=b.getAttribute('data-brand'), src=b.getAttribute('data-src');
+      var pre=new Image(); pre.onload=function(){
+        if(!reduce){lift.classList.add('swap');lift.classList.remove('is-in');}
+        liftImg.src=src; liftImg.alt=brand+' promo-list card: Primeira recarga, ganhe até R$ 1000'; liftBrand.textContent=brand;
+        if(!reduce){requestAnimationFrame(function(){requestAnimationFrame(function(){lift.classList.remove('swap');lift.classList.add('is-in');});});}
+      }; pre.src=src;
+    });
+  });
+
+  /* lightbox */
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap'), cur=0, opener=null;
+  function show(n){cur=(n+FR.length)%FR.length; var f=FR[cur]; lbImg.src=f.src; lbImg.width=f.w; lbImg.height=f.h; lbImg.alt=f.cap; lbCap.textContent=f.cap;}
+  document.addEventListener('click',function(ev){
+    var t=ev.target.closest('[data-n]'); if(!t) return;
+    if(typeof lb.showModal!=='function'){window.open(FR[+t.getAttribute('data-n')].src,'_blank');return;}
+    opener=t; show(+t.getAttribute('data-n')); lb.showModal();
+  });
+  lb.addEventListener('click',function(ev){
+    var s=ev.target.closest('[data-step]'); if(s){show(cur+(+s.getAttribute('data-step')));return;}
+    if(ev.target.closest('[data-close]')||ev.target===lb||ev.target.classList.contains('lb-stage')) lb.close();
+  });
+  lb.addEventListener('keydown',function(ev){if(ev.key==='ArrowRight')show(cur+1); if(ev.key==='ArrowLeft')show(cur-1);});
+  lb.addEventListener('close',function(){if(opener)opener.focus();});
+
+  /* copy email */
+  var cm=document.getElementById('copy-mail'), note=document.getElementById('copy-label'), label=note.innerHTML;
+  cm.addEventListener('click',function(){
+    var m=cm.getAttribute('data-mail');
+    function done(){note.textContent='Copied to clipboard';setTimeout(function(){note.innerHTML=label;},2400);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(done,function(){location.href='mailto:'+m;});}
+    else location.href='mailto:'+m;
+  });
+
+})();
+</script>
+</body>
+</html>
