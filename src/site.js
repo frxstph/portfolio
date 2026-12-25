@@ -969,7 +969,7 @@ class Site {
       setFacts(g.facts);
       say(g.t, '', g.more);
       setOpts(choices(g));
-      if (g.film) load(!wide && g.tall ? g.tpost : g.post);
+      if (g.film) load(files(g)[1]);
     };
     const choices = (g) => {
       const a = [];
@@ -1091,7 +1091,8 @@ class Site {
       toggle(i);
     };
     /* the demo. The screen grows over the words and the choices, and the text box rides down on its edge to tell the story.
-       A pauses, B goes back, left and right jump from scene to scene. On a laptop the screen fills the window */
+       A pauses, B goes back, left and right jump from scene to scene. On a laptop the screen fills the window, and the box
+       hangs on the middle of its lower edge */
     let demo = null,
       loop = 0,
       sk = 0;
@@ -1100,6 +1101,9 @@ class Site {
         r = el.getBoundingClientRect();
       return { left: r.left - s.left + 'px', top: r.top - s.top + 'px', width: r.width + 'px', height: r.height + 'px' };
     };
+    const files = (g) => g.film[wide ? 'l' : 'p'],
+      risen = { opacity: 1, transform: 'none' },
+      sunk = { opacity: 0, transform: 'translateY(22px)' };
     const glide = (el, a, b, ms, then) => {
       el.getAnimations().forEach((x) => x.cancel());
       if (calm) {
@@ -1109,7 +1113,7 @@ class Site {
       const m = el.animate([a, b], { duration: ms, easing: 'cubic-bezier(.22,1,.3,1)', fill: then ? 'forwards' : 'none' });
       if (then) m.onfinish = then;
     };
-    /* how big it can get: down to the d-pad on a phone, up to the row of keys on a laptop */
+    /* how big it can get: down to the d-pad on a phone, down to the row of keys on a laptop. The box hangs 31px below it */
     const room = () => {
       const s = stage.getBoundingClientRect();
       let l = 0,
@@ -1118,12 +1122,12 @@ class Site {
         low = Math.min(dpad.getBoundingClientRect().top - s.top - 14, t + (ww * 4) / 3 + 31),
         h = low - 31 - t;
       if (wide) {
-        const end = $('.keys').getBoundingClientRect().top - s.top - 20;
-        h = Math.min(end - 24, ((s.width - 72) * 9) / 16);
+        const space = $('.keys').getBoundingClientRect().top - s.top - 20 - 31 - 24;
+        h = Math.min(space, ((s.width - 72) * 9) / 16);
         ww = (h * 16) / 9;
         l = (s.width - ww) / 2;
-        t = 24 + (end - 24 - h) / 2;
-        low = end;
+        t = 24 + (space - h) / 2;
+        low = t + h + 31;
       }
       [
         ['--bl', l],
@@ -1138,7 +1142,8 @@ class Site {
       bA.setAttribute('aria-label', 'A, ' + t.toLowerCase());
     };
     const tell = (n) => {
-      const t = neat(demo.tale[n][1]);
+      const k = demo.tale[n],
+        t = neat((wide && k[2]) || k[1]);
       demo.n = n;
       line0.textContent = live.textContent = t;
       W.clearInterval(sk);
@@ -1160,7 +1165,6 @@ class Site {
       loop = W.requestAnimationFrame(follow);
       const k = demo.tale,
         t = film.currentTime;
-      if (!k) return;
       let n = 0;
       while (n < k.length - 1 && t >= k[n + 1][0] - 0.02) n += 1;
       if (n !== demo.n) tell(n);
@@ -1177,24 +1181,20 @@ class Site {
     };
     const play = () => {
       const g = L[at],
-        tall = !wide && g.tall,
         v0 = box4(view),
         b0 = box4(box);
       if (demo) return;
       clear();
-      demo = { tale: tall ? g.tale : null, n: -1, held: false, over: false, shut: false, had: opts.contains(D.activeElement) };
+      demo = { tale: g.tale, wide, n: -1, held: false, over: false, shut: false, had: opts.contains(D.activeElement) };
       if (demo.had) app.focus({ preventScroll: true });
       room();
-      film.poster = tall ? g.tpost : g.post;
-      film.src = tall ? g.tall : g.film;
+      [film.src, film.poster] = files(g);
       menu.classList.add('demo');
-      menu.classList.toggle('told', !!demo.tale);
       mv.textContent = 'Skip';
-      pips.innerHTML = (demo.tale || []).map(() => '<i></i>').join('');
-      if (demo.tale) {
-        tell(0);
-        glide(sub, b0, box4(sub), 440);
-      }
+      pips.innerHTML = g.tale.map(() => '<i></i>').join('');
+      tell(0);
+      if (wide) glide(sub, sunk, risen, 440);
+      else glide(sub, b0, box4(sub), 440);
       glide(view, v0, box4(view), 440);
       dissolve(film, () =>
         vids.filter(Boolean).forEach((v) => {
@@ -1227,14 +1227,9 @@ class Site {
     };
     const jump = (d) => {
       const k = demo.tale,
-        t = film.currentTime,
-        z = film.duration || 0;
-      let to = clamp(t + d * 5, 0, Math.max(0, z - 0.1));
-      if (k) {
-        const n = d < 0 && t - k[demo.n][0] > 1.2 ? demo.n : demo.n + d;
-        to = n >= k.length ? Math.max(0, z - 0.05) : k[Math.max(0, n)][0] + 0.01;
-      }
-      film.currentTime = to;
+        z = film.duration || 0,
+        n = d < 0 && film.currentTime - k[demo.n][0] > 1.2 ? demo.n : demo.n + d;
+      film.currentTime = n >= k.length ? Math.max(0, z - 0.05) : k[Math.max(0, n)][0] + 0.01;
       if (demo.over) roll();
       S.move();
       tick(7);
@@ -1243,8 +1238,7 @@ class Site {
       if (demo.shut) return;
       const had = demo.had,
         v1 = box4(view),
-        b1 = box4(sub),
-        ph = !!demo.tale;
+        b1 = box4(sub);
       demo.shut = true;
       film.pause();
       W.cancelAnimationFrame(loop);
@@ -1261,10 +1255,11 @@ class Site {
       const v0 = box4(view),
         b0 = box4(box);
       menu.classList.add('demo', 'shut');
-      if (ph) glide(sub, b1, b0, 300, () => {});
+      if (wide) glide(sub, risen, sunk, 160, () => {});
+      else glide(sub, b1, b0, 300, () => {});
       glide(view, v1, v0, 300, () => {
         still2();
-        menu.classList.remove('demo', 'told', 'shut');
+        menu.classList.remove('demo', 'shut');
         demo = null;
         film.style.visibility = 'hidden';
         film.removeAttribute('src');
@@ -1737,7 +1732,7 @@ class Site {
       if (mode === 'boot') seat();
       if (demo) {
         /* turned or resized while playing: a phone cut can't become a laptop one, so go back to the choices */
-        if (!!demo.tale === wide && L[at].tall) {
+        if (demo.wide !== wide) {
           demo.had = false;
           leave();
         } else room();

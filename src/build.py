@@ -68,12 +68,13 @@ def opening():
 def made(p): return ['Made with' if p['kind'] == 'Design' else 'Built with', ', '.join(k for k, _ in p['stack'])]
 
 def slots():
-    film = lambda p: dict(film=media(p['film'][0] + '.mp4'), post=media(p['film'][0] + '.webp'), len=p['film'][1], **tall(p)) if p['film'] else dict(film=None, post=None, len='')
-    tall = lambda p: dict(tall=media(p['tall'][0] + '.mp4'), tpost=media(p['tall'][0] + '.webp'), tale=p['tall'][1]) if p.get('tall') else {}
+    # a demo has two cuts of the same length, each with a cover: tall for phones, wide for laptops
+    cut = lambda p, k: [media(k + p['id'] + ext) for ext in ('.mp4', '.webp')]
+    demo = lambda p: dict(film=dict(p=cut(p, 'tall-'), l=cut(p, 'wide-')), len=p['demo'], tale=p['tale']) if p['demo'] else dict(film=None)
     # his slot has two pictures, the last slot one, and its black and white twin is small enough to go inside the page
     art = lambda e: dict(art=[media(n) for n in e['art']] + ([pixels(e['art'][0][:-4])] if len(e['art']) == 1 else [])) if e.get('art') else dict(w=pixels('view-' + e['id']))
     extra = lambda e: dict(dict(more='', facts=None, stack=None), **{k: v for k, v in e.items() if k not in ('label', 'art')}, go=None, film=None, **art(e))
-    a = [dict(id=p['id'], t=p['short'], k=p['facts'][0][1], one=p['line'], more=p['more'], stack=p['stack'], w='', facts=p['facts'], go=p['link'], **film(p)) for p in PROJECTS]
+    a = [dict(id=p['id'], t=p['short'], k=p['facts'][0][1], one=p['line'], more=p['more'], stack=p['stack'], w='', facts=p['facts'], go=p['link'], **demo(p)) for p in PROJECTS]
     return [extra(ME)] + a + [extra(e) for e in EXTRA]
 
 # what the loading screen waits for, with real file sizes in KB, so the bar tells the truth. The rest loads quietly afterwards

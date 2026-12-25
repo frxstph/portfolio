@@ -28,8 +28,10 @@ A new project with the id `cafe` also needs these files:
 | `media/cafe-l.mp4` and `.webp` | Laptop clip, 1440 × 810, and its first frame |
 | `media/tile-cafe.webp` | Color icon, 176 × 176 |
 | `src/pixels/tile-cafe.png` | The same icon in black and white, 44 × 44 |
-| `media/film-cafe.mp4` and `.webp` | The longer demo for laptops, 1920 × 1080, and its cover. Optional |
-| `media/tall-cafe.mp4` and `.webp` | The same demo for phones, 1080 × 1440, with no words in it. The page types the captions, so they go in `content.py`. Optional |
+| `media/tall-cafe.mp4` and `.webp` | The longer demo for phones, 1080 × 1440, and its cover. Optional |
+| `media/wide-cafe.mp4` and `.webp` | The same demo for laptops, 1920 × 1080, and its cover. It changes scene at the same seconds |
+
+The demos have no words in them. The page types the captions, so those go in `content.py`, each with the second it starts.
 
 When the resume changes, open `resume/` in Chrome, print it, and save it as a PDF over `resume/patrick-sandoval-resume.pdf`.
 

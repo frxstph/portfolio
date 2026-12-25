@@ -707,7 +707,7 @@ body {
   visibility: hidden;
   transition: visibility 0s 0.4s;
 }
-.app .menu.told .box {
+.app .menu.demo .box {
   visibility: hidden;
 }
 .app .menu.demo.shut .facts {
@@ -725,18 +725,18 @@ body {
   border: 2px solid #ffffff;
   box-shadow: 0 0 0 4px #000000;
   padding: 9px 14px 12px;
+  font-size: calc(15.5px * var(--type));
   overflow: hidden;
   pointer-events: none;
 }
-.app .menu.told .sub {
+.app .menu.demo .sub {
   display: block;
 }
-.app .menu.shut .sub > * {
+.app .stage:not(.wide) .menu.shut .sub > * {
   visibility: hidden;
 }
 .app .sub p {
   position: relative;
-  font-size: calc(15.5px * var(--type));
   line-height: 1.32;
 }
 .app .sub .full {
@@ -747,6 +747,15 @@ body {
   left: 0;
   right: 0;
   top: 0;
+}
+/* on a laptop it's as wide as its longest line, and stays that wide, so it doesn't jump about between scenes */
+.app .wide .sub {
+  --w: min(27em, var(--bw) - 48px);
+  left: calc(var(--bl) + (var(--bw) - var(--w)) / 2);
+  right: auto;
+  width: var(--w);
+  font-size: calc(max(18px, 1.25cqw) * var(--type));
+  padding: 11px 18px 14px;
 }
 .app .pips {
   display: grid;
@@ -1788,7 +1797,7 @@ class Site {
       keys,
       snap,
     } = this.kit();
-    const L = [{"more": "I freelance as a designer, and I build software while I finish my IT degree. Got an idea? Let’s collab and put it to work.", "facts": [["From", "Malolos, PH"], ["Graduating", "2027"], ["Open to", "Remote work"]], "stack": [["Canva, Figma", "design"], ["Astro, JavaScript", "websites"], ["Flutter, React", "apps"], ["Godot, C#", "games"], ["n8n", "automations"]], "id": "me", "t": "Hi, I’m Patrick", "k": "Player one", "one": "Pick a project, or open this slot to know more about me.", "go": null, "film": null, "art": ["media/me.webp", "media/me-room.png"]}, {"id": "fin", "t": "Finance Tracker", "k": "Android app", "one": "Accounting for your own money, without the accounting words.", "more": "Type a spend or snap the receipt. It tracks your cash, banks, bills and loans, and says what’s safe to spend. Works offline.", "stack": [["Flutter", "every screen"], ["Dart", "the code behind them"], ["SQLite", "keeps it all on the phone"], ["GitHub Actions", "builds each new version"]], "w": "", "facts": [["Kind", "Android app"], ["Version", "1.33"], ["Tests", "229"]], "go": ["See the code", "https://github.com/frxstph/finance-tracker"], "film": "media/film-finance.mp4", "post": "media/film-finance.webp", "len": "Watch the demo", "tall": "media/tall-fin.mp4", "tpost": "media/tall-fin.webp", "tale": [[0, "Type what you have in cash and banks."], [4.6, "It says what’s safe to spend each day."], [8, "Bills and salary take two taps each."], [13.2, "Pay off a loan and it celebrates."], [18, "See what each day adds up to."], [21.2, "Works offline, behind your own PIN."]]}, {"id": "blue", "t": "Blue Rocket", "k": "Website", "one": "A booking website for a coffee cart that serves weddings and events.", "more": "Pick a date, type how many guests, and it suggests a package with the price. The request lands in the owner’s Google Sheet.", "stack": [["Astro", "the page itself"], ["JavaScript", "the scroll and the form"], ["Google Apps Script", "fills in the Sheet"]], "w": "", "facts": [["Kind", "Website"], ["Status", "Live"], ["Made for", "A friend’s cart"]], "go": ["Open the site", "https://blue-rocket-site.vercel.app"], "film": "media/film-blue-rocket.mp4", "post": "media/film-blue-rocket.webp", "len": "Watch the demo", "tall": "media/tall-blue.mp4", "tpost": "media/tall-blue.webp", "tale": [[0, "A booking page for a coffee cart."], [3.4, "Every package shows its price."], [7.6, "Pick a date."], [10.1, "Type how many guests. It suggests a package."], [14.3, "Add the place, a name and a number."], [17.9, "Sent. The request lands in a Google Sheet."]]}, {"id": "fate", "t": "Up To Fate", "k": "Action RPG", "one": "An action RPG I’m making. Hunt monsters, craft gear, switch jobs.", "more": "The kind of RPG we played on handhelds after school, made for PC. 9 jobs, 262 items and 34 monsters so far.", "stack": [["Godot 4", "the game engine"], ["C#", "every rule of the game"], ["xUnit", "tests those rules"]], "w": "", "facts": [["Kind", "Action RPG"], ["Status", "Prototype"], ["Tests", "289"]], "go": null, "film": "media/film-up-to-fate.mp4", "post": "media/film-up-to-fate.webp", "len": "Watch it played", "tall": "media/tall-fate.mp4", "tpost": "media/tall-fate.webp", "tale": [[0, "Leave town and cross the bridge."], [3.6, "Greenwood Meadow, full of slimes."], [7.5, "Hunt them for parts."], [12.9, "Their parts make new gear at the smith."]]}, {"id": "code", "t": "Up To Code", "k": "Learning game", "one": "Write code, press play, and watch your hero fight exactly how you wrote it.", "more": "It teaches beginners a first semester of Java. My college capstone. Free for Windows.", "stack": [["Godot", "the game engine"], ["C#", "the game itself"]], "w": "", "facts": [["Kind", "Learning game"], ["Lessons", "6 units"], ["Weapon", "Real Java"]], "go": ["Get it on itch.io", "https://frxstph.itch.io/up-to-code"], "film": "media/film-up-to-code.mp4", "post": "media/film-up-to-code.webp", "len": "Watch it played", "tall": "media/tall-code.mp4", "tpost": "media/tall-code.webp", "tale": [[0, "You write the Java down here."], [5, "Your hero fights exactly that way."], [10.5, "Keep the chain going for more gold."]]}, {"id": "let", "t": "Letter Adventure", "k": "Reading game", "one": "Five small games that teach kids their letters, with a voice to guide them.", "more": "I made it so my daughter could learn by playing. A wrong tap shows the right answer, so every round ends in a win.", "stack": [["HTML, CSS", "how it looks"], ["JavaScript", "the five games"], ["Web Speech API", "the voice"]], "w": "", "facts": [["Kind", "Reading game"], ["Plays on", "Phone, tablet"], ["Guide", "Sunny"]], "go": null, "film": null, "post": null, "len": ""}, {"id": "pha", "t": "Angel Drugstore", "k": "Website", "one": "Find your medicine, see which branch is open, then order on Messenger.", "more": "It answers what every drugstore gets asked: do you have it, and are you open? Works in English or Tagalog, for all three branches.", "stack": [["HTML, CSS", "the pages"], ["JavaScript", "search and the chat helper"], ["Python", "builds pages from the list"]], "w": "", "facts": [["Kind", "Website"], ["Status", "Live"], ["Items", "623"]], "go": ["Open the site", "https://angel-farmaciasanjose.pages.dev"], "film": "media/film-pharmacy.mp4", "post": "media/film-pharmacy.webp", "len": "Watch the demo", "tall": "media/tall-pha.mp4", "tpost": "media/tall-pha.webp", "tale": [[0, "See which branch is open right now."], [3.6, "Find your medicine. Even “vit c” works."], [8.6, "Ask it anything, in Tagalog too."], [10.8, "It answers, then you message the staff."]]}, {"id": "link", "t": "LINK", "k": "Web app", "one": "One system to run a pharmacy: selling, stock, orders, staff and payroll.", "more": "It tells you what’s running out, what’s expiring and what to order next. The owner sees every branch in one place.", "stack": [["React", "the 27 screens"], ["TypeScript", "the code, front and back"], ["Node.js", "the server"], ["SQLite", "the records"], ["MCP", "lets Claude connect"]], "w": "", "facts": [["Kind", "Web app"], ["Status", "In progress"], ["Screens", "27"]], "go": null, "film": "media/film-link.mp4", "post": "media/film-link.webp", "len": "Watch the demo", "tall": "media/tall-link.mp4", "tpost": "media/tall-link.webp", "tale": [[0, "Every branch in one place."], [3.6, "Selling: search or scan, tap, done."], [9, "Senior discount and VAT, done for you."], [11.9, "It warns you what’s expiring."], [15.4, "It tells you what to order next."], [22.8, "Payroll is in there too."]]}, {"id": "promo", "t": "Promo design", "k": "Graphic design", "one": "Need promos every week? I make the full set, in every size, still or moving.", "more": "My design job right now: 730+ files for 10 online brands, 220 of them animated. Every brand keeps its own look.", "stack": [["Canva", "layouts, still and moving"], ["AI image tools", "characters and scenes"]], "w": "", "facts": [["Kind", "Graphic design"], ["Formats", "9 a brand"], ["Text in", "Portuguese"]], "go": ["See more designs", "design/"], "film": null, "post": null, "len": ""}, {"more": "", "facts": null, "stack": null, "id": "lock", "t": "n8n automations", "k": "Locked", "one": "Bookings, follow-ups and reminders. Not filmed yet, so this slot stays locked.", "go": null, "film": null, "w": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAAB0AQAAAADlNTB6AAACA0lEQVR4nO2WP5LTMBSHPymZrDvK7UBDySXCDegYKootOQEVIyoYLrD9Vjt7BKo9BlXGRwgFMy4y0hZ6cvTHtrxh6HhNnMQ///Tpye89BWDpSGIALEuhxisjn/3i/YmqK55tGVaoAHS8cOu8CioC2SKYeJnMq4mmaioAuwwmXnrcQujbaGrEMh8AuA/LGxbBgpfR4MLtr9eQqYil3efNCcUPNwW28T79uh2pzl70Fdgr71P7rWAZ7QLXgwvLG5ZUSqjA9f7rtz/bOws4+rCMjO9jssIOCxoTvWR9OdgJTgVXSNbu18hVg5UqK1iMXrIvLS+jAbsLqjss44bOqrqQLZN4Cdgars5dbzwcf9oBOORWe++9P5ZcRoO7HbnoC65KFbfN7kQ1YKNwXhXThbvl97vHaa69P+5LL22A7ot42aFO2N7bq0u47JU/vk29wjH8LqpPN5NchVfKxVy+JrlCvki4DvKXC5m7BuD9s7lqLzmHMV8T57BSyTnEnL0OlO/XLBc7ePEIbybSNXMOMfrMVWNNnkOpG+GHc91YUCki2Et5v/rJgpiHYlU9rFQCFltRLNeLTUWRdy9RNuu8gCVeNBvYpf1LwOLoENvXiv6VkTWpgqpuzK2B4+J5Y2LgWDlvJHPUmkEqqHKy5hh1YSh5eoLWHg//yovS65/E6JXt4f94TjwB3h0QBxMGkt0AAAAASUVORK5CYII="}, {"more": "", "facts": null, "stack": null, "id": "new", "t": "Work with me", "k": "Player two", "one": "Got an idea? Let’s collab and put it to work.", "talk": {"top": {"t": "What do you need?", "say": "Pick one and I’ll show you what I’ve made like it.", "go": [["A website", "site"], ["An app or a system", "app"], ["Promo designs", "promo"], ["Someone for our team", "team"]]}, "site": {"t": "A website", "say": "Two of mine are live: a booking page for a coffee cart, and a drugstore you can search.", "pic": "blue", "need": "a website", "go": [["Write to me about it", "mail"], ["See both", "see:Sites"]]}, "app": {"t": "An app or a system", "say": "LINK is one system for a whole pharmacy. Finance Tracker is an app for your own money.", "pic": "link", "need": "an app or a system", "go": [["Write to me about it", "mail"], ["See both", "see:Apps"]]}, "promo": {"t": "Promo designs", "say": "730+ files for 10 online brands so far, 220 of them animated. Every brand keeps its own look.", "pic": "promo", "need": "promo designs", "go": [["Write to me about it", "mail"], ["See them", "see:Design"]]}, "team": {"t": "Someone for our team", "say": "Entry level, but not starting from zero. I freelance and build real software while I finish my degree.", "pic": "me", "need": "to talk about a job", "facts": [["Work", "Remote"], ["Hours", "Part or full-time"], ["Degree", "2027"]], "go": [["Write to me about it", "mail"], ["See my resume", "resume/"], ["LinkedIn", "https://linkedin.com/in/patrick-sandoval-8133aa132"]]}}, "go": null, "film": null, "art": ["media/seats.png", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAAB0AQAAAADlNTB6AAAGtUlEQVR4Xo1WXWwc1RX+7s5dexpBPCu8xKSmO9pGUWRQ6lQVoqWFsXBF3+JUO06kysEqUoh4QBEt8ZYW7yU8dBtVKvShSv2AFkuVnHXkuJVaUeLiWUpRWyEREAWL4GUqp5FJrO4QAh6yu3Orc+/MroNUxHmYvbPnnvud7/zdYXPQ4se/X0hY/oZtUeftc09hJ7fs/MKyFSs5vgv4/4TFvD6fVklKKVvdM1h+8GL8tkq/7V1bgnNvso+Mtlrx8l3/jHX/to02BsvdE9MdV30YwGBXw/NeHEXtYyrV2crrtb2LW5hFXb68uv/6YsJq4D+AxpoC/oG0PN9J5i3gMZaU0uP55W8kKbPXMHvc7qScpZ/4sK+UUu+2ETXu1AGQQI2f/Nq30zEAkDI7S5iEFfTFhWP0hp/Bgv1RXFEc6uhY0qWxZzpWRmJVktLh1f2tKPcphcIsPw2IjYRX+UYsFnwG60vBVwFEsI32sM07hczrtT/0leraRaON1kVYsRf8tAMEl5+b+qCSk5TlX+5+bbvSmSzrALjyt+ttThq0+SvfWXZ0NG4dB7DZgHFibWSyZO/Ee9KLT8ySILcpPZ9RljkIjHixqtriAh/Au/DkXP+bj+Gmn1G+agyE5cmR998IVNkE1zqRV1YPSc8wU/baicrOi9fQLQ8ARgDW8mF4GLRBhbW5uelprPQ+G9HGSz+Qzw3ussF+LpQDnHOOXm/CmaY65IMErSW2soflyPPfuyB33frKloSR9PVuujkfvZauKG2pPUz75ulnewAzgBDAXAUIgVGSB3Pt1b5L6LWc2wWcxOoIWWXHUvlKC61ATIBV7CSIlmUhl9t8vJc8dAbBkt7VWP3MPPktWnjKjaMV5cYMPb8Mp37qt4oMPcJQqTSWxPajKsvR008BMRbLZDK4z9qBXjUB2sh+HJPmp2lRmH0U5WM6G49sE2VBJ/IZCwje+sVfxl5QKoMeh4pdrELtnitx6wtVPUoyJNO5KfcBNTck8ZrUMVQuF2rmr+NhJZ4C5kxiwGcYIN+s17//wj4dcKZC2+FVeJlddVQXK5nU0XiYnq/Vb5vu+bP6mw7UUdRZLni1o+u3qb13j7xveyoczCWeQ8/XVx77icLyOsXBSYVCLbXbsW06qFs2/OFRoPVWeNy/+s3OkKUiIF7cwVJ2xMH5T1U8Vipgpkn+s+9SE27DdHjsXOI407FiVbXKNjJrh9UfClCrVFcubd+Xnu8wTlTVUStoeekxWY23F9HzhLZSzsuP/vTOnXrzwDq4HvbczQANsNTufKTMrgHxNcAVRGvxxxf07CCVFegDF0YsNJbgNhfISMD4GHef11lx3VXXLaQnColfAqpIAD7en6+eC8azzXEaIEri4a49bP6+0OxOe0eXKFs4AMgNL8aimhA6XYK5pkBRBhm5EZez58RWhIXfLSIjA1/xYl6n5DXWorsFK/H17BiIV/aOl3yoDIbYs6KV7sTqqlvg2VGu3xkwHK/mC8A5FRnNy2hjWF9AzK1MElYCQKoEq2EpXoAOfGiGMEMKJpg7dJh4AS3Na2AdN6mRCD5eAPGiWa7M7G1RSquYO9tT9IEl3tRZItHh0Lxq98Dj7xIt48mUXZ8cUKqD09VxPRlVvpWDiZXl4Fy6OVyTIRXiUGiKovm2stoRfwPY/hVCGFgn31ThaKwMGlZwvYLQ/Do5w9+l6cAmdImIiq9CYl1zgCXt/MLNcDxqpOXguC9mhWr+iMYDy92ludi+PAOntnwAznKgWpMtOEwyaqQGZoT315zad+8piuGDn9A1BnHKl2esYY+PWDra5GHLCvpVIzXC3+x52VT0n3n1Rl6Yt4ZfbfY7aJ1V7NjZ5igytFMGLwbre1sYRcuLVgjrYASk1OiK7l9Z5z9VB9YIgR9qAlnIfZ7FfngEXxFYs27GJdXROzKue1DK3v2y7QBWSXpBSZIXwNlqtSpl1PyVjObK5otS/jeSskojhD0QWUjNyR/VF6P7b3/o2H7x9z8aQmFhXlvd8bqMZktRXsrLV6WcVc4Yz2YyhPW6fNxyXZSk96GcGiEVm5dgo5Zk54dl9WCrkUUAC6eJV2pmZ7V6FBBFyLnD/3pbYOUTgQHF68ilcVYAvItgh96xr96HPfSho/I1RYBliJWKQD1llxFGJxSrNmtQ1uPS7EpAKupKFUM/KpqiqKZ0PRSApNnL+lUFwHXjHssvuUCUWBXjLhoSdEHRvJLsMl3LCkxuAFylDo3WFitE8KkuhwSZKyx1OxAxQJ7RnytxZ0TsAICeuVAgwnsA9hYhENFK/g9vmOIe4blHkwAAAABJRU5ErkJggg=="]}],
+    const L = [{"more": "I freelance as a designer, and I build software while I finish my IT degree. Got an idea? Let’s collab and put it to work.", "facts": [["From", "Malolos, PH"], ["Graduating", "2027"], ["Open to", "Remote work"]], "stack": [["Canva, Figma", "design"], ["Astro, JavaScript", "websites"], ["Flutter, React", "apps"], ["Godot, C#", "games"], ["n8n", "automations"]], "id": "me", "t": "Hi, I’m Patrick", "k": "Player one", "one": "Pick a project, or open this slot to know more about me.", "go": null, "film": null, "art": ["media/me.webp", "media/me-room.png"]}, {"id": "fin", "t": "Finance Tracker", "k": "Android app", "one": "Accounting for your own money, without the accounting words.", "more": "Type a spend or snap the receipt. It tracks your cash, banks, bills and loans, and says what’s safe to spend. Works offline.", "stack": [["Flutter", "every screen"], ["Dart", "the code behind them"], ["SQLite", "keeps it all on the phone"], ["GitHub Actions", "builds each new version"]], "w": "", "facts": [["Kind", "Android app"], ["Version", "1.33"], ["Tests", "229"]], "go": ["See the code", "https://github.com/frxstph/finance-tracker"], "film": {"p": ["media/tall-fin.mp4", "media/tall-fin.webp"], "l": ["media/wide-fin.mp4", "media/wide-fin.webp"]}, "len": "Watch the demo", "tale": [[0, "Type what you have in cash and banks."], [4.6, "It says what’s safe to spend each day."], [8, "Bills and salary take two taps each."], [13.2, "Pay off a loan and it celebrates."], [18, "See what each day adds up to."], [21.2, "Works offline, behind your own PIN."]]}, {"id": "blue", "t": "Blue Rocket", "k": "Website", "one": "A booking website for a coffee cart that serves weddings and events.", "more": "Pick a date, type how many guests, and it suggests a package with the price. The request lands in the owner’s Google Sheet.", "stack": [["Astro", "the page itself"], ["JavaScript", "the scroll and the form"], ["Google Apps Script", "fills in the Sheet"]], "w": "", "facts": [["Kind", "Website"], ["Status", "Live"], ["Made for", "A friend’s cart"]], "go": ["Open the site", "https://blue-rocket-site.vercel.app"], "film": {"p": ["media/tall-blue.mp4", "media/tall-blue.webp"], "l": ["media/wide-blue.mp4", "media/wide-blue.webp"]}, "len": "Watch the demo", "tale": [[0, "A booking page for a coffee cart."], [3.4, "Every package shows its price."], [7.6, "Pick a date."], [10.1, "Type how many guests. It suggests a package."], [14.3, "Add the place, a name and a number."], [17.9, "Sent. The request lands in a Google Sheet."]]}, {"id": "fate", "t": "Up To Fate", "k": "Action RPG", "one": "An action RPG I’m making. Hunt monsters, craft gear, switch jobs.", "more": "The kind of RPG we played on handhelds after school, made for PC. 9 jobs, 262 items and 34 monsters so far.", "stack": [["Godot 4", "the game engine"], ["C#", "every rule of the game"], ["xUnit", "tests those rules"]], "w": "", "facts": [["Kind", "Action RPG"], ["Status", "Prototype"], ["Tests", "289"]], "go": null, "film": {"p": ["media/tall-fate.mp4", "media/tall-fate.webp"], "l": ["media/wide-fate.mp4", "media/wide-fate.webp"]}, "len": "Watch it played", "tale": [[0, "Leave town and cross the bridge."], [3.6, "Greenwood Meadow, full of slimes."], [7.5, "Hunt them for parts."], [12.9, "Their parts make new gear at the smith."]]}, {"id": "code", "t": "Up To Code", "k": "Learning game", "one": "Write code, press play, and watch your hero fight exactly how you wrote it.", "more": "It teaches beginners a first semester of Java. My college capstone. Free for Windows.", "stack": [["Godot", "the game engine"], ["C#", "the game itself"]], "w": "", "facts": [["Kind", "Learning game"], ["Lessons", "6 units"], ["Weapon", "Real Java"]], "go": ["Get it on itch.io", "https://frxstph.itch.io/up-to-code"], "film": {"p": ["media/tall-code.mp4", "media/tall-code.webp"], "l": ["media/wide-code.mp4", "media/wide-code.webp"]}, "len": "Watch it played", "tale": [[0, "You write the Java down here.", "You write the Java on the right."], [5, "Your hero fights exactly that way."], [10.5, "Keep the chain going for more gold."]]}, {"id": "let", "t": "Letter Adventure", "k": "Reading game", "one": "Five small games that teach kids their letters, with a voice to guide them.", "more": "I made it so my daughter could learn by playing. A wrong tap shows the right answer, so every round ends in a win.", "stack": [["HTML, CSS", "how it looks"], ["JavaScript", "the five games"], ["Web Speech API", "the voice"]], "w": "", "facts": [["Kind", "Reading game"], ["Plays on", "Phone, tablet"], ["Guide", "Sunny"]], "go": null, "film": null}, {"id": "pha", "t": "Angel Drugstore", "k": "Website", "one": "Find your medicine, see which branch is open, then order on Messenger.", "more": "It answers what every drugstore gets asked: do you have it, and are you open? Works in English or Tagalog, for all three branches.", "stack": [["HTML, CSS", "the pages"], ["JavaScript", "search and the chat helper"], ["Python", "builds pages from the list"]], "w": "", "facts": [["Kind", "Website"], ["Status", "Live"], ["Items", "623"]], "go": ["Open the site", "https://angel-farmaciasanjose.pages.dev"], "film": {"p": ["media/tall-pha.mp4", "media/tall-pha.webp"], "l": ["media/wide-pha.mp4", "media/wide-pha.webp"]}, "len": "Watch the demo", "tale": [[0, "See which branch is open right now."], [3.6, "Find your medicine. Even “vit c” works."], [8.6, "Ask it anything, in Tagalog too."], [10.8, "It answers, then you message the staff."]]}, {"id": "link", "t": "LINK", "k": "Web app", "one": "One system to run a pharmacy: selling, stock, orders, staff and payroll.", "more": "It tells you what’s running out, what’s expiring and what to order next. The owner sees every branch in one place.", "stack": [["React", "the 27 screens"], ["TypeScript", "the code, front and back"], ["Node.js", "the server"], ["SQLite", "the records"], ["MCP", "lets Claude connect"]], "w": "", "facts": [["Kind", "Web app"], ["Status", "In progress"], ["Screens", "27"]], "go": null, "film": {"p": ["media/tall-link.mp4", "media/tall-link.webp"], "l": ["media/wide-link.mp4", "media/wide-link.webp"]}, "len": "Watch the demo", "tale": [[0, "Every branch in one place."], [3.6, "Selling: search or scan, tap, done."], [9, "Senior discount and VAT, done for you."], [11.9, "It warns you what’s expiring."], [15.4, "It tells you what to order next."], [22.8, "Payroll is in there too."]]}, {"id": "promo", "t": "Promo design", "k": "Graphic design", "one": "Need promos every week? I make the full set, in every size, still or moving.", "more": "My design job right now: 730+ files for 10 online brands, 220 of them animated. Every brand keeps its own look.", "stack": [["Canva", "layouts, still and moving"], ["AI image tools", "characters and scenes"]], "w": "", "facts": [["Kind", "Graphic design"], ["Formats", "9 a brand"], ["Text in", "Portuguese"]], "go": ["See more designs", "design/"], "film": null}, {"more": "", "facts": null, "stack": null, "id": "lock", "t": "n8n automations", "k": "Locked", "one": "Bookings, follow-ups and reminders. Not filmed yet, so this slot stays locked.", "go": null, "film": null, "w": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAAB0AQAAAADlNTB6AAACA0lEQVR4nO2WP5LTMBSHPymZrDvK7UBDySXCDegYKootOQEVIyoYLrD9Vjt7BKo9BlXGRwgFMy4y0hZ6cvTHtrxh6HhNnMQ///Tpye89BWDpSGIALEuhxisjn/3i/YmqK55tGVaoAHS8cOu8CioC2SKYeJnMq4mmaioAuwwmXnrcQujbaGrEMh8AuA/LGxbBgpfR4MLtr9eQqYil3efNCcUPNwW28T79uh2pzl70Fdgr71P7rWAZ7QLXgwvLG5ZUSqjA9f7rtz/bOws4+rCMjO9jssIOCxoTvWR9OdgJTgVXSNbu18hVg5UqK1iMXrIvLS+jAbsLqjss44bOqrqQLZN4Cdgars5dbzwcf9oBOORWe++9P5ZcRoO7HbnoC65KFbfN7kQ1YKNwXhXThbvl97vHaa69P+5LL22A7ot42aFO2N7bq0u47JU/vk29wjH8LqpPN5NchVfKxVy+JrlCvki4DvKXC5m7BuD9s7lqLzmHMV8T57BSyTnEnL0OlO/XLBc7ePEIbybSNXMOMfrMVWNNnkOpG+GHc91YUCki2Et5v/rJgpiHYlU9rFQCFltRLNeLTUWRdy9RNuu8gCVeNBvYpf1LwOLoENvXiv6VkTWpgqpuzK2B4+J5Y2LgWDlvJHPUmkEqqHKy5hh1YSh5eoLWHg//yovS65/E6JXt4f94TjwB3h0QBxMGkt0AAAAASUVORK5CYII="}, {"more": "", "facts": null, "stack": null, "id": "new", "t": "Work with me", "k": "Player two", "one": "Got an idea? Let’s collab and put it to work.", "talk": {"top": {"t": "What do you need?", "say": "Pick one and I’ll show you what I’ve made like it.", "go": [["A website", "site"], ["An app or a system", "app"], ["Promo designs", "promo"], ["Someone for our team", "team"]]}, "site": {"t": "A website", "say": "Two of mine are live: a booking page for a coffee cart, and a drugstore you can search.", "pic": "blue", "need": "a website", "go": [["Write to me about it", "mail"], ["See both", "see:Sites"]]}, "app": {"t": "An app or a system", "say": "LINK is one system for a whole pharmacy. Finance Tracker is an app for your own money.", "pic": "link", "need": "an app or a system", "go": [["Write to me about it", "mail"], ["See both", "see:Apps"]]}, "promo": {"t": "Promo designs", "say": "730+ files for 10 online brands so far, 220 of them animated. Every brand keeps its own look.", "pic": "promo", "need": "promo designs", "go": [["Write to me about it", "mail"], ["See them", "see:Design"]]}, "team": {"t": "Someone for our team", "say": "Entry level, but not starting from zero. I freelance and build real software while I finish my degree.", "pic": "me", "need": "to talk about a job", "facts": [["Work", "Remote"], ["Hours", "Part or full-time"], ["Degree", "2027"]], "go": [["Write to me about it", "mail"], ["See my resume", "resume/"], ["LinkedIn", "https://linkedin.com/in/patrick-sandoval-8133aa132"]]}}, "go": null, "film": null, "art": ["media/seats.png", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAAB0AQAAAADlNTB6AAAGtUlEQVR4Xo1WXWwc1RX+7s5dexpBPCu8xKSmO9pGUWRQ6lQVoqWFsXBF3+JUO06kysEqUoh4QBEt8ZYW7yU8dBtVKvShSv2AFkuVnHXkuJVaUeLiWUpRWyEREAWL4GUqp5FJrO4QAh6yu3Orc+/MroNUxHmYvbPnnvud7/zdYXPQ4se/X0hY/oZtUeftc09hJ7fs/MKyFSs5vgv4/4TFvD6fVklKKVvdM1h+8GL8tkq/7V1bgnNvso+Mtlrx8l3/jHX/to02BsvdE9MdV30YwGBXw/NeHEXtYyrV2crrtb2LW5hFXb68uv/6YsJq4D+AxpoC/oG0PN9J5i3gMZaU0uP55W8kKbPXMHvc7qScpZ/4sK+UUu+2ETXu1AGQQI2f/Nq30zEAkDI7S5iEFfTFhWP0hp/Bgv1RXFEc6uhY0qWxZzpWRmJVktLh1f2tKPcphcIsPw2IjYRX+UYsFnwG60vBVwFEsI32sM07hczrtT/0leraRaON1kVYsRf8tAMEl5+b+qCSk5TlX+5+bbvSmSzrALjyt+ttThq0+SvfWXZ0NG4dB7DZgHFibWSyZO/Ee9KLT8ySILcpPZ9RljkIjHixqtriAh/Au/DkXP+bj+Gmn1G+agyE5cmR998IVNkE1zqRV1YPSc8wU/baicrOi9fQLQ8ARgDW8mF4GLRBhbW5uelprPQ+G9HGSz+Qzw3ussF+LpQDnHOOXm/CmaY65IMErSW2soflyPPfuyB33frKloSR9PVuujkfvZauKG2pPUz75ulnewAzgBDAXAUIgVGSB3Pt1b5L6LWc2wWcxOoIWWXHUvlKC61ATIBV7CSIlmUhl9t8vJc8dAbBkt7VWP3MPPktWnjKjaMV5cYMPb8Mp37qt4oMPcJQqTSWxPajKsvR008BMRbLZDK4z9qBXjUB2sh+HJPmp2lRmH0U5WM6G49sE2VBJ/IZCwje+sVfxl5QKoMeh4pdrELtnitx6wtVPUoyJNO5KfcBNTck8ZrUMVQuF2rmr+NhJZ4C5kxiwGcYIN+s17//wj4dcKZC2+FVeJlddVQXK5nU0XiYnq/Vb5vu+bP6mw7UUdRZLni1o+u3qb13j7xveyoczCWeQ8/XVx77icLyOsXBSYVCLbXbsW06qFs2/OFRoPVWeNy/+s3OkKUiIF7cwVJ2xMH5T1U8Vipgpkn+s+9SE27DdHjsXOI407FiVbXKNjJrh9UfClCrVFcubd+Xnu8wTlTVUStoeekxWY23F9HzhLZSzsuP/vTOnXrzwDq4HvbczQANsNTufKTMrgHxNcAVRGvxxxf07CCVFegDF0YsNJbgNhfISMD4GHef11lx3VXXLaQnColfAqpIAD7en6+eC8azzXEaIEri4a49bP6+0OxOe0eXKFs4AMgNL8aimhA6XYK5pkBRBhm5EZez58RWhIXfLSIjA1/xYl6n5DXWorsFK/H17BiIV/aOl3yoDIbYs6KV7sTqqlvg2VGu3xkwHK/mC8A5FRnNy2hjWF9AzK1MElYCQKoEq2EpXoAOfGiGMEMKJpg7dJh4AS3Na2AdN6mRCD5eAPGiWa7M7G1RSquYO9tT9IEl3tRZItHh0Lxq98Dj7xIt48mUXZ8cUKqD09VxPRlVvpWDiZXl4Fy6OVyTIRXiUGiKovm2stoRfwPY/hVCGFgn31ThaKwMGlZwvYLQ/Do5w9+l6cAmdImIiq9CYl1zgCXt/MLNcDxqpOXguC9mhWr+iMYDy92ludi+PAOntnwAznKgWpMtOEwyaqQGZoT315zad+8piuGDn9A1BnHKl2esYY+PWDra5GHLCvpVIzXC3+x52VT0n3n1Rl6Yt4ZfbfY7aJ1V7NjZ5igytFMGLwbre1sYRcuLVgjrYASk1OiK7l9Z5z9VB9YIgR9qAlnIfZ7FfngEXxFYs27GJdXROzKue1DK3v2y7QBWSXpBSZIXwNlqtSpl1PyVjObK5otS/jeSskojhD0QWUjNyR/VF6P7b3/o2H7x9z8aQmFhXlvd8bqMZktRXsrLV6WcVc4Yz2YyhPW6fNxyXZSk96GcGiEVm5dgo5Zk54dl9WCrkUUAC6eJV2pmZ7V6FBBFyLnD/3pbYOUTgQHF68ilcVYAvItgh96xr96HPfSho/I1RYBliJWKQD1llxFGJxSrNmtQ1uPS7EpAKupKFUM/KpqiqKZ0PRSApNnL+lUFwHXjHssvuUCUWBXjLhoSdEHRvJLsMl3LCkxuAFylDo3WFitE8KkuhwSZKyx1OxAxQJ7RnytxZ0TsAICeuVAgwnsA9hYhENFK/g9vmOIe4blHkwAAAABJRU5ErkJggg=="]}],
       GROUPS = ["Sites", "Apps", "Games", "Design"],
       MAIL = "patrickangelosandoval@gmail.com",
       MASK = ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAALElEQVR4XmNgYGD4D8W4AF55JpzahjQgKUyGSRiQ5Gd0MEzCAB2QFCbDIAwAsdIP+VIGF+IAAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAJUlEQVR4XmNgYGD4D8UwQBKfCa5tSAOS/IweZqNhwDAaBsMjDABNWx/ppEvuWQAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAASElEQVR4XmNgYGD4D8UwQBKfCa6NCgDdZnSAVZ4qLiDJz+hhRrELGPGEHchlIIBLDVieYhdg+InUdEEVF+BKgaPpAJJLaZ8OABISK+khuqRUAAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAOklEQVR4XmNgYGD4D8UwQBKfCa6NTMCIpA9kMwjAxIjiU+wCECDJz+jqKXbBaBgg4hwWuqPpYCDyAgCd5S/xB26uwQAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAPUlEQVR4XmNkYGD4z4AdMEKF8coz4dBMNIDZAgIwm9Btxsunigtw2YwOsIYJVVwAAwMfBuhgNB1gguGaDgDmGxoTBGrtjwAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAALElEQVR4XmNkYGD4z0ABYKJALxgwIhkAcwlMjCg+VVwwGgaj6QCU6kZ6OgAAf4gUESnrUGAAAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAO0lEQVR4XmNkYGD4z0ABYKJALxhgM4CRgQGMcQEUeYpdADJtYMMA2a+4XAJTg1V+GITBaDpATfMDkw4AAwAIHWQFrhUAAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAH0lEQVR4XmNkYGD4z0ABYKJALxiMGjAaBqPpYLDkBQBNQAEfwTP4sgAAAABJRU5ErkJggg=="],
@@ -2392,7 +2401,7 @@ class Site {
       setFacts(g.facts);
       say(g.t, '', g.more);
       setOpts(choices(g));
-      if (g.film) load(!wide && g.tall ? g.tpost : g.post);
+      if (g.film) load(files(g)[1]);
     };
     const choices = (g) => {
       const a = [];
@@ -2514,7 +2523,8 @@ class Site {
       toggle(i);
     };
     /* the demo. The screen grows over the words and the choices, and the text box rides down on its edge to tell the story.
-       A pauses, B goes back, left and right jump from scene to scene. On a laptop the screen fills the window */
+       A pauses, B goes back, left and right jump from scene to scene. On a laptop the screen fills the window, and the box
+       hangs on the middle of its lower edge */
     let demo = null,
       loop = 0,
       sk = 0;
@@ -2523,6 +2533,9 @@ class Site {
         r = el.getBoundingClientRect();
       return { left: r.left - s.left + 'px', top: r.top - s.top + 'px', width: r.width + 'px', height: r.height + 'px' };
     };
+    const files = (g) => g.film[wide ? 'l' : 'p'],
+      risen = { opacity: 1, transform: 'none' },
+      sunk = { opacity: 0, transform: 'translateY(22px)' };
     const glide = (el, a, b, ms, then) => {
       el.getAnimations().forEach((x) => x.cancel());
       if (calm) {
@@ -2532,7 +2545,7 @@ class Site {
       const m = el.animate([a, b], { duration: ms, easing: 'cubic-bezier(.22,1,.3,1)', fill: then ? 'forwards' : 'none' });
       if (then) m.onfinish = then;
     };
-    /* how big it can get: down to the d-pad on a phone, up to the row of keys on a laptop */
+    /* how big it can get: down to the d-pad on a phone, down to the row of keys on a laptop. The box hangs 31px below it */
     const room = () => {
       const s = stage.getBoundingClientRect();
       let l = 0,
@@ -2541,12 +2554,12 @@ class Site {
         low = Math.min(dpad.getBoundingClientRect().top - s.top - 14, t + (ww * 4) / 3 + 31),
         h = low - 31 - t;
       if (wide) {
-        const end = $('.keys').getBoundingClientRect().top - s.top - 20;
-        h = Math.min(end - 24, ((s.width - 72) * 9) / 16);
+        const space = $('.keys').getBoundingClientRect().top - s.top - 20 - 31 - 24;
+        h = Math.min(space, ((s.width - 72) * 9) / 16);
         ww = (h * 16) / 9;
         l = (s.width - ww) / 2;
-        t = 24 + (end - 24 - h) / 2;
-        low = end;
+        t = 24 + (space - h) / 2;
+        low = t + h + 31;
       }
       [
         ['--bl', l],
@@ -2561,7 +2574,8 @@ class Site {
       bA.setAttribute('aria-label', 'A, ' + t.toLowerCase());
     };
     const tell = (n) => {
-      const t = neat(demo.tale[n][1]);
+      const k = demo.tale[n],
+        t = neat((wide && k[2]) || k[1]);
       demo.n = n;
       line0.textContent = live.textContent = t;
       W.clearInterval(sk);
@@ -2583,7 +2597,6 @@ class Site {
       loop = W.requestAnimationFrame(follow);
       const k = demo.tale,
         t = film.currentTime;
-      if (!k) return;
       let n = 0;
       while (n < k.length - 1 && t >= k[n + 1][0] - 0.02) n += 1;
       if (n !== demo.n) tell(n);
@@ -2600,24 +2613,20 @@ class Site {
     };
     const play = () => {
       const g = L[at],
-        tall = !wide && g.tall,
         v0 = box4(view),
         b0 = box4(box);
       if (demo) return;
       clear();
-      demo = { tale: tall ? g.tale : null, n: -1, held: false, over: false, shut: false, had: opts.contains(D.activeElement) };
+      demo = { tale: g.tale, wide, n: -1, held: false, over: false, shut: false, had: opts.contains(D.activeElement) };
       if (demo.had) app.focus({ preventScroll: true });
       room();
-      film.poster = tall ? g.tpost : g.post;
-      film.src = tall ? g.tall : g.film;
+      [film.src, film.poster] = files(g);
       menu.classList.add('demo');
-      menu.classList.toggle('told', !!demo.tale);
       mv.textContent = 'Skip';
-      pips.innerHTML = (demo.tale || []).map(() => '<i></i>').join('');
-      if (demo.tale) {
-        tell(0);
-        glide(sub, b0, box4(sub), 440);
-      }
+      pips.innerHTML = g.tale.map(() => '<i></i>').join('');
+      tell(0);
+      if (wide) glide(sub, sunk, risen, 440);
+      else glide(sub, b0, box4(sub), 440);
       glide(view, v0, box4(view), 440);
       dissolve(film, () =>
         vids.filter(Boolean).forEach((v) => {
@@ -2650,14 +2659,9 @@ class Site {
     };
     const jump = (d) => {
       const k = demo.tale,
-        t = film.currentTime,
-        z = film.duration || 0;
-      let to = clamp(t + d * 5, 0, Math.max(0, z - 0.1));
-      if (k) {
-        const n = d < 0 && t - k[demo.n][0] > 1.2 ? demo.n : demo.n + d;
-        to = n >= k.length ? Math.max(0, z - 0.05) : k[Math.max(0, n)][0] + 0.01;
-      }
-      film.currentTime = to;
+        z = film.duration || 0,
+        n = d < 0 && film.currentTime - k[demo.n][0] > 1.2 ? demo.n : demo.n + d;
+      film.currentTime = n >= k.length ? Math.max(0, z - 0.05) : k[Math.max(0, n)][0] + 0.01;
       if (demo.over) roll();
       S.move();
       tick(7);
@@ -2666,8 +2670,7 @@ class Site {
       if (demo.shut) return;
       const had = demo.had,
         v1 = box4(view),
-        b1 = box4(sub),
-        ph = !!demo.tale;
+        b1 = box4(sub);
       demo.shut = true;
       film.pause();
       W.cancelAnimationFrame(loop);
@@ -2684,10 +2687,11 @@ class Site {
       const v0 = box4(view),
         b0 = box4(box);
       menu.classList.add('demo', 'shut');
-      if (ph) glide(sub, b1, b0, 300, () => {});
+      if (wide) glide(sub, risen, sunk, 160, () => {});
+      else glide(sub, b1, b0, 300, () => {});
       glide(view, v1, v0, 300, () => {
         still2();
-        menu.classList.remove('demo', 'told', 'shut');
+        menu.classList.remove('demo', 'shut');
         demo = null;
         film.style.visibility = 'hidden';
         film.removeAttribute('src');
@@ -3160,7 +3164,7 @@ class Site {
       if (mode === 'boot') seat();
       if (demo) {
         /* turned or resized while playing: a phone cut can't become a laptop one, so go back to the choices */
-        if (!!demo.tale === wide && L[at].tall) {
+        if (demo.wide !== wide) {
           demo.had = false;
           leave();
         } else room();

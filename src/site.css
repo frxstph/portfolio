@@ -684,7 +684,7 @@ body {
   visibility: hidden;
   transition: visibility 0s 0.4s;
 }
-.app .menu.told .box {
+.app .menu.demo .box {
   visibility: hidden;
 }
 .app .menu.demo.shut .facts {
@@ -702,18 +702,18 @@ body {
   border: 2px solid #ffffff;
   box-shadow: 0 0 0 4px #000000;
   padding: 9px 14px 12px;
+  font-size: calc(15.5px * var(--type));
   overflow: hidden;
   pointer-events: none;
 }
-.app .menu.told .sub {
+.app .menu.demo .sub {
   display: block;
 }
-.app .menu.shut .sub > * {
+.app .stage:not(.wide) .menu.shut .sub > * {
   visibility: hidden;
 }
 .app .sub p {
   position: relative;
-  font-size: calc(15.5px * var(--type));
   line-height: 1.32;
 }
 .app .sub .full {
@@ -724,6 +724,15 @@ body {
   left: 0;
   right: 0;
   top: 0;
+}
+/* on a laptop it's as wide as its longest line, and stays that wide, so it doesn't jump about between scenes */
+.app .wide .sub {
+  --w: min(27em, var(--bw) - 48px);
+  left: calc(var(--bl) + (var(--bw) - var(--w)) / 2);
+  right: auto;
+  width: var(--w);
+  font-size: calc(max(18px, 1.25cqw) * var(--type));
+  padding: 11px 18px 14px;
 }
 .app .pips {
   display: grid;
