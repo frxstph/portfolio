@@ -118,7 +118,7 @@ body {
   background: #000000;
   color: #ffffff;
   --tile: calc((100cqw - 24px - 40px) / 6);
-  --vh: clamp(140px, calc(100cqh - 482px), 56.3cqw);
+  --vh: clamp(150px, calc(100cqh - 482px), 56.3cqw);
 }
 .app .px {
   image-rendering: pixelated;
@@ -415,7 +415,7 @@ body {
   display: flex;
   flex-direction: column;
   margin: -26px 12px 0;
-  height: 120px;
+  height: 98px;
   background: #000000;
   border: 2px solid #ffffff;
   padding: 10px 14px;
@@ -628,16 +628,13 @@ body {
 }
 
 /* short phones: a smaller picture, and the three facts step aside. Very narrow ones: smaller text.
-   Tablets on their side and very short laptops: an open project keeps what it was made with, the three facts were on the page before */
+   Tablets on their side and very short laptops: an open project shows what it was made with, the three facts were on the page before */
 @container (max-height:600px) and (max-width:859px) {
   .app .menu {
-    --vh: clamp(76px, calc(100cqh - 434px), 56.3cqw);
+    --vh: clamp(76px, calc(100cqh - 424px), 56.3cqw);
   }
   .app .menu.info .facts dl {
     display: none;
-  }
-  .app .menu:not(.info) .box {
-    height: 112px;
   }
 }
 @container (min-width:860px) and (max-height:590px) {
@@ -651,8 +648,14 @@ body {
   }
 }
 @container (min-width:860px) and (max-height:520px) {
+  .app .wide .menu.info .facts {
+    padding-top: 8px;
+  }
   .app .wide .menu.info .facts dl {
-    display: none;
+    padding-bottom: 6px;
+  }
+  .app .wide .menu.info .box p {
+    margin-top: 10px;
   }
 }
 @container (max-width:345px) {

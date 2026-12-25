@@ -655,8 +655,8 @@ class Site {
       });
       if (tiles.includes(D.activeElement)) tiles[i].focus({ preventScroll: true });
       const g = L[i];
-      if (wide) setFacts(g.facts, g.made);
-      say(g.t, g.k, g.one, g.made);
+      if (wide) setFacts(g.facts);
+      say(g.t, g.k, g.one);
       show(i);
       if (!quiet) {
         S.move();
@@ -832,7 +832,7 @@ class Site {
       });
       lit(0);
     };
-    /* three facts, then what it was made with on a row of its own. On a phone that row sits in the box, under the words */
+    /* three facts. What it was made with only shows once a project is open: a row of its own on a laptop, the last line of the box on a phone */
     const setFacts = (a, made) => {
       facts.textContent = '';
       (a || []).concat(a && made ? [made] : []).forEach(([k, v], i) => {
@@ -853,8 +853,8 @@ class Site {
       menu.classList.remove('info');
       hd.textContent = head2();
       const g = L[at];
-      if (wide) setFacts(g.facts, g.made);
-      say(g.t, g.k, g.one, g.made);
+      if (wide) setFacts(g.facts);
+      say(g.t, g.k, g.one);
       if (view.classList.contains('demo')) show(at);
       S.back();
       tick(8);
