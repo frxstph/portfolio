@@ -7,6 +7,7 @@
 <meta name="description" content="Websites, apps, games and promo design by Patrick Sandoval from Malolos, Bulacan. Press start and pick a project.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://frxstph.github.io/portfolio/">
+<script>if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) history.replaceState(null, '', location.href.replace('/index.html', '/'))</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Patrick Sandoval, designer who builds with AI">
 <meta property="og:description" content="Websites, apps, games and promo design by Patrick Sandoval from Malolos, Bulacan. Press start and pick a project.">
@@ -140,7 +141,7 @@ body {
   background: #000000;
   color: #ffffff;
   --tile: calc((100cqw - 24px - 40px) / 6);
-  --vh: clamp(150px, calc(100cqh - 470px), 56.3cqw);
+  --vh: clamp(140px, calc(100cqh - 482px), 56.3cqw);
 }
 .app .px {
   image-rendering: pixelated;
@@ -434,8 +435,10 @@ body {
 .app .box {
   position: relative;
   flex: none;
+  display: flex;
+  flex-direction: column;
   margin: -26px 12px 0;
-  height: 98px;
+  height: 120px;
   background: #000000;
   border: 2px solid #ffffff;
   padding: 10px 14px;
@@ -463,6 +466,19 @@ body {
   font-size: 15.5px;
   line-height: 1.32;
 }
+.app .box .mk {
+  margin-top: auto;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: #b4b4b4;
+  white-space: nowrap;
+}
+.app .box .mk:empty {
+  display: none;
+}
+.app .box .mk::before {
+  content: attr(data-k);
+}
 .app .box .full {
   visibility: hidden;
 }
@@ -475,6 +491,12 @@ body {
 .app .menu.info .box {
   height: auto;
   min-height: 118px;
+}
+.app .menu.info .box .mk {
+  padding-top: 7px;
+}
+.app .facts .mw {
+  display: none;
 }
 .app .grid {
   position: relative;
@@ -628,17 +650,31 @@ body {
   opacity: 1;
 }
 
-/* short phones: a smaller picture, and the three facts step aside. Very narrow ones: smaller text */
+/* short phones: a smaller picture, and the three facts step aside. Very narrow ones: smaller text.
+   Tablets on their side and very short laptops: an open project keeps what it was made with, the three facts were on the page before */
 @container (max-height:600px) and (max-width:859px) {
   .app .menu {
-    --vh: clamp(76px, calc(100cqh - 424px), 56.3cqw);
+    --vh: clamp(76px, calc(100cqh - 434px), 56.3cqw);
   }
   .app .menu.info .facts dl {
     display: none;
   }
+  .app .menu:not(.info) .box {
+    height: 112px;
+  }
 }
-@container (max-height:540px) and (min-width:860px) {
-  .app .menu.info .facts dl {
+@container (min-width:860px) and (max-height:590px) {
+  .app .wide .menu.info .facts dl:has(.mw) div:not(.mw) {
+    display: none;
+  }
+}
+@container (min-width:860px) and (max-width:1239px) {
+  .app .wide .menu.info .facts dl:has(.mw) div:not(.mw) {
+    display: none;
+  }
+}
+@container (min-width:860px) and (max-height:520px) {
+  .app .wide .menu.info .facts dl {
     display: none;
   }
 }
@@ -648,6 +684,16 @@ body {
   }
   .app .box h2 small {
     font-size: 13px;
+  }
+}
+@container (max-width:380px) {
+  .app .box .mk {
+    font-size: 13px;
+  }
+}
+@container (max-width:345px) {
+  .app .box .mk::before {
+    content: none;
   }
 }
 
@@ -1060,6 +1106,19 @@ body {
   padding: 0 0 14px;
   gap: 0 18px;
 }
+.app .wide .facts .mw {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  grid-column: 1/-1;
+  margin-top: 10px;
+}
+.app .wide .facts .mw dt {
+  flex: none;
+}
+.app .wide .box .mk {
+  display: none;
+}
 .app .wide .facts dt {
   font-size: max(15px, 0.95cqw);
 }
@@ -1076,7 +1135,7 @@ body {
   outline: none;
 }
 .app .wide .opt {
-  height: min(56px, 7cqh);
+  height: min(56px, 6.5cqh);
   font-size: max(19px, 1.25cqw);
   padding-left: 34px;
 }
@@ -1132,7 +1191,7 @@ body {
 <div class="menu">
 <div class="top"><span class="hd">Choose a project</span><button class="snd" aria-pressed="true">Sound on</button></div>
 <div class="view"><img class="b px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAAB0AQAAAADlNTB6AAADr0lEQVR4nHWWv27jRhDGf8tsAMGV/AIngkUgCMgjBFAht6kEVwfGRaxHCJTmwHNxIPQGd5XhItDxHQI4L3FWgIBH30MEarJMMbN/SNPsdojZD99+882MYfYA7lQ14E5VXUC7lxDAdg1wtQGwctiswZItr+k6ilve3lDUnLsuW+7oOoA5AJdzAKMHwHBx769v9xxy3KnSA9gN/nr4XhAllK2aB8hWTZND0fgDo+vBxJDR64UQwk5CU4RgswUMRc25pKg5v+uyZcW/NxqaIqQhM7vLlRBfqgG7F4Tie1p9r6KmLMl+2PEIq1vadpKQhoxe33yp8J8qGAgNvu0asEUNXUdRxixVMFw/+ISplyvB0pDXxqZJKpdX6H3f9x0LFxSMhEz8pfDWK/QU79MCCXKlWZsNgClqUejpHfTfuT5D5crDE5q+753pXVTQNqpQxFIFZ0GuNEvhVyrXU58tvr6RJ7zln44c47EcC7dQLHmTz1rxCZYoeAz1l2ZJyP6hhvoJvvGcfw1y5aEajMM4eQ0N2c9qqIilct2H+kuyVC68od47FvJLDbcM9WfCryHWIU+wtIPkwVBJlj6h3XFzQ7HjR9PTS7VIB/kQDGX6vtesS8X6qIYaYLV7Dm/whkqyJGStN9SfwDeRSxT84BsUSUVdag1/0gY1xmqcarNdxyyvoL0+P5Itr/mrzyQpUwV/Vaw5xgEsXHjCuf3kTtXFfYKVHaWDOHz/i1mhJTaFKBR+ZargEZUrxdKQbbT//Z1guVN1yB1rNVTM0ifcmua3jqLm/Mt/GSw6ensUwzlULsla9L3zhpvbpt3P7nLa3wOWKqhZV5uYZX1/tM21GOrZZ7kdjyRYxCxvOOxRR0jAMh9FQc3arhMsr6B9KNVQGfBsIFMFnX/C+IX2a44iV7uPbyiGkyxvKBhMsDzpf5KlCh4nsIKCx6mRXB1yxZqaYBtsPjmSix1vvVwTE8zUUyN5duexJkaywE+MZA29OsFMNTWSZw8I1suRDNs1loSQdJCfVcEpQsgEM0yN5It7aJkcyeMJ1jTAqvGGmySkB0MkNJTrFAmF+vOIFgohVKMdRJaqshxeP1iqDC8J7XWCBUIDuSSkhIqEUJDLvLJwGF4SSna2lNAmlqQdEdpRlugOMinXYGeL9dfuCYabqL8oVzGqP1HwFbnwe9SYUMNgZxNC6Q5so6HKcrgDTxEa7myzu1Su0dp79ZpcSmgs17j+vIImMdSog6SGGnUQmxhq2EEGhhqx+x9MLWVNndaHVAAAAABJRU5ErkJggg==" alt="" draggable="false"><canvas class="cv px"></canvas><video class="" data-p="media/fin-w.mp4" data-pp="media/fin-w.webp" data-l="media/fin-l.mp4" data-lp="media/fin-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="0"></video><video class="" data-p="media/blue-w.mp4" data-pp="media/blue-w.webp" data-l="media/blue-l.mp4" data-lp="media/blue-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="1"></video><video class="" data-p="media/fate-w.mp4" data-pp="media/fate-w.webp" data-l="media/fate-l.mp4" data-lp="media/fate-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="2"></video><video class="" data-p="media/code-w.mp4" data-pp="media/code-w.webp" data-l="media/code-l.mp4" data-lp="media/code-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="3"></video><video class="" data-p="media/let-w.mp4" data-pp="media/let-w.webp" data-l="media/let-l.mp4" data-lp="media/let-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="4"></video><video class="" data-p="media/pha-w.mp4" data-pp="media/pha-w.webp" data-l="media/pha-l.mp4" data-lp="media/pha-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="5"></video><video class="" data-p="media/link-w.mp4" data-pp="media/link-w.webp" data-l="media/link-l.mp4" data-lp="media/link-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="6"></video><video class="" data-p="media/promo-w.mp4" data-pp="media/promo-w.webp" data-l="media/promo-l.mp4" data-lp="media/promo-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="7"></video><video class="film" muted playsinline preload="none" aria-label="Demo"></video></div>
-<div class="side"><div class="box"><h2><span class="nm"></span><small class="kd"></small></h2><p><span class="typed" aria-hidden="true"></span><span class="full"></span></p></div><div class="facts"><dl></dl><div class="opts"></div></div></div>
+<div class="side"><div class="box"><h2><span class="nm"></span><small class="kd"></small></h2><p><span class="typed" aria-hidden="true"></span><span class="full"></span></p><p class="mk"></p></div><div class="facts"><dl></dl><div class="opts"></div></div></div>
 <div class="flt" role="group" aria-label="Show only"><button class="fk" aria-pressed="false"><span>Sites</span></button><button class="fk" aria-pressed="false"><span>Apps</span></button><button class="fk" aria-pressed="false"><span>Games</span></button><button class="fk" aria-pressed="false"><span>Design</span></button></div>
 <div class="grid"><div class="slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="tile" data-i="0" aria-label="Finance Tracker"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAA0ElEQVR4nHXQr07CURxA8c/vegVkbhpkFpPBYDUYLG4yswUyiaDJZNRo8gF8C1/EJo/A5nDjEvg78WswaDGdcMrZqQImCfgPgx6JtyvEurUfRXzFOEoyH/RJasM+2ez5s02MYhUla3Yd34rR01kUMc2t+yJGR69RkuZpnaR2MSRbvWirIiomybx7STa9HmHeabXuSlq+36y2KHs2leTDmlx1xrblOHE4o0D5G1/JjUeWP64qqYEkZZBTg5At2JGqB3Yl5/SIhY0oSd0Bmfgd8g2XYk4g5y0w7QAAAABJRU5ErkJggg==" alt="" draggable="false"><img class="c" src="media/tile-fin.webp" alt="" draggable="false"></button><button class="tile" data-i="1" aria-label="Blue Rocket Coffee"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAf0lEQVR4nJ3PMQ4BYQBE4e8fG1EQOqU9ghOIoziCSnQcbVudG9jSDShkV7EqHS95mfYNf5PBgCohumFKJkRnSvTnmrB9Euo1ikOzkP54GV2xWt5g1L/AqSU0oDz2MO87YlZfGrSbdg2HHWE/tLRXojR3KOMJUbygqj7V+f7wM2/GtBwEfv3/1QAAAABJRU5ErkJggg==" alt="" draggable="false"><img class="c" src="media/tile-blue.webp" alt="" draggable="false"></button><button class="tile" data-i="2" aria-label="Up To Fate"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAABGklEQVR4nAXBPSxDURiA4fd8btKGAZNFtTajyWLoFdqExWQytPETg8Vi81OT0WZpJI3xLu0moUlP04GExVDpxBUGiWg/EtK4co/nIehGrqfkfnZdQQniWVdV2erMUIOge+V6KuW3y34Rgu5sWFVj2uXh5UmCOKr0lNzjri2obGbyUxnMaLXRfLoniBtRWmUVmwc5hzpIDUIwzhlnPoW4FIMQ+zINcwfuL6Ecxu73RCl87T0nVDJsLL1CWv2xpkqFUC24kJRRqUvyUyDlW4ziLMkB9frgO7ykRW+RItd34FWOpg6Bb9zxtcog7xfACuzP7xCVyLZU1hhvL+Cd3XC5iLe6bQfsBw2La6k3sW46QCPMRi/qnQ75DyP8A6g0getGBa9KAAAAAElFTkSuQmCC" alt="" draggable="false"><img class="c" src="media/tile-fate.webp" alt="" draggable="false"></button><button class="tile" data-i="3" aria-label="Up To Code"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAiElEQVR4nHXNsQnCYBCG4SeXWAiOIEacJIUbOI2FcL1L2LmCoMNkAhcQo8WvIhKvebn7uPcjDkAH761qk1AlwlCwUCfmbU1Y2/UCsoBAvpB/snopL9/Hnz/jGX2bvZAfZ2qQ/bvvtTViP5w0Hsd6pnG+bu+CW1FPirYq6mnBpiNYHT61pKXxeQJz6h8EpecMhAAAAABJRU5ErkJggg==" alt="" draggable="false"><img class="c" src="media/tile-code.webp" alt="" draggable="false"></button><button class="tile" data-i="4" aria-label="Letter Adventure"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAArklEQVR4nHXQsU3DUBhF4c+/jLAUKXIHQpbsETJCRsgoHsEjMAKjuHTHCFiiSfmgABdOHoWhQXCrc6uje/mVYiA2jI2C6x9tDnv0NMK0e+rQtEuv9P6W4SZnwpVBKDkKFZ2wbIaKWqinM8G4VqJkXmptfn7NqTQfLGhzXg60L59JSOdE8NAR3N0n3OY8Cuv3ks2+Yxbq4fIodOM6oS+ODVIx7IUTH8IY1v/W/nwCX/seOJHLkkaQAAAAAElFTkSuQmCC" alt="" draggable="false"><img class="c" src="media/tile-let.webp" alt="" draggable="false"></button><button class="tile" data-i="5" aria-label="Angel Drugstore"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAV0lEQVR4nL3OsQ2DMBQA0ceHMkMkDOV1WCciS2QJ2sxgKlxY+hRkBqqr7nRDwh7ALfhUZDdkDUd/IY9uqaFZvwLlEmZC82PCugkPBdnez6z/ymTMu+bhBDjqHmvIvKl2AAAAAElFTkSuQmCC" alt="" draggable="false"><img class="c" src="media/tile-pha.webp" alt="" draggable="false"></button><button class="tile" data-i="6" aria-label="LINK"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAYklEQVR4nI2QOwqAQAwFJ2GLFII5wt7/VHuEtYugaLG4+EOsHvMmaZ5sAJMCwD1mf5arA7WXwZSLYpCzElAOSgR5fHdXkiWZ4YqB0xwyLJijEVA5uy8qSErYj8v/f91JG2sHHGAuysYawyoAAAAASUVORK5CYII=" alt="" draggable="false"><img class="c" src="media/tile-link.webp" alt="" draggable="false"></button><button class="tile" data-i="7" aria-label="Promo design"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAABFUlEQVR4nD3HvUsCcRjA8e/z87QjUk8wHHo526Kgl0EShDwhmm+xMaStzcWlodwd/BOSaign9xb/BIdeptDCoSmKhso772kI+mwf+CcDAMzqXy0MlL8TGPCsCSAaGYwkkF1ItVVHgKt6B3ZZNcLYHvyArdrWJhkNZdo3E4yaPLFGyFmN2HNY1HdjhmTzI2P6HObzEtf63Pm2pFvjta8KSefUcweki3qhHdLZT1WfVPNSdcSyzDxOPSMbr2OpkXuqF6pY9ooze7PO0lQaVYcFbWl3i2S1cr/nkFJ9644k7oOGVnSgREWJ+wE9TxJXREcPIrFKEA8wnQ6bHcgMyGGlThbt6w/m3WHT9SndBi9uT3Ym+8eF0i9QC2RLSmWj9AAAAABJRU5ErkJggg==" alt="" draggable="false"><img class="c" src="media/tile-promo.webp" alt="" draggable="false"></button><button class="tile" data-i="8" aria-label="About Patrick"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAQ0lEQVR4nGNgoCZg/v+B/wADE4TDxMDAY8CA4B1kOIDEY3AQQOYdYEDi2TMg8xi+IPMOCqDIIVEsDAwMH/5il6MqAACFlwmsmcPgUAAAAABJRU5ErkJggg==" alt="" draggable="false"></button><button class="tile" data-i="9" aria-label="n8n automations, locked"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAeUlEQVR4nG2QsQ2EQAwEh6MAt+BO+NIcXlmUQAmU4M8IkPaD0wH3YhNrNVqv7KkCHDRNzlMVIG6vhNLZrJOAWSfgti542QF2qmEEGHYF+ug7DQNcUjpIyps1B98ht30I0LokxYFHn1IZoGy5t77GHIP3vj8Nt49/+QFeVDxAzF/m7QAAAABJRU5ErkJggg==" alt="" draggable="false"></button><button class="tile" data-i="10" aria-label="New game: start a project with me"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAIklEQVR4nGNgoC6Qb2BgYIIwiacYGOT//28gTiW5NlARAAC1JAQCZPVSRQAAAABJRU5ErkJggg==" alt="" draggable="false"></button></div>
 <div class="keys" aria-hidden="true"><span class="k"><kbd data-k="left"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M7 1 1 6l6 5z" fill="currentColor"></path></svg></kbd><kbd data-k="right"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M4 1l6 5-6 5z" fill="currentColor"></path></svg></kbd>Move</span><span class="k"><kbd data-k="up"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 9l4.500-6L10 9z" fill="currentColor"></path></svg></kbd><em class="ft">Filter</em></span><span class="k"><kbd data-k="a" class="w">Enter</kbd><em>Open</em></span><span class="k"><kbd data-k="b" class="w">Esc</kbd>Back</span><span class="k"><kbd data-k="m">M</kbd><em class="ms">Sound on</em></span></div>
@@ -1147,7 +1206,7 @@ body {
 <div class="world" aria-hidden="true"><div><picture><source media="(min-width:860px) and (min-height:480px) and (min-aspect-ratio:28/25)" srcset="media/world-l.webp"><img class="art px" src="media/world.webp" alt="" draggable="false"></picture></div></div>
 <p class="sr" aria-live="polite"></p>
 </div><p class="turn"><b>Turn your phone.</b>This needs a taller screen.</p></div>
-<noscript><div class="plain"><h1>Patrick Sandoval, designer who builds with AI</h1><p>Websites, apps, games and promo design by Patrick Sandoval from Malolos, Bulacan. Press start and pick a project.</p><ul><li>Finance Tracker. An Android app that tells me if I’ll make it to payday. <a href="https://github.com/frxstph/finance-tracker">See the code</a></li><li>Blue Rocket Coffee. A booking site for a friend’s espresso cart. <a href="https://blue-rocket-site.vercel.app">Open the site</a></li><li>Up To Fate. An action RPG in the spirit of old PSP games.</li><li>Up To Code. A dungeon you clear by typing real Java.</li><li>Letter Adventure. A reading game I made for my daughter.</li><li>Angel Drugstore. A pharmacy site with 623 items and three branches. <a href="https://angel-farmaciasanjose.pages.dev">Open the site</a></li><li>LINK. A pharmacy system where AI drafts and the owner approves.</li><li>Promo design. 730+ ads, banners and popups for 10 online brands. <a href="design.html">See more designs</a></li></ul><p><a href="mailto:patrickangelosandoval@gmail.com">patrickangelosandoval@gmail.com</a>, <a href="https://linkedin.com/in/patrick-sandoval-8133aa132">LinkedIn</a>, <a href="https://github.com/frxstph">GitHub</a></p></div></noscript>
+<noscript><div class="plain"><h1>Patrick Sandoval, designer who builds with AI</h1><p>Websites, apps, games and promo design by Patrick Sandoval from Malolos, Bulacan. Press start and pick a project.</p><ul><li>Finance Tracker. An Android app that tells me if I’ll make it to payday. Built with Flutter, Dart, SQLite, GitHub Actions. <a href="https://github.com/frxstph/finance-tracker">See the code</a></li><li>Blue Rocket Coffee. A booking site for a friend’s espresso cart. Built with Astro, JavaScript, Google Apps Script. <a href="https://blue-rocket-site.vercel.app">Open the site</a></li><li>Up To Fate. An action RPG in the spirit of old PSP games. Built with Godot 4, C#, xUnit.</li><li>Up To Code. A dungeon you clear by typing real Java. Built with Godot, C#. <a href="https://frxstph.itch.io/up-to-code">Get it on itch.io</a></li><li>Letter Adventure. A reading game I made for my daughter. Built with HTML, CSS, JavaScript, Web Speech API.</li><li>Angel Drugstore. A pharmacy site with 623 items and three branches. Built with HTML, CSS, JavaScript, Python. <a href="https://angel-farmaciasanjose.pages.dev">Open the site</a></li><li>LINK. A pharmacy system where AI drafts and the owner approves. Built with React, TypeScript, Node.js, SQLite, MCP.</li><li>Promo design. 730+ ads, banners and popups for 10 online brands. Made with Canva, AI image tools. <a href="design/">See more designs</a></li></ul><p><a href="mailto:patrickangelosandoval@gmail.com">patrickangelosandoval@gmail.com</a>, <a href="https://linkedin.com/in/patrick-sandoval-8133aa132">LinkedIn</a>, <a href="https://github.com/frxstph">GitHub</a></p></div></noscript>
 <script>
 class Site {
   constructor(root, opts) {
@@ -1516,7 +1575,7 @@ class Site {
       keys,
       snap,
     } = this.kit();
-    const L = [{"id": "fin", "t": "Finance Tracker", "k": "Android app", "one": "An Android app that tells me if I’ll make it to payday.", "more": "Type a price and see what’s left to spend each day. Pay off a debt and the coin throws a small party. It all works offline.", "w": "", "facts": [["Kind", "Android app"], ["Version", "1.33"], ["Tests", "229"]], "go": ["See the code", "https://github.com/frxstph/finance-tracker"], "film": "media/film-finance.mp4", "post": "media/film-finance.webp", "len": "Watch the demo"}, {"id": "blue", "t": "Blue Rocket", "k": "Website", "one": "A booking site for a friend’s espresso cart.", "more": "Set a date and your guest count, and it suggests a package. Requests land in a Google Sheet, so there’s no server to pay for.", "w": "", "facts": [["Kind", "Website"], ["Status", "Live"], ["Made for", "A friend’s cart"]], "go": ["Open the site", "https://blue-rocket-site.vercel.app"], "film": "media/film-blue-rocket.mp4", "post": "media/film-blue-rocket.webp", "len": "Watch the demo"}, {"id": "fate", "t": "Up To Fate", "k": "Action RPG", "one": "An action RPG in the spirit of old PSP games.", "more": "My own game, still a prototype. Hunt, craft, change jobs, fight again.", "w": "", "facts": [["Kind", "Action RPG"], ["Status", "Prototype"], ["Engine", "Godot 4"]], "go": null, "film": "media/film-up-to-fate.mp4", "post": "media/film-up-to-fate.webp", "len": "Watch it played"}, {"id": "code", "t": "Up To Code", "k": "Learning game", "one": "A dungeon you clear by typing real Java.", "more": "My college capstone, with a team of four. I built the game.", "w": "", "facts": [["Kind", "Learning game"], ["Made for", "My capstone"], ["Weapon", "Real Java"]], "go": null, "film": "media/film-up-to-code.mp4", "post": "media/film-up-to-code.webp", "len": "Watch it played"}, {"id": "let", "t": "Letter Adventure", "k": "Reading game", "one": "A reading game I made for my daughter.", "more": "Sunny shows a picture and asks for its first letter. Get five right and the confetti comes out.", "w": "", "facts": [["Kind", "Reading game"], ["Games inside", "5"], ["Made for", "My daughter"]], "go": null, "film": null, "post": null, "len": ""}, {"id": "pha", "t": "Angel Drugstore", "k": "Website", "one": "A pharmacy site with 623 items and three branches.", "more": "Search in English or Tagalog, see which branch is open right now, and message a real person to order.", "w": "", "facts": [["Kind", "Website"], ["Status", "Live"], ["Items", "623"]], "go": ["Open the site", "https://angel-farmaciasanjose.pages.dev"], "film": "media/film-pharmacy.mp4", "post": "media/film-pharmacy.webp", "len": "Watch the demo"}, {"id": "link", "t": "LINK", "k": "Web app", "one": "A pharmacy system where AI drafts and the owner approves.", "more": "27 screens, from the sales counter to payroll. AI drafts the orders and price changes. Nothing moves until the owner says yes.", "w": "", "facts": [["Kind", "Web app"], ["Status", "In progress"], ["Screens", "27"]], "go": null, "film": "media/film-link.mp4", "post": "media/film-link.webp", "len": "Watch the demo"}, {"id": "promo", "t": "Promo design", "k": "Graphic design", "one": "730+ ads, banners and popups for 10 online brands.", "more": "My design job right now. Every brand keeps one look, from a tiny icon to a full popup.", "w": "", "facts": [["Kind", "Graphic design"], ["Files", "730+"], ["Brands", "10"]], "go": ["See more designs", "design.html"], "film": null, "post": null, "len": ""}, {"more": "Promo designer by day, finishing my IT degree at STI College Malolos. Before this: seven years of music and three of accountancy.", "facts": [["Class", "Designer"], ["Graduating", "2027"], ["Open to", "Remote work"]], "id": "me", "t": "Player one", "k": "That’s me", "one": "Patrick Sandoval, from Malolos, Bulacan. I design it, build it and test it.", "w": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAAB0AQAAAADlNTB6AAADr0lEQVR4nHWWv27jRhDGf8tsAMGV/AIngkUgCMgjBFAht6kEVwfGRaxHCJTmwHNxIPQGd5XhItDxHQI4L3FWgIBH30MEarJMMbN/SNPsdojZD99+882MYfYA7lQ14E5VXUC7lxDAdg1wtQGwctiswZItr+k6ilve3lDUnLsuW+7oOoA5AJdzAKMHwHBx769v9xxy3KnSA9gN/nr4XhAllK2aB8hWTZND0fgDo+vBxJDR64UQwk5CU4RgswUMRc25pKg5v+uyZcW/NxqaIqQhM7vLlRBfqgG7F4Tie1p9r6KmLMl+2PEIq1vadpKQhoxe33yp8J8qGAgNvu0asEUNXUdRxixVMFw/+ISplyvB0pDXxqZJKpdX6H3f9x0LFxSMhEz8pfDWK/QU79MCCXKlWZsNgClqUejpHfTfuT5D5crDE5q+753pXVTQNqpQxFIFZ0GuNEvhVyrXU58tvr6RJ7zln44c47EcC7dQLHmTz1rxCZYoeAz1l2ZJyP6hhvoJvvGcfw1y5aEajMM4eQ0N2c9qqIilct2H+kuyVC68od47FvJLDbcM9WfCryHWIU+wtIPkwVBJlj6h3XFzQ7HjR9PTS7VIB/kQDGX6vtesS8X6qIYaYLV7Dm/whkqyJGStN9SfwDeRSxT84BsUSUVdag1/0gY1xmqcarNdxyyvoL0+P5Itr/mrzyQpUwV/Vaw5xgEsXHjCuf3kTtXFfYKVHaWDOHz/i1mhJTaFKBR+ZargEZUrxdKQbbT//Z1guVN1yB1rNVTM0ifcmua3jqLm/Mt/GSw6ensUwzlULsla9L3zhpvbpt3P7nLa3wOWKqhZV5uYZX1/tM21GOrZZ7kdjyRYxCxvOOxRR0jAMh9FQc3arhMsr6B9KNVQGfBsIFMFnX/C+IX2a44iV7uPbyiGkyxvKBhMsDzpf5KlCh4nsIKCx6mRXB1yxZqaYBtsPjmSix1vvVwTE8zUUyN5duexJkaywE+MZA29OsFMNTWSZw8I1suRDNs1loSQdJCfVcEpQsgEM0yN5It7aJkcyeMJ1jTAqvGGmySkB0MkNJTrFAmF+vOIFgohVKMdRJaqshxeP1iqDC8J7XWCBUIDuSSkhIqEUJDLvLJwGF4SSna2lNAmlqQdEdpRlugOMinXYGeL9dfuCYabqL8oVzGqP1HwFbnwe9SYUMNgZxNC6Q5so6HKcrgDTxEa7myzu1Su0dp79ZpcSmgs17j+vIImMdSog6SGGnUQmxhq2EEGhhqx+x9MLWVNndaHVAAAAABJRU5ErkJggg==", "go": null, "film": null, "post": null, "len": ""}, {"more": "", "facts": null, "id": "lock", "t": "n8n automations", "k": "Locked", "one": "Bookings, follow-ups and reminders. Not filmed yet, so this slot stays locked.", "w": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAAB0AQAAAADlNTB6AAACA0lEQVR4nO2WP5LTMBSHPymZrDvK7UBDySXCDegYKootOQEVIyoYLrD9Vjt7BKo9BlXGRwgFMy4y0hZ6cvTHtrxh6HhNnMQ///Tpye89BWDpSGIALEuhxisjn/3i/YmqK55tGVaoAHS8cOu8CioC2SKYeJnMq4mmaioAuwwmXnrcQujbaGrEMh8AuA/LGxbBgpfR4MLtr9eQqYil3efNCcUPNwW28T79uh2pzl70Fdgr71P7rWAZ7QLXgwvLG5ZUSqjA9f7rtz/bOws4+rCMjO9jssIOCxoTvWR9OdgJTgVXSNbu18hVg5UqK1iMXrIvLS+jAbsLqjss44bOqrqQLZN4Cdgars5dbzwcf9oBOORWe++9P5ZcRoO7HbnoC65KFbfN7kQ1YKNwXhXThbvl97vHaa69P+5LL22A7ot42aFO2N7bq0u47JU/vk29wjH8LqpPN5NchVfKxVy+JrlCvki4DvKXC5m7BuD9s7lqLzmHMV8T57BSyTnEnL0OlO/XLBc7ePEIbybSNXMOMfrMVWNNnkOpG+GHc91YUCki2Et5v/rJgpiHYlU9rFQCFltRLNeLTUWRdy9RNuu8gCVeNBvYpf1LwOLoENvXiv6VkTWpgqpuzK2B4+J5Y2LgWDlvJHPUmkEqqHKy5hh1YSh5eoLWHg//yovS65/E6JXt4f94TjwB3h0QBxMGkt0AAAAASUVORK5CYII=", "go": null, "film": null, "post": null, "len": ""}, {"more": "", "facts": null, "id": "new", "t": "New game", "k": "Your project", "one": "Got something slow, boring or missing? We could build it together.", "w": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAAB0AQAAAADlNTB6AAAA80lEQVR4nO2TvQ3CMBBGvyQWQnQU9IhFoAgjsELmcMkYKCUjQEGmoIxgAWiRgJjOP5HOMkeIXOSK6KzP755tKcBQQ/2tlhd7ldIbhTS91J8fBkYSia1uHxLAOOheVmVKqeZr1xOkqz1QtCaaZSPMvgwALIzpWuj2CgDpXLsczn0N3htarrrlErULNmYt9ro9SwCTXdAJS+OSANIwiucKpNxKaCrJdfSqAIiVcRWGqgCMCkNtKJVKFBW9fdSJRfFcRxZ179F1oyLvyx9YFMslyCgWV/fUjKSs/6sj15TlWrMoniunIkTiIhn/CXt0xUKVVOKjPqDcivyMwdzkAAAAAElFTkSuQmCC", "go": null, "film": null, "post": null, "len": ""}],
+    const L = [{"id": "fin", "t": "Finance Tracker", "k": "Android app", "one": "An Android app that tells me if I’ll make it to payday.", "more": "Type a price and see what’s left to spend each day. Pay off a debt and the coin throws a small party. It all works offline.", "made": ["Built with", "Flutter, Dart, SQLite, GitHub Actions"], "w": "", "facts": [["Kind", "Android app"], ["Version", "1.33"], ["Tests", "229"]], "go": ["See the code", "https://github.com/frxstph/finance-tracker"], "film": "media/film-finance.mp4", "post": "media/film-finance.webp", "len": "Watch the demo"}, {"id": "blue", "t": "Blue Rocket", "k": "Website", "one": "A booking site for a friend’s espresso cart.", "more": "Set a date and guest count, and it suggests a package. Requests go to a Google Sheet, so there’s no server to pay for.", "made": ["Built with", "Astro, JavaScript, Google Apps Script"], "w": "", "facts": [["Kind", "Website"], ["Status", "Live"], ["Made for", "A friend’s cart"]], "go": ["Open the site", "https://blue-rocket-site.vercel.app"], "film": "media/film-blue-rocket.mp4", "post": "media/film-blue-rocket.webp", "len": "Watch the demo"}, {"id": "fate", "t": "Up To Fate", "k": "Action RPG", "one": "An action RPG in the spirit of old PSP games.", "more": "My own game, still a prototype. Hunt, craft, change jobs, fight again.", "made": ["Built with", "Godot 4, C#, xUnit"], "w": "", "facts": [["Kind", "Action RPG"], ["Status", "Prototype"], ["Monsters", "34"]], "go": null, "film": "media/film-up-to-fate.mp4", "post": "media/film-up-to-fate.webp", "len": "Watch it played"}, {"id": "code", "t": "Up To Code", "k": "Learning game", "one": "A dungeon you clear by typing real Java.", "more": "My college capstone, with a team of four. I built the game. It’s a free download for Windows.", "made": ["Built with", "Godot, C#"], "w": "", "facts": [["Kind", "Learning game"], ["Made for", "My capstone"], ["Weapon", "Real Java"]], "go": ["Get it on itch.io", "https://frxstph.itch.io/up-to-code"], "film": "media/film-up-to-code.mp4", "post": "media/film-up-to-code.webp", "len": "Watch it played"}, {"id": "let", "t": "Letter Adventure", "k": "Reading game", "one": "A reading game I made for my daughter.", "more": "Sunny shows a picture and asks for its first letter. Get five right and the confetti comes out.", "made": ["Built with", "HTML, CSS, JavaScript, Web Speech API"], "w": "", "facts": [["Kind", "Reading game"], ["Games inside", "5"], ["Made for", "My daughter"]], "go": null, "film": null, "post": null, "len": ""}, {"id": "pha", "t": "Angel Drugstore", "k": "Website", "one": "A pharmacy site with 623 items and three branches.", "more": "Search in English or Tagalog, see which branch is open right now, and message a real person to order.", "made": ["Built with", "HTML, CSS, JavaScript, Python"], "w": "", "facts": [["Kind", "Website"], ["Status", "Live"], ["Items", "623"]], "go": ["Open the site", "https://angel-farmaciasanjose.pages.dev"], "film": "media/film-pharmacy.mp4", "post": "media/film-pharmacy.webp", "len": "Watch the demo"}, {"id": "link", "t": "LINK", "k": "Web app", "one": "A pharmacy system where AI drafts and the owner approves.", "more": "27 screens, from the sales counter to payroll. AI drafts the orders and price changes. Nothing moves until the owner says yes.", "made": ["Built with", "React, TypeScript, Node.js, SQLite, MCP"], "w": "", "facts": [["Kind", "Web app"], ["Status", "In progress"], ["Screens", "27"]], "go": null, "film": "media/film-link.mp4", "post": "media/film-link.webp", "len": "Watch the demo"}, {"id": "promo", "t": "Promo design", "k": "Graphic design", "one": "730+ ads, banners and popups for 10 online brands.", "more": "My design job right now. Every brand keeps one look, from a tiny icon to a full popup.", "made": ["Made with", "Canva, AI image tools"], "w": "", "facts": [["Kind", "Graphic design"], ["Files", "730+"], ["Brands", "10"]], "go": ["See more designs", "design/"], "film": null, "post": null, "len": ""}, {"more": "Promo designer by day, finishing my IT degree at STI College Malolos. Before this: seven years of music and three of accountancy.", "facts": [["Class", "Designer"], ["Graduating", "2027"], ["Open to", "Remote work"]], "made": null, "id": "me", "t": "Player one", "k": "That’s me", "one": "Patrick Sandoval, from Malolos, Bulacan. I design it, build it and test it.", "w": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAAB0AQAAAADlNTB6AAADr0lEQVR4nHWWv27jRhDGf8tsAMGV/AIngkUgCMgjBFAht6kEVwfGRaxHCJTmwHNxIPQGd5XhItDxHQI4L3FWgIBH30MEarJMMbN/SNPsdojZD99+882MYfYA7lQ14E5VXUC7lxDAdg1wtQGwctiswZItr+k6ilve3lDUnLsuW+7oOoA5AJdzAKMHwHBx769v9xxy3KnSA9gN/nr4XhAllK2aB8hWTZND0fgDo+vBxJDR64UQwk5CU4RgswUMRc25pKg5v+uyZcW/NxqaIqQhM7vLlRBfqgG7F4Tie1p9r6KmLMl+2PEIq1vadpKQhoxe33yp8J8qGAgNvu0asEUNXUdRxixVMFw/+ISplyvB0pDXxqZJKpdX6H3f9x0LFxSMhEz8pfDWK/QU79MCCXKlWZsNgClqUejpHfTfuT5D5crDE5q+753pXVTQNqpQxFIFZ0GuNEvhVyrXU58tvr6RJ7zln44c47EcC7dQLHmTz1rxCZYoeAz1l2ZJyP6hhvoJvvGcfw1y5aEajMM4eQ0N2c9qqIilct2H+kuyVC68od47FvJLDbcM9WfCryHWIU+wtIPkwVBJlj6h3XFzQ7HjR9PTS7VIB/kQDGX6vtesS8X6qIYaYLV7Dm/whkqyJGStN9SfwDeRSxT84BsUSUVdag1/0gY1xmqcarNdxyyvoL0+P5Itr/mrzyQpUwV/Vaw5xgEsXHjCuf3kTtXFfYKVHaWDOHz/i1mhJTaFKBR+ZargEZUrxdKQbbT//Z1guVN1yB1rNVTM0ifcmua3jqLm/Mt/GSw6ensUwzlULsla9L3zhpvbpt3P7nLa3wOWKqhZV5uYZX1/tM21GOrZZ7kdjyRYxCxvOOxRR0jAMh9FQc3arhMsr6B9KNVQGfBsIFMFnX/C+IX2a44iV7uPbyiGkyxvKBhMsDzpf5KlCh4nsIKCx6mRXB1yxZqaYBtsPjmSix1vvVwTE8zUUyN5duexJkaywE+MZA29OsFMNTWSZw8I1suRDNs1loSQdJCfVcEpQsgEM0yN5It7aJkcyeMJ1jTAqvGGmySkB0MkNJTrFAmF+vOIFgohVKMdRJaqshxeP1iqDC8J7XWCBUIDuSSkhIqEUJDLvLJwGF4SSna2lNAmlqQdEdpRlugOMinXYGeL9dfuCYabqL8oVzGqP1HwFbnwe9SYUMNgZxNC6Q5so6HKcrgDTxEa7myzu1Su0dp79ZpcSmgs17j+vIImMdSog6SGGnUQmxhq2EEGhhqx+x9MLWVNndaHVAAAAABJRU5ErkJggg==", "go": null, "film": null, "post": null, "len": ""}, {"more": "", "facts": null, "made": null, "id": "lock", "t": "n8n automations", "k": "Locked", "one": "Bookings, follow-ups and reminders. Not filmed yet, so this slot stays locked.", "w": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAAB0AQAAAADlNTB6AAACA0lEQVR4nO2WP5LTMBSHPymZrDvK7UBDySXCDegYKootOQEVIyoYLrD9Vjt7BKo9BlXGRwgFMy4y0hZ6cvTHtrxh6HhNnMQ///Tpye89BWDpSGIALEuhxisjn/3i/YmqK55tGVaoAHS8cOu8CioC2SKYeJnMq4mmaioAuwwmXnrcQujbaGrEMh8AuA/LGxbBgpfR4MLtr9eQqYil3efNCcUPNwW28T79uh2pzl70Fdgr71P7rWAZ7QLXgwvLG5ZUSqjA9f7rtz/bOws4+rCMjO9jssIOCxoTvWR9OdgJTgVXSNbu18hVg5UqK1iMXrIvLS+jAbsLqjss44bOqrqQLZN4Cdgars5dbzwcf9oBOORWe++9P5ZcRoO7HbnoC65KFbfN7kQ1YKNwXhXThbvl97vHaa69P+5LL22A7ot42aFO2N7bq0u47JU/vk29wjH8LqpPN5NchVfKxVy+JrlCvki4DvKXC5m7BuD9s7lqLzmHMV8T57BSyTnEnL0OlO/XLBc7ePEIbybSNXMOMfrMVWNNnkOpG+GHc91YUCki2Et5v/rJgpiHYlU9rFQCFltRLNeLTUWRdy9RNuu8gCVeNBvYpf1LwOLoENvXiv6VkTWpgqpuzK2B4+J5Y2LgWDlvJHPUmkEqqHKy5hh1YSh5eoLWHg//yovS65/E6JXt4f94TjwB3h0QBxMGkt0AAAAASUVORK5CYII=", "go": null, "film": null, "post": null, "len": ""}, {"more": "", "facts": null, "made": null, "id": "new", "t": "New game", "k": "Your project", "one": "Got something slow, boring or missing? We could build it together.", "w": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAAB0AQAAAADlNTB6AAAA80lEQVR4nO2TvQ3CMBBGvyQWQnQU9IhFoAgjsELmcMkYKCUjQEGmoIxgAWiRgJjOP5HOMkeIXOSK6KzP755tKcBQQ/2tlhd7ldIbhTS91J8fBkYSia1uHxLAOOheVmVKqeZr1xOkqz1QtCaaZSPMvgwALIzpWuj2CgDpXLsczn0N3htarrrlErULNmYt9ro9SwCTXdAJS+OSANIwiucKpNxKaCrJdfSqAIiVcRWGqgCMCkNtKJVKFBW9fdSJRfFcRxZ179F1oyLvyx9YFMslyCgWV/fUjKSs/6sj15TlWrMoniunIkTiIhn/CXt0xUKVVOKjPqDcivyMwdzkAAAAAElFTkSuQmCC", "go": null, "film": null, "post": null, "len": ""}],
       MASK = ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAALElEQVR4XmNgYGD4D8W4AF55JpzahjQgKUyGSRiQ5Gd0MEzCAB2QFCbDIAwAsdIP+VIGF+IAAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAJUlEQVR4XmNgYGD4D8UwQBKfCa5tSAOS/IweZqNhwDAaBsMjDABNWx/ppEvuWQAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAASElEQVR4XmNgYGD4D8UwQBKfCa6NCgDdZnSAVZ4qLiDJz+hhRrELGPGEHchlIIBLDVieYhdg+InUdEEVF+BKgaPpAJJLaZ8OABISK+khuqRUAAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAOklEQVR4XmNgYGD4D8UwQBKfCa6NTMCIpA9kMwjAxIjiU+wCECDJz+jqKXbBaBgg4hwWuqPpYCDyAgCd5S/xB26uwQAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAPUlEQVR4XmNkYGD4z4AdMEKF8coz4dBMNIDZAgIwm9Btxsunigtw2YwOsIYJVVwAAwMfBuhgNB1gguGaDgDmGxoTBGrtjwAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAALElEQVR4XmNkYGD4z0ABYKJALxgwIhkAcwlMjCg+VVwwGgaj6QCU6kZ6OgAAf4gUESnrUGAAAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAO0lEQVR4XmNkYGD4z0ABYKJALxhgM4CRgQGMcQEUeYpdADJtYMMA2a+4XAJTg1V+GITBaDpATfMDkw4AAwAIHWQFrhUAAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAH0lEQVR4XmNkYGD4z0ABYKJALxiMGjAaBqPpYLDkBQBNQAEfwTP4sgAAAABJRU5ErkJggg=="],
       CUR = "<svg width=\"10\" height=\"12\" viewBox=\"0 0 10 12\" aria-hidden=\"true\" shape-rendering=\"crispEdges\"><path d=\"M0 0h2v2h2v2h2v1h2v2H6v1H4v2H2v2H0z\" fill=\"currentColor\"><\/path><\/svg>",
       LEV = {"fin": [0.12, 0.88, 1], "blue": [0.05, 0.88, 0.9], "fate": [0.05, 0.88, 0.95], "code": [0.3, 0.9, 0.62], "let": [0.05, 0.88, 1], "pha": [0.05, 0.88, 1], "link": [0.2, 0.88, 1], "promo": [0.05, 0.88, 1]},
@@ -1537,6 +1596,7 @@ class Site {
       box = $('.box'),
       nm = $('.box .nm'),
       kd = $('.box .kd'),
+      mk = $('.box .mk'),
       typed = $('.typed'),
       full = $('.full'),
       tiles = $$('.tile'),
@@ -1687,11 +1747,13 @@ class Site {
     });
 
     /* words arrive one letter at a time; tap the box to finish the line */
-    const say = (name, kind, text) => {
+    const say = (name, kind, text, made) => {
       nm.textContent = name;
       kd.textContent = kind || '';
       full.textContent = text;
-      live.textContent = name + '. ' + text;
+      mk.textContent = made ? made[1] : '';
+      mk.dataset.k = made ? made[0] + ' ' : '';
+      live.textContent = name + '. ' + text + (made ? ' ' + made.join(' ') + '.' : '');
       W.clearInterval(tk);
       if (calm) {
         typed.textContent = text;
@@ -1803,8 +1865,8 @@ class Site {
       });
       if (tiles.includes(D.activeElement)) tiles[i].focus({ preventScroll: true });
       const g = L[i];
-      if (wide) setFacts(g.facts);
-      say(g.t, g.k, g.one);
+      if (wide) setFacts(g.facts, g.made);
+      say(g.t, g.k, g.one, g.made);
       show(i);
       if (!quiet) {
         S.move();
@@ -1980,12 +2042,14 @@ class Site {
       });
       lit(0);
     };
-    const setFacts = (a) => {
+    /* three facts, then what it was made with on a row of its own. On a phone that row sits in the box, under the words */
+    const setFacts = (a, made) => {
       facts.textContent = '';
-      (a || []).forEach(([k, v]) => {
+      (a || []).concat(a && made ? [made] : []).forEach(([k, v], i) => {
         const d = D.createElement('div'),
           t = D.createElement('dt'),
           s = D.createElement('dd');
+        d.className = i > 2 ? 'mw' : '';
         t.textContent = k;
         s.textContent = v;
         d.append(t, s);
@@ -1999,8 +2063,8 @@ class Site {
       menu.classList.remove('info');
       hd.textContent = head2();
       const g = L[at];
-      if (wide) setFacts(g.facts);
-      say(g.t, g.k, g.one);
+      if (wide) setFacts(g.facts, g.made);
+      say(g.t, g.k, g.one, g.made);
       if (view.classList.contains('demo')) show(at);
       S.back();
       tick(8);
@@ -2045,8 +2109,8 @@ class Site {
         return;
       }
       hd.textContent = g.t;
-      setFacts(g.facts);
-      say(g.t, '', g.more);
+      setFacts(g.facts, g.made);
+      say(g.t, '', g.more, g.made);
       const a = [];
       if (g.film) a.push({ t: g.len, f: play });
       if (g.go) a.push({ t: g.go[0], href: g.go[1] });

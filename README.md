@@ -10,7 +10,7 @@ My portfolio is a small game. The letters of the headline are windows onto my wo
 
 **The problem.** My old homepage showed promo kits and little else. The websites, apps and games I build were easy to miss, and a list of links can't show what any of them feels like to use.
 
-**What I did.** I started with three directions: the work shown big, an app, and a game menu. I picked the opening of the first and the inside of the third, and the full stop ties them together. A pixel picture from my own game comes up inside a circle while the page loads. The circle drops into place as the full stop, and pressing start takes you through it. Each project arrives in black and white pixels, then turns into moving color. Filter keys show only sites, apps, games or design, and you can hold down more than one.
+**What I did.** I started with three directions: the work shown big, an app, and a game menu. I picked the opening of the first and the inside of the third, and the full stop ties them together. A pixel picture from my own game comes up inside a circle while the page loads. The circle drops into place as the full stop, and pressing start takes you through it. Each project arrives in black and white pixels, then turns into moving color. Filter keys show only sites, apps, games or design, and you can hold down more than one. Every project says what it was built with.
 
 **The result.** Eight projects on one page, all of them moving. On a phone it needs 0.7 MB before you can press start. It works by touch, mouse and keyboard, and it stays still for people who ask their device for less motion.
 
@@ -37,14 +37,18 @@ A new project with the id `cafe` also needs these files:
 | `index.html` | The home page. `src/build.py` writes it, so don't edit it by hand |
 | `src/` | The words, look and behavior of the home page |
 | `media/` | Its clips and pictures |
-| `design.html` | Promo kits for 10 brands. This was the homepage until December 2026 |
-| `games.html` | Up To Code and Up To Fate in more detail |
+| `design/` | Promo kits for 10 brands. This was the homepage until December 2026 |
+| `games/` | Up To Code and Up To Fate in more detail |
 | `site.css`, `img/` | Used by those two pages |
+| `design.html`, `games.html` | Old addresses. They only send people on to the two folders |
+
+Addresses never show a file name. A new page gets its own folder with an `index.html` inside, and links point to the folder: `design/`, not `design/index.html`.
 
 ## Before a change goes live
 
 - [ ] Look at it on a phone and on a computer
 - [ ] Play each video and open each link
+- [ ] No `.html` in any address
 - [ ] Say so when something isn't finished
 - [ ] Leave out phone numbers, passwords and anything a client hasn't agreed to show
 

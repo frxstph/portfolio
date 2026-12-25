@@ -118,7 +118,7 @@ body {
   background: #000000;
   color: #ffffff;
   --tile: calc((100cqw - 24px - 40px) / 6);
-  --vh: clamp(150px, calc(100cqh - 470px), 56.3cqw);
+  --vh: clamp(140px, calc(100cqh - 482px), 56.3cqw);
 }
 .app .px {
   image-rendering: pixelated;
@@ -412,8 +412,10 @@ body {
 .app .box {
   position: relative;
   flex: none;
+  display: flex;
+  flex-direction: column;
   margin: -26px 12px 0;
-  height: 98px;
+  height: 120px;
   background: #000000;
   border: 2px solid #ffffff;
   padding: 10px 14px;
@@ -441,6 +443,19 @@ body {
   font-size: 15.5px;
   line-height: 1.32;
 }
+.app .box .mk {
+  margin-top: auto;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: #b4b4b4;
+  white-space: nowrap;
+}
+.app .box .mk:empty {
+  display: none;
+}
+.app .box .mk::before {
+  content: attr(data-k);
+}
 .app .box .full {
   visibility: hidden;
 }
@@ -453,6 +468,12 @@ body {
 .app .menu.info .box {
   height: auto;
   min-height: 118px;
+}
+.app .menu.info .box .mk {
+  padding-top: 7px;
+}
+.app .facts .mw {
+  display: none;
 }
 .app .grid {
   position: relative;
@@ -606,17 +627,31 @@ body {
   opacity: 1;
 }
 
-/* short phones: a smaller picture, and the three facts step aside. Very narrow ones: smaller text */
+/* short phones: a smaller picture, and the three facts step aside. Very narrow ones: smaller text.
+   Tablets on their side and very short laptops: an open project keeps what it was made with, the three facts were on the page before */
 @container (max-height:600px) and (max-width:859px) {
   .app .menu {
-    --vh: clamp(76px, calc(100cqh - 424px), 56.3cqw);
+    --vh: clamp(76px, calc(100cqh - 434px), 56.3cqw);
   }
   .app .menu.info .facts dl {
     display: none;
   }
+  .app .menu:not(.info) .box {
+    height: 112px;
+  }
 }
-@container (max-height:540px) and (min-width:860px) {
-  .app .menu.info .facts dl {
+@container (min-width:860px) and (max-height:590px) {
+  .app .wide .menu.info .facts dl:has(.mw) div:not(.mw) {
+    display: none;
+  }
+}
+@container (min-width:860px) and (max-width:1239px) {
+  .app .wide .menu.info .facts dl:has(.mw) div:not(.mw) {
+    display: none;
+  }
+}
+@container (min-width:860px) and (max-height:520px) {
+  .app .wide .menu.info .facts dl {
     display: none;
   }
 }
@@ -626,6 +661,16 @@ body {
   }
   .app .box h2 small {
     font-size: 13px;
+  }
+}
+@container (max-width:380px) {
+  .app .box .mk {
+    font-size: 13px;
+  }
+}
+@container (max-width:345px) {
+  .app .box .mk::before {
+    content: none;
   }
 }
 
@@ -1038,6 +1083,19 @@ body {
   padding: 0 0 14px;
   gap: 0 18px;
 }
+.app .wide .facts .mw {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  grid-column: 1/-1;
+  margin-top: 10px;
+}
+.app .wide .facts .mw dt {
+  flex: none;
+}
+.app .wide .box .mk {
+  display: none;
+}
 .app .wide .facts dt {
   font-size: max(15px, 0.95cqw);
 }
@@ -1054,7 +1112,7 @@ body {
   outline: none;
 }
 .app .wide .opt {
-  height: min(56px, 7cqh);
+  height: min(56px, 6.5cqh);
   font-size: max(19px, 1.25cqw);
   padding-left: 34px;
 }

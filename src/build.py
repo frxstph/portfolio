@@ -12,6 +12,8 @@ SRC = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(SRC); s
 from content import *
 
 URL = 'https://frxstph.github.io/portfolio/'
+# the address never shows a file name
+TIDY = '''<script>if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) history.replaceState(null, '', location.href.replace('/index.html', '/'))</script>\n'''
 WIDE = '(min-width:860px) and (min-height:480px) and (min-aspect-ratio:28/25)'
 GROUPS = [k for k in KINDS if any(p['kind'] == k for p in PROJECTS)]
 
@@ -41,7 +43,7 @@ def menu():
     return f'''<div class="menu">
 <div class="top"><span class="hd">Choose a project</span><button class="snd" aria-pressed="true">Sound on</button></div>
 <div class="view"><img class="b px" src="{pixels('view-me')}" alt="" draggable="false"><canvas class="cv px"></canvas>{clips}<video class="film" muted playsinline preload="none" aria-label="Demo"></video></div>
-<div class="side"><div class="box"><h2><span class="nm"></span><small class="kd"></small></h2><p><span class="typed" aria-hidden="true"></span><span class="full"></span></p></div><div class="facts"><dl></dl><div class="opts"></div></div></div>
+<div class="side"><div class="box"><h2><span class="nm"></span><small class="kd"></small></h2><p><span class="typed" aria-hidden="true"></span><span class="full"></span></p><p class="mk"></p></div><div class="facts"><dl></dl><div class="opts"></div></div></div>
 <div class="flt" role="group" aria-label="Show only">{filters}</div>
 <div class="grid"><div class="slots" aria-hidden="true">{'<i></i>' * 12}</div>{tiles}</div>
 <div class="keys" aria-hidden="true"><span class="k"><kbd data-k="left">{arrow('M7 1 1 6l6 5z')}</kbd><kbd data-k="right">{arrow('M4 1l6 5-6 5z')}</kbd>Move</span><span class="k"><kbd data-k="up">{arrow('M1 9l4.500-6L10 9z')}</kbd><em class="ft">Filter</em></span><span class="k"><kbd data-k="a" class="w">Enter</kbd><em>Open</em></span><span class="k"><kbd data-k="b" class="w">Esc</kbd>Back</span><span class="k"><kbd data-k="m">M</kbd><em class="ms">Sound on</em></span></div>
@@ -60,10 +62,12 @@ def opening():
 <p class="sr" aria-live="polite"></p>'''
 
 
+def made(p): return ['Made with' if p['kind'] == 'Design' else 'Built with', p['made']]
+
 def slots():
     film = lambda p: dict(film=media(p['film'][0] + '.mp4'), post=media(p['film'][0] + '.webp'), len=p['film'][1]) if p['film'] else dict(film=None, post=None, len='')
-    a = [dict(id=p['id'], t=p['short'], k=p['facts'][0][1], one=p['line'], more=p['more'], w='', facts=p['facts'], go=p['link'], **film(p)) for p in PROJECTS]
-    return a + [dict(dict(more='', facts=None), **{k: v for k, v in e.items() if k != 'label'}, w=pixels('view-' + e['id']), go=None, film=None, post=None, len='') for e in EXTRA]
+    a = [dict(id=p['id'], t=p['short'], k=p['facts'][0][1], one=p['line'], more=p['more'], made=made(p), w='', facts=p['facts'], go=p['link'], **film(p)) for p in PROJECTS]
+    return a + [dict(dict(more='', facts=None, made=None), **{k: v for k, v in e.items() if k != 'label'}, w=pixels('view-' + e['id']), go=None, film=None, post=None, len='') for e in EXTRA]
 
 # what the loading screen waits for, with real file sizes in KB, so the bar tells the truth. The rest loads quietly afterwards
 def need():
@@ -81,7 +85,7 @@ script = read('site.js')
 for name, value in DATA.items(): script = re.sub(r'\$' + name + r'\b', lambda m: json.dumps(value, ensure_ascii=False).replace('</', '<\\/'), script)
 
 t, d = html.escape(TITLE), html.escape(ABOUT)
-plain = ''.join(f'<li>{p["name"]}. {p["line"]}{f""" <a href="{p["link"][1]}">{p["link"][0]}</a>""" if p["link"] else ""}</li>' for p in PROJECTS)
+plain = ''.join(f'<li>{p["name"]}. {p["line"]} {" ".join(made(p))}.{f""" <a href="{p["link"][1]}">{p["link"][0]}</a>""" if p["link"] else ""}</li>' for p in PROJECTS)
 page = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -91,7 +95,7 @@ page = f'''<!doctype html>
 <meta name="description" content="{d}">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="{URL}">
-<meta property="og:type" content="website">
+{TIDY}<meta property="og:type" content="website">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{URL}">

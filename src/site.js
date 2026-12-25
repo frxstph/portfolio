@@ -386,6 +386,7 @@ class Site {
       box = $('.box'),
       nm = $('.box .nm'),
       kd = $('.box .kd'),
+      mk = $('.box .mk'),
       typed = $('.typed'),
       full = $('.full'),
       tiles = $$('.tile'),
@@ -536,11 +537,13 @@ class Site {
     });
 
     /* words arrive one letter at a time; tap the box to finish the line */
-    const say = (name, kind, text) => {
+    const say = (name, kind, text, made) => {
       nm.textContent = name;
       kd.textContent = kind || '';
       full.textContent = text;
-      live.textContent = name + '. ' + text;
+      mk.textContent = made ? made[1] : '';
+      mk.dataset.k = made ? made[0] + ' ' : '';
+      live.textContent = name + '. ' + text + (made ? ' ' + made.join(' ') + '.' : '');
       W.clearInterval(tk);
       if (calm) {
         typed.textContent = text;
@@ -652,8 +655,8 @@ class Site {
       });
       if (tiles.includes(D.activeElement)) tiles[i].focus({ preventScroll: true });
       const g = L[i];
-      if (wide) setFacts(g.facts);
-      say(g.t, g.k, g.one);
+      if (wide) setFacts(g.facts, g.made);
+      say(g.t, g.k, g.one, g.made);
       show(i);
       if (!quiet) {
         S.move();
@@ -829,12 +832,14 @@ class Site {
       });
       lit(0);
     };
-    const setFacts = (a) => {
+    /* three facts, then what it was made with on a row of its own. On a phone that row sits in the box, under the words */
+    const setFacts = (a, made) => {
       facts.textContent = '';
-      (a || []).forEach(([k, v]) => {
+      (a || []).concat(a && made ? [made] : []).forEach(([k, v], i) => {
         const d = D.createElement('div'),
           t = D.createElement('dt'),
           s = D.createElement('dd');
+        d.className = i > 2 ? 'mw' : '';
         t.textContent = k;
         s.textContent = v;
         d.append(t, s);
@@ -848,8 +853,8 @@ class Site {
       menu.classList.remove('info');
       hd.textContent = head2();
       const g = L[at];
-      if (wide) setFacts(g.facts);
-      say(g.t, g.k, g.one);
+      if (wide) setFacts(g.facts, g.made);
+      say(g.t, g.k, g.one, g.made);
       if (view.classList.contains('demo')) show(at);
       S.back();
       tick(8);
@@ -894,8 +899,8 @@ class Site {
         return;
       }
       hd.textContent = g.t;
-      setFacts(g.facts);
-      say(g.t, '', g.more);
+      setFacts(g.facts, g.made);
+      say(g.t, '', g.more, g.made);
       const a = [];
       if (g.film) a.push({ t: g.len, f: play });
       if (g.go) a.push({ t: g.go[0], href: g.go[1] });
