@@ -110,14 +110,14 @@ class Site {
       };
     };
     const MAIL = $MAIL;
-    const copy = async () => {
+    const copy = async (text) => {
       try {
-        await W.navigator.clipboard.writeText(MAIL);
+        await W.navigator.clipboard.writeText(text);
         return true;
       } catch (e) {}
       try {
         const t = D.createElement('textarea');
-        t.value = MAIL;
+        t.value = text;
         t.setAttribute('readonly', '');
         t.style.cssText = 'position:fixed;left:0;top:0;opacity:0;font-size:16px';
         app.appendChild(t);
@@ -235,8 +235,8 @@ class Site {
     ].map((v) => (v + 0.5) / 64);
     let pad = null;
     const bits = (src, gw, gh, lev, px, py) => {
-      const sw = src.videoWidth || src.naturalWidth,
-        sh = src.videoHeight || src.naturalHeight;
+      const sw = src.videoWidth || src.naturalWidth || src.width,
+        sh = src.videoHeight || src.naturalHeight || src.height;
       if (!sw || !sh) return null;
       if (!pad) {
         pad = D.createElement('canvas');
@@ -366,6 +366,8 @@ class Site {
       snap,
     } = this.kit();
     const L = $SLOTS,
+      GROUPS = $GROUPS,
+      MAIL = $MAIL,
       MASK = $MASKS,
       CUR = $CURSOR,
       LEV = $LEVELS,
@@ -378,17 +380,18 @@ class Site {
       cut = $('.cut'),
       world = $('.world'),
       press = $('.press'),
+      who = $('.who'),
       menu = $('.menu'),
       view = $('.view'),
       still = $('.view .b'),
-      vids = $$('.view video[data-i]'),
+      vids = L.map((_, i) => $('.view video[data-i="' + i + '"]')),
+      hero = $('.hero'),
       film = $('.view .film'),
       box = $('.box'),
       nm = $('.box .nm'),
       kd = $('.box .kd'),
-      mk = $('.box .mk'),
-      typed = $('.typed'),
-      full = $('.full'),
+      typed = $('.box .typed'),
+      full = $('.box .full'),
       tiles = $$('.tile'),
       facts = $('.facts dl'),
       opts = $('.opts'),
@@ -406,7 +409,14 @@ class Site {
       slot = $('.slots i'),
       ft = $('.keys .ft'),
       disc = $('.boot'),
-      stop = $('.stop');
+      stop = $('.stop'),
+      sub = $('.sub'),
+      said = $('.sub .typed'),
+      line0 = $('.sub .full'),
+      pips = $('.pips'),
+      bA = $('.ab .A'),
+      mv = $('.keys .mv'),
+      ruler = $('.ruler');
     let at = 0,
       mode = 'boot',
       o = 0,
@@ -519,6 +529,8 @@ class Site {
       /* every filter key has its own note, so two keys down is two notes, and all four is a chord */
       keys: (a) => a.forEach((i, k) => blip(note(i), note(i), 0.18, k * 0.06, 0.055)),
       up: (i) => blip(note(i), note(i) / 2, 0.09, 0, 0.04),
+      wider: () => whoosh(280, 1500, 0.42, 0.07),
+      smaller: () => whoosh(1400, 260, 0.34, 0.06),
     };
     const snd0 = $('.snd0'),
       mute = () => {
@@ -537,13 +549,13 @@ class Site {
     });
 
     /* words arrive one letter at a time; tap the box to finish the line */
-    const say = (name, kind, text, made) => {
+    const neat = (t) => t.replace(/ (\S{1,10})$/, '\u00a0$1').replace(/(^|[ “])I /g, '$1I\u00a0');
+    const say = (name, kind, text) => {
+      text = neat(text);
       nm.textContent = name;
       kd.textContent = kind || '';
       full.textContent = text;
-      mk.textContent = made ? made[1] : '';
-      mk.dataset.k = made ? made[0] + ' ' : '';
-      live.textContent = name + '. ' + text + (made ? ' ' + made.join(' ') + '.' : '');
+      live.textContent = name + '. ' + text;
       W.clearInterval(tk);
       if (calm) {
         typed.textContent = text;
@@ -585,48 +597,114 @@ class Site {
       if (done) soon(MASK.length * 46, done);
     };
     const hush = () => {
-      vids.forEach((v) => {
+      vids.filter(Boolean).forEach((v) => {
         v.style.visibility = 'hidden';
         run(v, false);
       });
+      unflip();
       film.pause();
       film.style.visibility = 'hidden';
-      view.classList.remove('demo');
     };
     /* the black and white picture is made on the spot, so every square lands on whole screen dots */
     let cell = 2,
-      artZ = 2;
-    const paint = async (i) => {
-      const g = L[i],
-        r = view.getBoundingClientRect(),
-        v = vids[i];
-      view.style.setProperty('--z', String(snap(r.width / 206, true)));
-      view.classList.toggle('big', !!v);
-      cv.style.visibility = 'hidden';
-      if (!v) return;
-      const px = (cell = snap(wide ? Math.max(3, Math.round(r.width / 250)) : 2)),
+      artZ = 2,
+      pic = 0,
+      turn = 0,
+      beat = 0;
+    const ink = (c, w, h, z) => {
+      c.width = w;
+      c.height = h;
+      c.style.width = w + 'px';
+      c.style.height = h + 'px';
+      c.style.transform = 'scale(' + z + ')';
+    };
+    /* two pictures move by flipping between two frames, like an old game: the room behind his photo, and the seats in the last slot */
+    let flip = () => {};
+    const flips = (ms, step) => {
+      let n = 0;
+      flip = () => step((n = 1 - n));
+      flip();
+      W.clearInterval(beat);
+      if (!calm) beat = every(ms, () => flip());
+    };
+    const unflip = () => {
+      W.clearInterval(beat);
+      hero.style.visibility = 'hidden';
+    };
+    /* his photo is a cut-out. It's put in the room here, so his collar ends where the text box begins on any phone */
+    const him = (r, he, back) => {
+      const d = Math.max(1, W.devicePixelRatio || 1),
+        w = Math.round(r.width * d),
+        h = Math.round(r.height * d),
+        end = wide ? h : h - Math.round(24 * d),
+        z = Math.ceil(Math.max(w / 206, h / 116)),
+        k = end / he.naturalHeight,
+        c = hero.getContext('2d');
+      ink(hero, w, h, 1 / d);
+      flips(480, (n) => {
+        c.imageSmoothingEnabled = false;
+        c.drawImage(back, 0, n * 116, 206, 116, w - 206 * z, Math.round((h - 116 * z) * (wide ? 0.7 : 0)), 206 * z, 116 * z);
+        c.imageSmoothingEnabled = true;
+        c.imageSmoothingQuality = 'high';
+        c.drawImage(he, 0, end - he.naturalHeight * k, he.naturalWidth * k, he.naturalHeight * k);
+      });
+      dots(hero, [0.06, 0.9, 0.95]);
+    };
+    /* player one has the first seat. The second one is empty, until a visitor's email is ready */
+    let taken = false;
+    const seats = (r, strip, twin) => {
+      const z = (cell = snap(Math.max(r.width / 206, r.height / 116), true)),
+        w = Math.min(206, Math.ceil(r.width / z)),
+        h = Math.min(116, Math.ceil(r.height / z)),
+        x = (206 - w) >> 1,
+        y = wide ? Math.round((116 - h) * 0.7) : Math.min(2, 116 - h);
+      ink(cv, w, h, z);
+      cv.getContext('2d').drawImage(twin, x, y, w, h, 0, 0, w, h);
+      ink(hero, w, h, z);
+      flips(420, (n) => hero.getContext('2d').drawImage(strip, x, (n + (taken ? 2 : 0)) * 116 + y, w, h, 0, 0, w, h));
+    };
+    const pose = async (g) => {
+      const me = (turn += 1),
+        [a, b] = await Promise.all(g.art.map(load));
+      if (me !== turn || !a || !b) return;
+      (g.id === 'me' ? him : seats)(view.getBoundingClientRect(), a, b);
+      cv.style.visibility = 'visible';
+      soon(calm ? 0 : 340, () => dissolve(hero));
+    };
+    /* any picture as black and white dots, big enough to fill the view */
+    const dots = (m, lev) => {
+      const r = view.getBoundingClientRect(),
+        px = (cell = snap(wide ? Math.max(3, Math.round(r.width / 250)) : 2)),
         gw = Math.ceil(r.width / px),
         gh = Math.ceil(r.height / px),
-        m = await load(v.getAttribute(wide ? 'data-lp' : 'data-pp'));
-      if (i !== at || !m) return;
-      const b = bits(m, gw, gh, LEV[g.id], 0.5, 0.5);
-      if (!b) return;
-      cv.style.visibility = 'visible';
-      cv.width = gw;
-      cv.height = gh;
-      cv.style.width = gw + 'px';
-      cv.style.height = gh + 'px';
-      cv.style.transform = 'scale(' + px + ')';
+        b = bits(m, gw, gh, lev);
+      if (!b) return false;
+      ink(cv, gw, gh, px);
       const c = cv.getContext('2d'),
         im = c.createImageData(gw, gh),
         q = new Uint32Array(im.data.buffer);
       for (let k = 0; k < b.length; k++) q[k] = b[k] ? 0xffffffff : 0xff000000;
       c.putImageData(im, 0, 0);
+      return true;
+    };
+    const paint = async (i) => {
+      const g = L[i],
+        r = view.getBoundingClientRect(),
+        v = vids[i];
+      view.style.setProperty('--z', String(snap(r.width / 206, true)));
+      view.classList.toggle('big', !!(v || g.art));
+      cv.style.visibility = 'hidden';
+      if (g.art) pose(g);
+      if (!v) return;
+      const m = await load(v.getAttribute(wide ? 'data-lp' : 'data-pp'));
+      if (i === pic && m && dots(m, LEV[g.id])) cv.style.visibility = 'visible';
     };
     const show = (i) => {
       clear();
       hush();
-      if (!vids[i]) still.src = L[i].w;
+      pic = i;
+      turn += 1;
+      if (L[i].w) still.src = L[i].w;
       paint(i);
       const v = vids[i];
       if (!v) return;
@@ -809,7 +887,7 @@ class Site {
         const e = D.createElement(x.href ? 'a' : 'button');
         if (x.href) {
           e.href = x.href;
-          e.target = '_blank';
+          if (!x.href.startsWith('mailto:')) e.target = '_blank';
           e.rel = 'noopener';
         }
         e.className = 'opt';
@@ -825,37 +903,43 @@ class Site {
             tick(12);
           }
         });
-        e.addEventListener('pointerenter', () => {
-          if (o !== k) lit(k);
+        e.addEventListener('pointermove', (ev) => {
+          if (o !== k && (ev.movementX || ev.movementY)) lit(k);
         });
         opts.appendChild(e);
       });
       lit(0);
     };
-    /* three facts. What it was made with only shows once a project is open: a row of its own on a laptop, the last line of the box on a phone */
-    const setFacts = (a, made) => {
-      facts.textContent = '';
-      (a || []).concat(a && made ? [made] : []).forEach(([k, v], i) => {
-        const d = D.createElement('div'),
-          t = D.createElement('dt'),
-          s = D.createElement('dd');
-        d.className = i > 2 ? 'mw' : '';
-        t.textContent = k;
-        s.textContent = v;
-        d.append(t, s);
-        facts.appendChild(d);
-      });
+    const make = (tag, ...inside) => {
+      const e = D.createElement(tag);
+      e.append(...inside);
+      return e;
+    };
+    const three = (a) => a.map(([k, v]) => make('div', make('dt', k), make('dd', v)));
+    const rows = (a) => a.flatMap(([k, v]) => [make('dt', k), make('dd', v)]);
+    const setFacts = (a) => {
+      facts.replaceChildren(...three(a || []));
       facts.style.display = a ? '' : 'none';
     };
+    /* straight to another slot, and into it if asked */
+    const to = (i, open) => {
+      back();
+      pick(i, true);
+      if (open) enter();
+    };
     const back = () => {
+      path = [];
       mode = 'menu';
       openT.textContent = 'Open';
-      menu.classList.remove('info');
+      menu.classList.remove('info', 'stk');
       hd.textContent = head2();
       const g = L[at];
       if (wide) setFacts(g.facts);
       say(g.t, g.k, g.one);
-      if (view.classList.contains('demo')) show(at);
+      if (pic !== at || taken) {
+        taken = false;
+        show(at);
+      }
       S.back();
       tick(8);
       if (tiles.includes(D.activeElement) || (list.length && opts.contains(D.activeElement)))
@@ -877,81 +961,331 @@ class Site {
       S.ok();
       tick(14);
       if (g.id === 'new') {
-        hd.textContent = 'New game';
-        setFacts(null);
-        say(
-          'Start a project together?',
-          '',
-          'Tell me what slows you down and who will use it. You’ll see a design before I build anything.',
-        );
-        setOpts([
-          { t: 'Yes', f: yes },
-          {
-            t: 'Not yet',
-            f: () => {
-              say('No rush.', '', 'Your slot stays empty until you’re ready.');
-              S.back();
-              tick(8);
-              setOpts([{ t: 'Back to the projects', f: back }]);
-            },
-          },
-        ]);
+        path = ['top'];
+        talk();
         return;
       }
       hd.textContent = g.t;
-      setFacts(g.facts, g.made);
-      say(g.t, '', g.more, g.made);
+      setFacts(g.facts);
+      say(g.t, '', g.more);
+      setOpts(choices(g));
+      if (g.film) load(!wide && g.tall ? g.tpost : g.post);
+    };
+    const choices = (g) => {
       const a = [];
+      if (g.id === 'me') a.push({ t: 'See my projects', f: () => to(1) }, { t: 'See what I use', f: stack }, { t: 'Let’s collab', f: () => to(L.length - 1, true) });
       if (g.film) a.push({ t: g.len, f: play });
       if (g.go) a.push({ t: g.go[0], href: g.go[1] });
+      if (g.stack && g.id !== 'me') a.push({ t: 'See the tech stack', f: stack });
       a.push({ t: 'Back', f: back });
+      return a;
+    };
+    /* what it's built with, and what each part does. Only for the people who ask */
+    const stack = () => {
+      const g = L[at],
+        had = opts.contains(D.activeElement);
+      menu.classList.add('stk');
+      hd.textContent = g.id === 'me' ? 'What I use' : 'Tech stack';
+      live.textContent = hd.textContent + '. ' + g.stack.map((x) => x.join(', ')).join('. ') + '.';
+      facts.replaceChildren(...rows(g.stack));
+      Array.from(facts.children).forEach((x, i) => {
+        x.style.animationDelay = (i >> 1) * 80 + 'ms';
+      });
+      if (!calm) g.stack.slice(1).forEach((x, i) => soon((i + 1) * 80, S.move));
+      S.ok();
+      tick(12);
+      setOpts([{ t: 'Back', f: unstack }]);
+      if (had) opts.children[0].focus({ preventScroll: true });
+    };
+    const unstack = () => {
+      const g = L[at],
+        a = choices(g),
+        had = opts.contains(D.activeElement),
+        i = a.findIndex((x) => x.f === stack);
+      menu.classList.remove('stk');
+      hd.textContent = g.t;
+      setFacts(g.facts);
       setOpts(a);
+      lit(i);
+      S.back();
+      tick(8);
+      if (had) opts.children[i].focus({ preventScroll: true });
     };
-    const yes = () => {
-      S.start();
-      tick([12, 40, 12, 40, 26]);
-      say('Let’s go.', '', $MAIL);
-      const c = {
-        t: 'Copy the email',
-        f: async () => {
-          const ok = await copy();
-          const e = opts.children[0].lastChild;
-          e.textContent = ok ? 'Copied' : 'Hold the address to copy it';
-          if (ok) {
-            S.ok();
-            tick([10, 40, 14]);
-          }
-          later(1700, () => {
-            e.textContent = 'Copy the email';
-          });
-        },
+    /* talking in the last slot. path is the way in, one step a screen, so B goes back out one step at a time */
+    let path = [];
+    const letter = (need) => {
+      const text = 'Hi Patrick, I saw your portfolio and I’d like ' + need + '.',
+        rest = need.includes('job') ? 'The role: \nHow to reach me: ' : 'What it’s for: \nWhat it should do: \nWhen I need it: ';
+      return {
+        t: 'Your email is ready',
+        say: '“' + text + '” Fill in the rest, then send it.',
+        go: [
+          { t: 'Open it in my email', href: 'mailto:' + MAIL + '?subject=Your%20portfolio&body=' + encodeURIComponent(text + '\n\n' + rest) },
+          {
+            t: 'Copy it instead',
+            f: async () => {
+              const e = opts.children[1].lastChild,
+                ok = await copy('To: ' + MAIL + '\n\n' + text + '\n\n' + rest);
+              e.textContent = ok ? 'Copied, with my address' : MAIL;
+              if (ok) {
+                S.ok();
+                tick([10, 40, 14]);
+              }
+              later(ok ? 1900 : 6000, () => {
+                e.textContent = 'Copy it instead';
+              });
+            },
+          },
+        ],
       };
-      setOpts([c, { t: $LINK0.t, href: $LINK0.href }, { t: 'Back', f: back }]);
     };
-    const play = () => {
-      const g = L[at];
-      if (view.classList.contains('demo') && !film.paused) {
-        film.pause();
-        opts.children[0].lastChild.textContent = 'Keep watching';
-        S.back();
-        return;
-      }
-      if (!view.classList.contains('demo')) {
-        clear();
-        hush();
-        view.classList.add('demo');
-        film.src = g.film;
-        film.poster = g.post;
-        film.style.visibility = 'visible';
-        film.currentTime = 0;
-      }
-      run(film, true);
-      opts.children[0].lastChild.textContent = 'Pause';
+    const screen = (g, p) => {
+      const n = p[p.length - 1];
+      if (n === 'mail') return letter(g.talk[p[p.length - 2]].need);
+      const k = g.talk[n];
+      return Object.assign({}, k, {
+        go: k.go.map(([t, a]) =>
+          a === 'mail' || g.talk[a]
+            ? { t, f: () => further(a) }
+            : a.startsWith('see:')
+              ? { t, f: () => only(GROUPS.indexOf(a.slice(4))) }
+              : { t, href: a },
+        ),
+      });
+    };
+    const talk = () => {
+      const g = L[at],
+        x = screen(g, path),
+        had = opts.contains(D.activeElement),
+        now = x.pic ? L.findIndex((y) => y.id === x.pic) : at;
+      hd.textContent = g.t;
+      setFacts(x.facts || null);
+      say(x.t, '', x.say);
+      setOpts(x.go.concat({ t: 'Back', f: less }));
+      if (had) opts.children[0].focus({ preventScroll: true });
+      taken = path.includes('mail');
+      if (now !== pic) show(now);
+      else flip();
+    };
+    const further = (k) => {
+      path.push(k);
+      talk();
       S.ok();
       tick(12);
     };
+    const less = () => {
+      if (path.length < 2) {
+        back();
+        return;
+      }
+      path.pop();
+      talk();
+      S.back();
+      tick(8);
+    };
+    /* back to the shelf with only one kind of project on it */
+    const only = (i) => {
+      back();
+      down.clear();
+      fks.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      toggle(i);
+    };
+    /* the demo. The screen grows over the words and the choices, and the text box rides down on its edge to tell the story.
+       A pauses, B goes back, left and right jump from scene to scene. On a laptop the screen fills the window */
+    let demo = null,
+      loop = 0,
+      sk = 0;
+    const box4 = (el) => {
+      const s = stage.getBoundingClientRect(),
+        r = el.getBoundingClientRect();
+      return { left: r.left - s.left + 'px', top: r.top - s.top + 'px', width: r.width + 'px', height: r.height + 'px' };
+    };
+    const glide = (el, a, b, ms, then) => {
+      el.getAnimations().forEach((x) => x.cancel());
+      if (calm) {
+        if (then) then();
+        return;
+      }
+      const m = el.animate([a, b], { duration: ms, easing: 'cubic-bezier(.22,1,.3,1)', fill: then ? 'forwards' : 'none' });
+      if (then) m.onfinish = then;
+    };
+    /* how big it can get: down to the d-pad on a phone, up to the row of keys on a laptop */
+    const room = () => {
+      const s = stage.getBoundingClientRect();
+      let l = 0,
+        t = 44,
+        ww = s.width,
+        low = Math.min(dpad.getBoundingClientRect().top - s.top - 14, t + (ww * 4) / 3 + 31),
+        h = low - 31 - t;
+      if (wide) {
+        const end = $('.keys').getBoundingClientRect().top - s.top - 20;
+        h = Math.min(end - 24, ((s.width - 72) * 9) / 16);
+        ww = (h * 16) / 9;
+        l = (s.width - ww) / 2;
+        t = 24 + (end - 24 - h) / 2;
+        low = end;
+      }
+      [
+        ['--bl', l],
+        ['--bt', t],
+        ['--bw', ww],
+        ['--bh', h],
+        ['--low', low],
+      ].forEach(([k, v]) => menu.style.setProperty(k, v.toFixed(2) + 'px'));
+    };
+    const does = (t) => {
+      openT.textContent = bA.lastChild.textContent = t;
+      bA.setAttribute('aria-label', 'A, ' + t.toLowerCase());
+    };
+    const tell = (n) => {
+      const t = neat(demo.tale[n][1]);
+      demo.n = n;
+      line0.textContent = live.textContent = t;
+      W.clearInterval(sk);
+      if (calm) {
+        said.textContent = t;
+        return;
+      }
+      let i = 0;
+      said.textContent = '';
+      sk = every(20, () => {
+        i += 1;
+        said.textContent = t.slice(0, i);
+        if (i % 4 === 0) S.talk(i / 4);
+        if (i >= t.length) W.clearInterval(sk);
+      });
+    };
+    const follow = () => {
+      if (!demo) return;
+      loop = W.requestAnimationFrame(follow);
+      const k = demo.tale,
+        t = film.currentTime;
+      if (!k) return;
+      let n = 0;
+      while (n < k.length - 1 && t >= k[n + 1][0] - 0.02) n += 1;
+      if (n !== demo.n) tell(n);
+      const end = n < k.length - 1 ? k[n + 1][0] : film.duration || k[n][0] + 5;
+      Array.from(pips.children).forEach((p, i) =>
+        p.style.setProperty('--p', (i < n ? 1 : i > n ? 0 : clamp((t - k[n][0]) / (end - k[n][0]), 0, 1)).toFixed(3)),
+      );
+    };
+    const roll = () => {
+      demo.held = demo.over = false;
+      run(film, true);
+      does('Pause');
+      hd.textContent = L[at].t;
+    };
+    const play = () => {
+      const g = L[at],
+        tall = !wide && g.tall,
+        v0 = box4(view),
+        b0 = box4(box);
+      if (demo) return;
+      clear();
+      demo = { tale: tall ? g.tale : null, n: -1, held: false, over: false, shut: false, had: opts.contains(D.activeElement) };
+      if (demo.had) app.focus({ preventScroll: true });
+      room();
+      film.poster = tall ? g.tpost : g.post;
+      film.src = tall ? g.tall : g.film;
+      menu.classList.add('demo');
+      menu.classList.toggle('told', !!demo.tale);
+      mv.textContent = 'Skip';
+      pips.innerHTML = (demo.tale || []).map(() => '<i></i>').join('');
+      if (demo.tale) {
+        tell(0);
+        glide(sub, b0, box4(sub), 440);
+      }
+      glide(view, v0, box4(view), 440);
+      dissolve(film, () =>
+        vids.filter(Boolean).forEach((v) => {
+          v.style.visibility = 'hidden';
+          run(v, false);
+        }),
+      );
+      roll();
+      follow();
+      S.ok();
+      S.wider();
+      tick([12, 30, 10]);
+    };
+    const pause = () => {
+      if (demo.over) {
+        film.currentTime = 0;
+        roll();
+        S.ok();
+      } else if (film.paused) {
+        roll();
+        S.ok();
+      } else {
+        demo.held = true;
+        film.pause();
+        does('Play');
+        hd.textContent = 'Paused';
+        S.back();
+      }
+      tick(10);
+    };
+    const jump = (d) => {
+      const k = demo.tale,
+        t = film.currentTime,
+        z = film.duration || 0;
+      let to = clamp(t + d * 5, 0, Math.max(0, z - 0.1));
+      if (k) {
+        const n = d < 0 && t - k[demo.n][0] > 1.2 ? demo.n : demo.n + d;
+        to = n >= k.length ? Math.max(0, z - 0.05) : k[Math.max(0, n)][0] + 0.01;
+      }
+      film.currentTime = to;
+      if (demo.over) roll();
+      S.move();
+      tick(7);
+    };
+    const leave = () => {
+      if (demo.shut) return;
+      const had = demo.had,
+        v1 = box4(view),
+        b1 = box4(sub),
+        ph = !!demo.tale;
+      demo.shut = true;
+      film.pause();
+      W.cancelAnimationFrame(loop);
+      W.clearInterval(sk);
+      hd.textContent = L[at].t;
+      does('Choose');
+      mv.textContent = 'Move';
+      S.back();
+      S.smaller();
+      tick(8);
+      const still2 = () => [view, sub].forEach((x) => x.getAnimations().forEach((m) => m.cancel()));
+      still2();
+      menu.classList.remove('demo');
+      const v0 = box4(view),
+        b0 = box4(box);
+      menu.classList.add('demo', 'shut');
+      if (ph) glide(sub, b1, b0, 300, () => {});
+      glide(view, v1, v0, 300, () => {
+        still2();
+        menu.classList.remove('demo', 'told', 'shut');
+        demo = null;
+        film.style.visibility = 'hidden';
+        film.removeAttribute('src');
+        film.load();
+        show(at);
+        if (had && opts.children[0]) opts.children[0].focus({ preventScroll: true });
+      });
+    };
     on(film, 'ended', () => {
-      if (mode === 'info' && opts.children[0]) opts.children[0].lastChild.textContent = 'Watch it again';
+      if (!demo || demo.shut) return;
+      demo.over = true;
+      does('Replay');
+    });
+    on(film, 'waiting', () => {
+      if (demo && !demo.held) hd.textContent = 'Loading';
+    });
+    on(film, 'playing', () => {
+      if (demo && !demo.shut) hd.textContent = L[at].t;
+    });
+    on(view, 'click', () => {
+      if (demo && !demo.shut) pause();
     });
 
     /* the opening: 0 is the words, 1 is the pixel world behind the full stop */
@@ -979,6 +1313,7 @@ class Site {
             ? 'scale(' + (1 + 5 * c * c * c + 0.35 * c).toFixed(4) + ')'
             : 'none';
       press.style.opacity = String(clamp(1 - c * 5, 0, 1));
+      who.style.opacity = press.style.opacity;
       const far = Math.hypot(Math.max(dot.x, w - dot.x), Math.max(dot.y, H - dot.y)) + 4;
       world.style.clipPath =
         c >= 1
@@ -1062,6 +1397,13 @@ class Site {
         start();
         return;
       }
+      if (demo) {
+        if (demo.shut) return;
+        if (k === 'a') pause();
+        else if (k === 'b') leave();
+        else if (k === 'left' || k === 'right') jump(k === 'right' ? 1 : -1);
+        return;
+      }
       if (k === 'a') {
         if (mode === 'menu') {
           if (inKeys) toggle(fi);
@@ -1075,7 +1417,9 @@ class Site {
       }
       if (going) return;
       if (k === 'b') {
-        if (mode === 'info') back();
+        if (menu.classList.contains('stk')) unstack();
+        else if (path.length) less();
+        else if (mode === 'info') back();
         else if (down.size) letGo();
         else quit();
         return;
@@ -1266,9 +1610,101 @@ class Site {
         } else act(k);
       }),
     );
+    /* Some phones and apps draw every word bigger than the page asks, so no height here is a guess. A hidden copy of the menu holds each
+       project in turn, to see where its list ends. No room above the buttons? The picture gives up height first, then the three facts
+       step aside, and last the words shrink, though never below the size they were drawn for */
+    let fitted = '';
+    const fit = () => {
+      const big = Math.max(1, ruler.offsetHeight / 100),
+        key = [wide, stage.offsetWidth, stage.offsetHeight, ruler.offsetWidth, big].join(),
+        type = (k) => app.style.setProperty('--type', k.toFixed(4));
+      if (key === fitted) return;
+      fitted = key;
+      app.style.setProperty('--fixed', (1 / big).toFixed(4));
+      type(1 / big);
+      if (wide) return;
+      const t = make('div'),
+        copy = (e, all) => t.appendChild(e.cloneNode(all)),
+        bar = copy($('.top'), true),
+        pic = copy(view, false),
+        b = copy(box, true),
+        f = copy($('.facts'), true),
+        keys = copy($('.flt'), true),
+        shelf = copy(grid, false),
+        pad = $('.dpad', copy($('.pad'), true)),
+        [h, n, k, p, dl, ol] = ['h2', '.nm', '.kd', '.full', 'dl', '.opts'].map((s) => $(s, t)),
+        air = (e) => pad.getBoundingClientRect().top - e.getBoundingClientRect().bottom - 8,
+        fill = (x, y, z) => {
+          n.textContent = x;
+          k.textContent = y;
+          p.textContent = neat(z);
+        };
+      const test = (lean) => {
+        let left = 0,
+          tall = 98,
+          spill = false;
+        const is = (c) => (t.className = 'menu ' + c + (lean ? ' lean' : '')),
+          list = (a, m) => {
+            dl.replaceChildren(...a);
+            dl.style.display = a.length ? '' : 'none';
+            ol.innerHTML = '<i class="opt"></i>'.repeat(m);
+            left = Math.min(left, air(ol));
+          };
+        /* choosing: the box gets one height, so nothing jumps from project to project */
+        is('');
+        b.style.height = 'auto';
+        L.forEach((x) => {
+          fill(x.t, x.k, x.one);
+          tall = Math.max(tall, b.offsetHeight);
+          spill = spill || [bar, h, ...$$('span', keys)].some((e) => e.scrollWidth > e.clientWidth + 1);
+        });
+        b.style.height = tall + 'px';
+        left = air(shelf);
+        b.style.height = '';
+        /* open, and its tech stack */
+        L.filter((x) => x.facts).forEach((x) => {
+          fill(x.t, '', x.more);
+          is('info');
+          list(three(x.facts), choices(x).length);
+          if (!x.stack) return;
+          is('info stk');
+          list(rows(x.stack), 1);
+        });
+        is('info');
+        L.filter((x) => x.talk).forEach((x) =>
+          Object.keys(x.talk)
+            .flatMap((y) => (x.talk[y].need ? [[y], [y, 'mail']] : [[y]]))
+            .forEach((y) => {
+              const s = screen(x, y);
+              fill(s.t, '', s.say);
+              list(three(s.facts || []), s.go.length + 1);
+            }),
+        );
+        is('');
+        const spare = Math.max(0, pic.offsetHeight - 96);
+        return { lean, tall, less: clamp(-left, 0, spare), ok: !spill && -left <= spare };
+      };
+      t.style.visibility = 'hidden';
+      dl.style.display = '';
+      stage.appendChild(t);
+      let r, z = 1;
+      for (;;) {
+        type(z);
+        r = test(false);
+        if (!r.ok) r = test(true);
+        if (r.ok || z * big < 1.001) break;
+        z = Math.max(1 / big, z - 0.04);
+      }
+      t.remove();
+      menu.classList.toggle('lean', r.lean);
+      menu.style.setProperty('--less', r.less.toFixed(2) + 'px');
+      menu.style.setProperty('--box', r.tall + 'px');
+    };
     const lay = () => {
       wide = shape();
       stage.classList.toggle('touch', W.navigator.maxTouchPoints > 0);
+      fit();
+      stage.style.setProperty('--who', who.offsetHeight + 'px');
       cols();
       const s = stage.getBoundingClientRect(),
         aw = wide ? 384 : 240,
@@ -1299,7 +1735,13 @@ class Site {
       stage.style.setProperty('--tz', whole(t));
       stage.style.setProperty('--tz2', whole(t * 2 + 8));
       if (mode === 'boot') seat();
-      if (!front() && !view.classList.contains('demo')) show(at);
+      if (demo) {
+        /* turned or resized while playing: a phone cut can't become a laptop one, so go back to the choices */
+        if (!!demo.tale === wide && L[at].tall) {
+          demo.had = false;
+          leave();
+        } else room();
+      } else if (!front()) show(pic);
     };
 
     /* loading. The pixel world comes up inside a circle as the files arrive, then the circle drops into place as the full stop */
@@ -1345,13 +1787,14 @@ class Site {
         }
       dg.putImageData(im, 0, 0);
     };
-    const look = () => {
+    const look = async () => {
+      const m = await load($DISC);
+      if (!m) return;
       try {
         const c = D.createElement('canvas');
         c.width = c.height = N;
-        const g = c.getContext('2d'),
-          a = art.naturalWidth > 300 ? [57, 36] : [44, 122];
-        g.drawImage(art, -a[0], -a[1]);
+        const g = c.getContext('2d');
+        g.drawImage(m, 0, 0);
         const d8 = g.getImageData(0, 0, N, N).data;
         seen = new Uint8Array(N * N);
         for (let i = 0; i < seen.length; i++) seen[i] = d8[i * 4] > 127 ? 1 : 0;
@@ -1477,8 +1920,8 @@ class Site {
         }
       });
       clipIn(cut, k.films[0]);
-      clip(vids[0], wide);
-      clipIn(vids[0], k.films[1]);
+      clip(vids[1], wide);
+      clipIn(vids[1], k.films[1]);
       k.pics.forEach(([u, kb]) =>
         add(kb, (set) => {
           load(u).then(() => set(1));
@@ -1528,7 +1971,7 @@ class Site {
       landed();
       fly(1);
       world.style.visibility = 'hidden';
-      pick(0, true);
+      pick(Math.max(0, L.findIndex((g) => g.id === this.opts.start)), true);
     } else {
       live.textContent = 'Loading';
       wait();

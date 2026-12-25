@@ -39,8 +39,11 @@ body {
   overflow: hidden;
   background: #000000;
   color: #ffffff;
+  /* site.js, fit: how far words may follow a phone's bigger text, and what cancels it for the headline */
+  --type: 1;
+  --fixed: 1;
   font-family: 'Schibsted Grotesk', system-ui, sans-serif;
-  font-size: 16px;
+  font-size: calc(16px * var(--type));
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
@@ -121,11 +124,11 @@ body {
     padding: 20px;
     background: #000000;
     text-align: center;
-    font-size: 15px;
+    font-size: calc(15px * var(--type));
   }
   .app .turn b {
     font-weight: 900;
-    font-size: min(11vw, 18vh, 56px);
+    font-size: calc(min(11vw, 18vh, 56px) * var(--fixed));
     line-height: 0.95;
     letter-spacing: -0.045em;
   }
@@ -137,11 +140,19 @@ body {
   overflow: hidden;
   clip-path: inset(50%);
 }
+.app .ruler {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+  font-size: 100px;
+  line-height: 1;
+}
 .app .stage {
   background: #000000;
   color: #ffffff;
   --tile: calc((100cqw - 24px - 40px) / 6);
-  --vh: clamp(150px, calc(100cqh - 482px), 56.3cqw);
 }
 .app .px {
   image-rendering: pixelated;
@@ -177,17 +188,18 @@ body {
   position: absolute;
   left: 14px;
   right: 0;
-  bottom: 92px;
+  bottom: calc(114px + var(--who, 48px));
   font-weight: 900;
-  font-size: min(21.8cqw, 17.4cqh);
+  --hs: min(24.8cqw, 22cqh);
+  font-size: calc(var(--hs) * var(--fixed));
   line-height: 0.87;
-  letter-spacing: -0.05em;
+  letter-spacing: calc(var(--hs) * -0.05);
 }
 .app .say .l {
   display: block;
   overflow: hidden;
-  padding: 0.06em 0 0.17em;
-  margin: -0.06em 0 -0.17em;
+  padding: calc(var(--hs) * 0.06) 0 calc(var(--hs) * 0.17);
+  margin: calc(var(--hs) * -0.06) 0 calc(var(--hs) * -0.17);
 }
 .app .say .l b {
   display: inline-block;
@@ -196,11 +208,24 @@ body {
 }
 .app .stop {
   display: inline-block;
-  width: 0.205em;
-  height: 0.205em;
+  width: calc(var(--hs) * 0.205);
+  height: calc(var(--hs) * 0.205);
   border-radius: 50%;
   background: currentColor;
-  margin-left: 0.055em;
+  margin-left: calc(var(--hs) * 0.055);
+}
+.app .who {
+  position: absolute;
+  z-index: 2;
+  left: 16px;
+  right: 16px;
+  bottom: 98px;
+  margin: 0;
+  font-size: calc(18px * var(--type));
+  line-height: 1.34;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+  text-wrap: pretty;
 }
 .app .cover .nm0 {
   position: absolute;
@@ -209,7 +234,7 @@ body {
   height: 52px;
   display: flex;
   align-items: center;
-  font-size: 15px;
+  font-size: calc(15px * var(--type));
   font-weight: 500;
   letter-spacing: -0.01em;
   color: #ffffff;
@@ -221,7 +246,7 @@ body {
   top: 0;
   height: 52px;
   padding: 0 10px;
-  font-size: 15px;
+  font-size: calc(15px * var(--type));
   font-weight: 500;
   letter-spacing: -0.01em;
   color: #ffffff;
@@ -237,7 +262,7 @@ body {
   background: #ffffff;
   color: #000000;
   font-weight: 900;
-  font-size: 20px;
+  font-size: calc(20px * var(--type));
   letter-spacing: -0.02em;
   display: grid;
   place-items: center;
@@ -262,8 +287,18 @@ body {
 }
 
 /* loading: the button fills up while the pixel world comes up inside a circle. The circle then drops into place as the full stop */
-.app.booting .say {
+.app.booting .say,
+.app.booting .who {
   visibility: hidden;
+}
+.app:not(.booting) .who {
+  animation: who 0.5s 0.3s backwards;
+}
+@keyframes who {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 .app .press .t0 {
   display: none;
@@ -333,35 +368,34 @@ body {
   max-width: none;
   image-rendering: pixelated;
 }
-.app .wide .say .r {
-  display: block;
-  white-space: nowrap;
-}
-.app .wide .say .l {
-  display: inline-block;
-  vertical-align: top;
-}
 .app .wide .say {
   left: 30px;
-  bottom: 112px;
-  font-size: min(14.4cqw, 33cqh);
+  bottom: calc(136px + var(--who, 30px));
+  --hs: min(17cqw, calc((100cqh - 240px) / 1.76));
+}
+.app .wide .who {
+  left: 38px;
+  right: auto;
+  max-width: 34em;
+  bottom: 110px;
+  font-size: calc(min(1.75cqw, 3.4cqh, 28px) * var(--type));
 }
 .app .wide .cover .nm0 {
   left: 36px;
   height: 64px;
-  font-size: 17px;
+  font-size: calc(17px * var(--type));
 }
 .app .wide .snd0 {
   right: 26px;
   height: 64px;
-  font-size: 17px;
+  font-size: calc(17px * var(--type));
 }
 .app .wide .press {
   left: 36px;
   bottom: 30px;
   height: 58px;
   padding: 0 26px;
-  font-size: 23px;
+  font-size: calc(23px * var(--type));
 }
 .app .wide .press .t1 {
   display: none;
@@ -382,6 +416,11 @@ body {
   inset: 0;
   display: flex;
   flex-direction: column;
+  /* the picture: what the screen can spare, less what bigger text needs (site.js, fit) */
+  --pic: clamp(150px, calc(100cqh - 482px), 56.3cqw);
+  --vh: calc(var(--pic) - var(--less, 0px));
+  /* the buttons keep one place, so your thumb never has to look for them */
+  --rest: max(8px, calc((100cqh - var(--pic) - 467px) / 2));
 }
 .app .top {
   height: 44px;
@@ -390,7 +429,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 0 4px 0 14px;
-  font-size: 15px;
+  font-size: calc(15px * var(--type));
   font-weight: 500;
 }
 .app .top button {
@@ -426,11 +465,30 @@ body {
 .app .view video {
   visibility: hidden;
 }
-.app .view.demo video {
-  object-fit: contain;
+.app .view .film {
+  top: 0;
   height: 100%;
   aspect-ratio: auto;
+  transform: none;
+  object-position: 50% 0;
   background: #000000;
+}
+.app .stage:not(.wide) .film {
+  /* never cut more than a fifth off a tall demo: on a short phone the screen gets narrower instead */
+  left: 50%;
+  width: min(100%, calc(var(--bh, 0px) * 0.92));
+  transform: translateX(-50%);
+}
+.app .wide .view .film {
+  object-fit: contain;
+}
+/* his photo in its room, and the seats in the last slot */
+.app .view .hero {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  transform-origin: 0 0;
 }
 .app .box {
   position: relative;
@@ -438,7 +496,7 @@ body {
   display: flex;
   flex-direction: column;
   margin: -26px 12px 0;
-  height: 98px;
+  height: var(--box, 98px);
   background: #000000;
   border: 2px solid #ffffff;
   padding: 10px 14px;
@@ -446,7 +504,7 @@ body {
 }
 .app .box h2 {
   font-weight: 900;
-  font-size: 20px;
+  font-size: calc(20px * var(--type));
   line-height: 1.1;
   letter-spacing: -0.03em;
   display: flex;
@@ -456,28 +514,15 @@ body {
 }
 .app .box h2 small {
   font-weight: 500;
-  font-size: 14px;
+  font-size: calc(14px * var(--type));
   letter-spacing: -0.01em;
   color: #b4b4b4;
   line-height: 22px;
 }
 .app .box p {
   margin-top: 5px;
-  font-size: 15.5px;
+  font-size: calc(15.5px * var(--type));
   line-height: 1.32;
-}
-.app .box .mk {
-  margin-top: auto;
-  font-size: 14px;
-  letter-spacing: -0.01em;
-  color: #b4b4b4;
-  white-space: nowrap;
-}
-.app .box .mk:empty {
-  display: none;
-}
-.app .box .mk::before {
-  content: attr(data-k);
 }
 .app .box .full {
   visibility: hidden;
@@ -491,12 +536,6 @@ body {
 .app .menu.info .box {
   height: auto;
   min-height: 118px;
-}
-.app .menu.info .box .mk {
-  padding-top: 7px;
-}
-.app .facts .mw {
-  display: none;
 }
 .app .grid {
   position: relative;
@@ -599,31 +638,155 @@ body {
 }
 .app .menu.info .facts {
   display: block;
+  padding-top: 8px;
 }
 .app .facts dl {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, auto);
   gap: 0 10px;
-  padding: 0 2px 8px;
+  padding: 0 2px 7px;
 }
 .app .facts dt {
-  font-size: 13px;
+  font-size: calc(13px * var(--type));
   color: #b4b4b4;
 }
 .app .facts dd {
-  font-size: 15.5px;
+  font-size: calc(15.5px * var(--type));
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
+}
+.app .menu.lean:not(.stk) .facts dl {
+  display: none;
+}
+/* the tech stack, once someone asks for it: the name, then what it does here */
+.app .menu.stk .facts dl {
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px 14px;
+  align-items: baseline;
+  padding: 5px 2px 14px;
+}
+.app .menu.stk .facts dt {
+  font-size: calc(16px * var(--type));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #ffffff;
+}
+.app .menu.stk .facts dd {
+  font-size: calc(14.5px * var(--type));
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: #b4b4b4;
+}
+.app .menu.stk .facts dl > * {
+  animation: arrive 1ms steps(1) backwards;
+}
+@keyframes arrive {
+  from {
+    visibility: hidden;
+  }
+}
+
+/* the demo: the screen grows over the words and the choices, and the text box rides on its lower edge */
+.app .menu.demo .view {
+  position: absolute;
+  grid-area: auto;
+  z-index: 6;
+  left: var(--bl);
+  top: var(--bt);
+  width: var(--bw);
+  height: var(--bh);
+  cursor: pointer;
+}
+.app .menu.demo .top {
+  margin-bottom: var(--vh);
+}
+.app .menu.demo .facts {
+  visibility: hidden;
+  transition: visibility 0s 0.4s;
+}
+.app .menu.told .box {
+  visibility: hidden;
+}
+.app .menu.demo.shut .facts {
+  visibility: visible;
+  transition: none;
+}
+.app .sub {
+  display: none;
+  position: absolute;
+  z-index: 7;
+  left: 12px;
+  right: 12px;
+  bottom: calc(100% - var(--low));
+  background: #000000;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 4px #000000;
+  padding: 9px 14px 12px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.app .menu.told .sub {
+  display: block;
+}
+.app .menu.shut .sub > * {
+  visibility: hidden;
+}
+.app .sub p {
+  position: relative;
+  font-size: calc(15.5px * var(--type));
+  line-height: 1.32;
+}
+.app .sub .full {
+  visibility: hidden;
+}
+.app .sub .typed {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+}
+.app .pips {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 5px;
+  margin-top: 9px;
+}
+.app .pips i {
+  height: 3px;
+  background: linear-gradient(#ffffff, #ffffff) 0 0 / calc(var(--p, 0) * 100%) 100% no-repeat #4a4a4a;
+}
+.app .ab small {
+  display: none;
+}
+.app .menu.demo .ab button {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  font-size: calc(21px * var(--type));
+  line-height: 1.05;
+}
+.app .menu.demo .ab small {
+  display: block;
+  font-size: calc(12px * var(--type));
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.app .menu.demo .dpad .u,
+.app .menu.demo .dpad .d {
+  opacity: 0.22;
 }
 .app .opts {
   display: grid;
 }
 .app .opt {
   position: relative;
-  height: 40px;
+  height: 38px;
   padding-left: 30px;
-  font-size: 17px;
+  font-size: calc(17px * var(--type));
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #ffffff;
@@ -651,22 +814,53 @@ body {
 }
 
 /* short phones: a smaller picture, and the three facts step aside. Very narrow ones: smaller text.
-   Tablets on their side and very short laptops: an open project shows what it was made with, the three facts were on the page before */
+   Small laptops: the three facts were on the page before, so an open project leaves them out */
 @container (max-height:600px) and (max-width:859px) {
   .app .menu {
-    --vh: clamp(76px, calc(100cqh - 424px), 56.3cqw);
+    --pic: clamp(76px, calc(100cqh - 424px), 56.3cqw);
+    --rest: max(8px, calc((100cqh - var(--pic) - 402px) / 2));
   }
-  .app .menu.info .facts dl {
+  .app .menu.info:not(.stk) .facts dl {
     display: none;
   }
+  .app .menu.stk .facts dl {
+    gap: 6px 14px;
+    padding: 2px 2px 9px;
+  }
+  .app .menu.stk .facts dt {
+    font-size: calc(15px * var(--type));
+  }
+  .app .menu.stk .facts dd {
+    font-size: calc(13.5px * var(--type));
+  }
 }
-@container (min-width:860px) and (max-height:590px) {
-  .app .wide .menu.info .facts dl:has(.mw) div:not(.mw) {
+@container (max-width:345px) {
+  .app .menu.stk .facts dl {
+    column-gap: 11px;
+  }
+  .app .menu.stk .facts dt {
+    font-size: calc(14px * var(--type));
+  }
+  .app .menu.stk .facts dd {
+    font-size: calc(13px * var(--type));
+  }
+}
+@container (min-width:860px) and (max-height:620px) {
+  .app .wide .menu.info:not(.stk) .facts dl {
     display: none;
   }
 }
 @container (min-width:860px) and (max-width:1239px) {
-  .app .wide .menu.info .facts dl:has(.mw) div:not(.mw) {
+  .app .wide .menu.info:not(.stk) .facts dl,
+  .app .wide .menu.stk .box p {
+    display: none;
+  }
+  .app .stage.wide .opt {
+    height: min(48px, 6.2cqh);
+  }
+}
+@container (min-width:860px) and (max-height:540px) {
+  .app .wide .menu.stk .box p {
     display: none;
   }
 }
@@ -683,23 +877,12 @@ body {
 }
 @container (max-width:345px) {
   .app .box p {
-    font-size: 14px;
+    font-size: calc(14px * var(--type));
   }
   .app .box h2 small {
-    font-size: 13px;
+    font-size: calc(13px * var(--type));
   }
 }
-@container (max-width:380px) {
-  .app .box .mk {
-    font-size: 13px;
-  }
-}
-@container (max-width:345px) {
-  .app .box .mk::before {
-    content: none;
-  }
-}
-
 /* filter keys: they stay down until you press them again */
 .app .flt {
   flex: none;
@@ -730,7 +913,7 @@ body {
   border-radius: 8px;
   background: #000000;
   color: #ffffff;
-  font-size: 16px;
+  font-size: calc(16px * var(--type));
   font-weight: 700;
   letter-spacing: -0.02em;
   box-shadow:
@@ -773,9 +956,9 @@ body {
   flex: 1;
   min-height: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  padding: 0 18px 6px 14px;
+  padding: 0 18px var(--rest) 14px;
   touch-action: none;
   -webkit-touch-callout: none;
 }
@@ -858,7 +1041,7 @@ body {
   background: #ffffff;
   color: #000000;
   font-weight: 900;
-  font-size: 24px;
+  font-size: calc(24px * var(--type));
   text-align: center;
   letter-spacing: -0.02em;
   transition:
@@ -907,7 +1090,7 @@ body {
   .app .ab button {
     width: 60px;
     height: 60px;
-    font-size: 22px;
+    font-size: calc(22px * var(--type));
   }
   .app .opt {
     height: 36px;
@@ -964,7 +1147,7 @@ body {
   grid-column: 1;
   height: 68px;
   padding: 0;
-  font-size: 17px;
+  font-size: calc(17px * var(--type));
 }
 .app .wide .flt,
 .app .wide .menu.info .flt {
@@ -988,7 +1171,7 @@ body {
 .app .wide .fk span {
   height: 36px;
   padding: 0 17px;
-  font-size: 17px;
+  font-size: calc(17px * var(--type));
 }
 .app .wide .top .snd {
   display: none;
@@ -1038,21 +1221,21 @@ body {
 }
 .app .wide .box h2 {
   display: block;
-  font-size: min(4.1cqw, 9cqh, 88px);
+  font-size: calc(min(4.1cqw, 9cqh, 88px) * var(--type));
   line-height: 0.95;
   letter-spacing: -0.045em;
   white-space: normal;
 }
 .app .wide .box h2 small {
   display: block;
-  font-size: 17px;
+  font-size: calc(17px * var(--type));
   line-height: 1.3;
   margin-top: 12px;
   letter-spacing: -0.01em;
 }
 .app .wide .box p {
   margin-top: 16px;
-  font-size: min(1.75cqw, 3.7cqh, 33px);
+  font-size: calc(min(1.75cqw, 3.7cqh, 33px) * var(--type));
   line-height: 1.36;
 }
 .app .wide .box .typed {
@@ -1063,7 +1246,7 @@ body {
   display: none;
 }
 .app .wide .menu.info .box p {
-  font-size: min(1.45cqw, 3.1cqh, 27px);
+  font-size: calc(min(1.45cqw, 3.1cqh, 27px) * var(--type));
   line-height: 1.42;
 }
 .app .wide .grid,
@@ -1106,27 +1289,15 @@ body {
   flex: none;
 }
 .app .wide .facts dl {
+  grid-template-columns: repeat(3, 1fr);
   padding: 0 0 14px;
   gap: 0 18px;
 }
-.app .wide .facts .mw {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  grid-column: 1/-1;
-  margin-top: 10px;
-}
-.app .wide .facts .mw dt {
-  flex: none;
-}
-.app .wide .box .mk {
-  display: none;
-}
 .app .wide .facts dt {
-  font-size: max(15px, 0.95cqw);
+  font-size: calc(max(15px, 0.95cqw) * var(--type));
 }
 .app .wide .facts dd {
-  font-size: max(18px, 1.2cqw);
+  font-size: calc(max(18px, 1.2cqw) * var(--type));
 }
 .app .wide .menu:not(.info) .facts {
   display: block;
@@ -1139,7 +1310,7 @@ body {
 }
 .app .wide .opt {
   height: min(56px, 6.5cqh);
-  font-size: max(19px, 1.25cqw);
+  font-size: calc(max(19px, 1.25cqw) * var(--type));
   padding-left: 34px;
 }
 .app .wide .pad {
@@ -1152,7 +1323,7 @@ body {
   grid-column: 1/-1;
   grid-row: 4;
   align-self: center;
-  font-size: 15px;
+  font-size: calc(15px * var(--type));
   color: #b4b4b4;
 }
 .app .keys .k {
@@ -1173,7 +1344,7 @@ body {
   background: #ffffff;
   color: #000000;
   font:
-    700 14px/1 'Schibsted Grotesk',
+    700 calc(14px * var(--type)) / 1 'Schibsted Grotesk',
     sans-serif;
   box-shadow: 0 4px 0 #8c8c8c;
   transform: translateY(-4px);
@@ -1186,6 +1357,43 @@ body {
   transform: none;
   box-shadow: 0 0 0 #8c8c8c;
 }
+.app .wide .menu.demo .top {
+  margin-bottom: 0;
+}
+.app .wide .menu.demo .top,
+.app .wide .menu.demo .side,
+.app .wide .menu.demo .flt,
+.app .wide .menu.demo .grid {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.22s,
+    visibility 0s 0.22s;
+}
+.app .wide .menu.demo.shut .top,
+.app .wide .menu.demo.shut .side,
+.app .wide .menu.demo.shut .flt,
+.app .wide .menu.demo.shut .grid {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s;
+}
+.app .menu.demo .keys .up {
+  display: none;
+}
+.app .wide .menu.stk .facts dl {
+  gap: clamp(4px, calc((100cqh - 480px) * 0.07), 13px) 26px;
+  padding: 0 0 clamp(8px, calc((100cqh - 480px) * 0.1), 18px);
+}
+.app .wide .menu.stk .facts dt {
+  font-size: calc(clamp(15.5px, 2.75cqh, max(18px, 1.2cqw)) * var(--type));
+}
+.app .wide .menu.stk .facts dd {
+  font-size: calc(clamp(14px, 2.45cqh, max(16px, 1.05cqw)) * var(--type));
+}
+.app .wide .opt {
+  height: min(56px, 6.2cqh);
+}
 </style>
 <noscript><style>html, body { overflow: auto; } #root { display: none; } .plain { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; color: #fff; font: 1.1rem/1.5 system-ui, sans-serif; } .plain a { color: #fff; }</style></noscript>
 </head>
@@ -1193,23 +1401,25 @@ body {
 <div class="app booting" id="root" tabindex="0"><div class="stage">
 <div class="menu">
 <div class="top"><span class="hd">Choose a project</span><button class="snd" aria-pressed="true">Sound on</button></div>
-<div class="view"><img class="b px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAAB0AQAAAADlNTB6AAADr0lEQVR4nHWWv27jRhDGf8tsAMGV/AIngkUgCMgjBFAht6kEVwfGRaxHCJTmwHNxIPQGd5XhItDxHQI4L3FWgIBH30MEarJMMbN/SNPsdojZD99+882MYfYA7lQ14E5VXUC7lxDAdg1wtQGwctiswZItr+k6ilve3lDUnLsuW+7oOoA5AJdzAKMHwHBx769v9xxy3KnSA9gN/nr4XhAllK2aB8hWTZND0fgDo+vBxJDR64UQwk5CU4RgswUMRc25pKg5v+uyZcW/NxqaIqQhM7vLlRBfqgG7F4Tie1p9r6KmLMl+2PEIq1vadpKQhoxe33yp8J8qGAgNvu0asEUNXUdRxixVMFw/+ISplyvB0pDXxqZJKpdX6H3f9x0LFxSMhEz8pfDWK/QU79MCCXKlWZsNgClqUejpHfTfuT5D5crDE5q+753pXVTQNqpQxFIFZ0GuNEvhVyrXU58tvr6RJ7zln44c47EcC7dQLHmTz1rxCZYoeAz1l2ZJyP6hhvoJvvGcfw1y5aEajMM4eQ0N2c9qqIilct2H+kuyVC68od47FvJLDbcM9WfCryHWIU+wtIPkwVBJlj6h3XFzQ7HjR9PTS7VIB/kQDGX6vtesS8X6qIYaYLV7Dm/whkqyJGStN9SfwDeRSxT84BsUSUVdag1/0gY1xmqcarNdxyyvoL0+P5Itr/mrzyQpUwV/Vaw5xgEsXHjCuf3kTtXFfYKVHaWDOHz/i1mhJTaFKBR+ZargEZUrxdKQbbT//Z1guVN1yB1rNVTM0ifcmua3jqLm/Mt/GSw6ensUwzlULsla9L3zhpvbpt3P7nLa3wOWKqhZV5uYZX1/tM21GOrZZ7kdjyRYxCxvOOxRR0jAMh9FQc3arhMsr6B9KNVQGfBsIFMFnX/C+IX2a44iV7uPbyiGkyxvKBhMsDzpf5KlCh4nsIKCx6mRXB1yxZqaYBtsPjmSix1vvVwTE8zUUyN5duexJkaywE+MZA29OsFMNTWSZw8I1suRDNs1loSQdJCfVcEpQsgEM0yN5It7aJkcyeMJ1jTAqvGGmySkB0MkNJTrFAmF+vOIFgohVKMdRJaqshxeP1iqDC8J7XWCBUIDuSSkhIqEUJDLvLJwGF4SSna2lNAmlqQdEdpRlugOMinXYGeL9dfuCYabqL8oVzGqP1HwFbnwe9SYUMNgZxNC6Q5so6HKcrgDTxEa7myzu1Su0dp79ZpcSmgs17j+vIImMdSog6SGGnUQmxhq2EEGhhqx+x9MLWVNndaHVAAAAABJRU5ErkJggg==" alt="" draggable="false"><canvas class="cv px"></canvas><video class="" data-p="media/fin-w.mp4" data-pp="media/fin-w.webp" data-l="media/fin-l.mp4" data-lp="media/fin-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="0"></video><video class="" data-p="media/blue-w.mp4" data-pp="media/blue-w.webp" data-l="media/blue-l.mp4" data-lp="media/blue-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="1"></video><video class="" data-p="media/fate-w.mp4" data-pp="media/fate-w.webp" data-l="media/fate-l.mp4" data-lp="media/fate-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="2"></video><video class="" data-p="media/code-w.mp4" data-pp="media/code-w.webp" data-l="media/code-l.mp4" data-lp="media/code-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="3"></video><video class="" data-p="media/let-w.mp4" data-pp="media/let-w.webp" data-l="media/let-l.mp4" data-lp="media/let-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="4"></video><video class="" data-p="media/pha-w.mp4" data-pp="media/pha-w.webp" data-l="media/pha-l.mp4" data-lp="media/pha-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="5"></video><video class="" data-p="media/link-w.mp4" data-pp="media/link-w.webp" data-l="media/link-l.mp4" data-lp="media/link-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="6"></video><video class="" data-p="media/promo-w.mp4" data-pp="media/promo-w.webp" data-l="media/promo-l.mp4" data-lp="media/promo-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="7"></video><video class="film" muted playsinline preload="none" aria-label="Demo"></video></div>
-<div class="side"><div class="box"><h2><span class="nm"></span><small class="kd"></small></h2><p><span class="typed" aria-hidden="true"></span><span class="full"></span></p><p class="mk"></p></div><div class="facts"><dl></dl><div class="opts"></div></div></div>
+<div class="view"><img class="b px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAAB0AQAAAADlNTB6AAACA0lEQVR4nO2WP5LTMBSHPymZrDvK7UBDySXCDegYKootOQEVIyoYLrD9Vjt7BKo9BlXGRwgFMy4y0hZ6cvTHtrxh6HhNnMQ///Tpye89BWDpSGIALEuhxisjn/3i/YmqK55tGVaoAHS8cOu8CioC2SKYeJnMq4mmaioAuwwmXnrcQujbaGrEMh8AuA/LGxbBgpfR4MLtr9eQqYil3efNCcUPNwW28T79uh2pzl70Fdgr71P7rWAZ7QLXgwvLG5ZUSqjA9f7rtz/bOws4+rCMjO9jssIOCxoTvWR9OdgJTgVXSNbu18hVg5UqK1iMXrIvLS+jAbsLqjss44bOqrqQLZN4Cdgars5dbzwcf9oBOORWe++9P5ZcRoO7HbnoC65KFbfN7kQ1YKNwXhXThbvl97vHaa69P+5LL22A7ot42aFO2N7bq0u47JU/vk29wjH8LqpPN5NchVfKxVy+JrlCvki4DvKXC5m7BuD9s7lqLzmHMV8T57BSyTnEnL0OlO/XLBc7ePEIbybSNXMOMfrMVWNNnkOpG+GHc91YUCki2Et5v/rJgpiHYlU9rFQCFltRLNeLTUWRdy9RNuu8gCVeNBvYpf1LwOLoENvXiv6VkTWpgqpuzK2B4+J5Y2LgWDlvJHPUmkEqqHKy5hh1YSh5eoLWHg//yovS65/E6JXt4f94TjwB3h0QBxMGkt0AAAAASUVORK5CYII=" alt="" draggable="false"><canvas class="cv px"></canvas><canvas class="hero px"></canvas><video class="" data-p="media/fin-w.mp4" data-pp="media/fin-w.webp" data-l="media/fin-l.mp4" data-lp="media/fin-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="1"></video><video class="" data-p="media/blue-w.mp4" data-pp="media/blue-w.webp" data-l="media/blue-l.mp4" data-lp="media/blue-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="2"></video><video class="" data-p="media/fate-w.mp4" data-pp="media/fate-w.webp" data-l="media/fate-l.mp4" data-lp="media/fate-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="3"></video><video class="" data-p="media/code-w.mp4" data-pp="media/code-w.webp" data-l="media/code-l.mp4" data-lp="media/code-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="4"></video><video class="" data-p="media/let-w.mp4" data-pp="media/let-w.webp" data-l="media/let-l.mp4" data-lp="media/let-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="5"></video><video class="" data-p="media/pha-w.mp4" data-pp="media/pha-w.webp" data-l="media/pha-l.mp4" data-lp="media/pha-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="6"></video><video class="" data-p="media/link-w.mp4" data-pp="media/link-w.webp" data-l="media/link-l.mp4" data-lp="media/link-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="7"></video><video class="" data-p="media/promo-w.mp4" data-pp="media/promo-w.webp" data-l="media/promo-l.mp4" data-lp="media/promo-l.webp" muted loop playsinline preload="none" aria-hidden="true" data-i="8"></video><video class="film" muted playsinline preload="none" aria-label="Demo"></video></div>
+<div class="side"><div class="box"><h2><span class="nm"></span><small class="kd"></small></h2><p><span class="typed" aria-hidden="true"></span><span class="full"></span></p></div><div class="facts"><dl></dl><div class="opts"></div></div></div>
+<div class="sub" aria-hidden="true"><p><span class="typed"></span><span class="full"></span></p><div class="pips"></div></div>
 <div class="flt" role="group" aria-label="Show only"><button class="fk" aria-pressed="false"><span>Sites</span></button><button class="fk" aria-pressed="false"><span>Apps</span></button><button class="fk" aria-pressed="false"><span>Games</span></button><button class="fk" aria-pressed="false"><span>Design</span></button></div>
-<div class="grid"><div class="slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="tile" data-i="0" aria-label="Finance Tracker"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAA0ElEQVR4nHXQr07CURxA8c/vegVkbhpkFpPBYDUYLG4yswUyiaDJZNRo8gF8C1/EJo/A5nDjEvg78WswaDGdcMrZqQImCfgPgx6JtyvEurUfRXzFOEoyH/RJasM+2ez5s02MYhUla3Yd34rR01kUMc2t+yJGR69RkuZpnaR2MSRbvWirIiomybx7STa9HmHeabXuSlq+36y2KHs2leTDmlx1xrblOHE4o0D5G1/JjUeWP64qqYEkZZBTg5At2JGqB3Yl5/SIhY0oSd0Bmfgd8g2XYk4g5y0w7QAAAABJRU5ErkJggg==" alt="" draggable="false"><img class="c" src="media/tile-fin.webp" alt="" draggable="false"></button><button class="tile" data-i="1" aria-label="Blue Rocket Coffee"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAf0lEQVR4nJ3PMQ4BYQBE4e8fG1EQOqU9ghOIoziCSnQcbVudG9jSDShkV7EqHS95mfYNf5PBgCohumFKJkRnSvTnmrB9Euo1ikOzkP54GV2xWt5g1L/AqSU0oDz2MO87YlZfGrSbdg2HHWE/tLRXojR3KOMJUbygqj7V+f7wM2/GtBwEfv3/1QAAAABJRU5ErkJggg==" alt="" draggable="false"><img class="c" src="media/tile-blue.webp" alt="" draggable="false"></button><button class="tile" data-i="2" aria-label="Up To Fate"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAABGklEQVR4nAXBPSxDURiA4fd8btKGAZNFtTajyWLoFdqExWQytPETg8Vi81OT0WZpJI3xLu0moUlP04GExVDpxBUGiWg/EtK4co/nIehGrqfkfnZdQQniWVdV2erMUIOge+V6KuW3y34Rgu5sWFVj2uXh5UmCOKr0lNzjri2obGbyUxnMaLXRfLoniBtRWmUVmwc5hzpIDUIwzhlnPoW4FIMQ+zINcwfuL6Ecxu73RCl87T0nVDJsLL1CWv2xpkqFUC24kJRRqUvyUyDlW4ziLMkB9frgO7ykRW+RItd34FWOpg6Bb9zxtcog7xfACuzP7xCVyLZU1hhvL+Cd3XC5iLe6bQfsBw2La6k3sW46QCPMRi/qnQ75DyP8A6g0getGBa9KAAAAAElFTkSuQmCC" alt="" draggable="false"><img class="c" src="media/tile-fate.webp" alt="" draggable="false"></button><button class="tile" data-i="3" aria-label="Up To Code"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAiElEQVR4nHXNsQnCYBCG4SeXWAiOIEacJIUbOI2FcL1L2LmCoMNkAhcQo8WvIhKvebn7uPcjDkAH761qk1AlwlCwUCfmbU1Y2/UCsoBAvpB/snopL9/Hnz/jGX2bvZAfZ2qQ/bvvtTViP5w0Hsd6pnG+bu+CW1FPirYq6mnBpiNYHT61pKXxeQJz6h8EpecMhAAAAABJRU5ErkJggg==" alt="" draggable="false"><img class="c" src="media/tile-code.webp" alt="" draggable="false"></button><button class="tile" data-i="4" aria-label="Letter Adventure"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAArklEQVR4nHXQsU3DUBhF4c+/jLAUKXIHQpbsETJCRsgoHsEjMAKjuHTHCFiiSfmgABdOHoWhQXCrc6uje/mVYiA2jI2C6x9tDnv0NMK0e+rQtEuv9P6W4SZnwpVBKDkKFZ2wbIaKWqinM8G4VqJkXmptfn7NqTQfLGhzXg60L59JSOdE8NAR3N0n3OY8Cuv3ks2+Yxbq4fIodOM6oS+ODVIx7IUTH8IY1v/W/nwCX/seOJHLkkaQAAAAAElFTkSuQmCC" alt="" draggable="false"><img class="c" src="media/tile-let.webp" alt="" draggable="false"></button><button class="tile" data-i="5" aria-label="Angel Drugstore"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAV0lEQVR4nL3OsQ2DMBQA0ceHMkMkDOV1WCciS2QJ2sxgKlxY+hRkBqqr7nRDwh7ALfhUZDdkDUd/IY9uqaFZvwLlEmZC82PCugkPBdnez6z/ymTMu+bhBDjqHmvIvKl2AAAAAElFTkSuQmCC" alt="" draggable="false"><img class="c" src="media/tile-pha.webp" alt="" draggable="false"></button><button class="tile" data-i="6" aria-label="LINK"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAYklEQVR4nI2QOwqAQAwFJ2GLFII5wt7/VHuEtYugaLG4+EOsHvMmaZ5sAJMCwD1mf5arA7WXwZSLYpCzElAOSgR5fHdXkiWZ4YqB0xwyLJijEVA5uy8qSErYj8v/f91JG2sHHGAuysYawyoAAAAASUVORK5CYII=" alt="" draggable="false"><img class="c" src="media/tile-link.webp" alt="" draggable="false"></button><button class="tile" data-i="7" aria-label="Promo design"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAABFUlEQVR4nD3HvUsCcRjA8e/z87QjUk8wHHo526Kgl0EShDwhmm+xMaStzcWlodwd/BOSaign9xb/BIdeptDCoSmKhso772kI+mwf+CcDAMzqXy0MlL8TGPCsCSAaGYwkkF1ItVVHgKt6B3ZZNcLYHvyArdrWJhkNZdo3E4yaPLFGyFmN2HNY1HdjhmTzI2P6HObzEtf63Pm2pFvjta8KSefUcweki3qhHdLZT1WfVPNSdcSyzDxOPSMbr2OpkXuqF6pY9ooze7PO0lQaVYcFbWl3i2S1cr/nkFJ9644k7oOGVnSgREWJ+wE9TxJXREcPIrFKEA8wnQ6bHcgMyGGlThbt6w/m3WHT9SndBi9uT3Ym+8eF0i9QC2RLSmWj9AAAAABJRU5ErkJggg==" alt="" draggable="false"><img class="c" src="media/tile-promo.webp" alt="" draggable="false"></button><button class="tile" data-i="8" aria-label="About Patrick"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAQ0lEQVR4nGNgoCZg/v+B/wADE4TDxMDAY8CA4B1kOIDEY3AQQOYdYEDi2TMg8xi+IPMOCqDIIVEsDAwMH/5il6MqAACFlwmsmcPgUAAAAABJRU5ErkJggg==" alt="" draggable="false"></button><button class="tile" data-i="9" aria-label="n8n automations, locked"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAeUlEQVR4nG2QsQ2EQAwEh6MAt+BO+NIcXlmUQAmU4M8IkPaD0wH3YhNrNVqv7KkCHDRNzlMVIG6vhNLZrJOAWSfgti542QF2qmEEGHYF+ug7DQNcUjpIyps1B98ht30I0LokxYFHn1IZoGy5t77GHIP3vj8Nt49/+QFeVDxAzF/m7QAAAABJRU5ErkJggg==" alt="" draggable="false"></button><button class="tile" data-i="10" aria-label="New game: start a project with me"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAIklEQVR4nGNgoC6Qb2BgYIIwiacYGOT//28gTiW5NlARAAC1JAQCZPVSRQAAAABJRU5ErkJggg==" alt="" draggable="false"></button></div>
-<div class="keys" aria-hidden="true"><span class="k"><kbd data-k="left"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M7 1 1 6l6 5z" fill="currentColor"></path></svg></kbd><kbd data-k="right"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M4 1l6 5-6 5z" fill="currentColor"></path></svg></kbd>Move</span><span class="k"><kbd data-k="up"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 9l4.500-6L10 9z" fill="currentColor"></path></svg></kbd><em class="ft">Filter</em></span><span class="k"><kbd data-k="a" class="w">Enter</kbd><em>Open</em></span><span class="k"><kbd data-k="b" class="w">Esc</kbd>Back</span><span class="k"><kbd data-k="m">M</kbd><em class="ms">Sound on</em></span></div>
-<div class="pad"><div class="dpad" aria-hidden="true"><span class="arm h"></span><span class="arm v"></span><i class="u"></i><i class="d"></i><i class="l"></i><i class="r"></i></div><div class="ab"><button class="B" aria-label="B, go back">B</button><button class="A" aria-label="A, choose">A</button></div></div>
+<div class="grid"><div class="slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="tile" data-i="0" aria-label="About Patrick"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAA5klEQVR4Xn2OMU7DQBBF34430Fi4DQqSrVSIKvRIGIlDpPQpqFBwxxUocwRaCsTSpE5JFRxASmhgAwgZ4XjQQs8U8/T+FPPh3zF/V23CjsokYAtTIuyhOcJulzFCtXBThCOyJWIsQw+m9/oWI3j7DMKAiyGYtPk6xkoRAaKQ9UFudL4R9Hw1AWlpJ7DZ5IefsKM+OcFG5ZXeQdoWjWDTdtwFma0rTpF1B16gd7Zfx7Ct93WMdPDhwwr3W1q1rhHjliFOdB7snQdbYQ3kBxDp02AaoLeXAd+PGQIf1w7S0czn2GLRx+U/7kRUvrge9qEAAAAASUVORK5CYII=" alt="" draggable="false"><img class="c" src="media/tile-me.webp" alt="" draggable="false"></button><button class="tile" data-i="1" aria-label="Finance Tracker"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAA0ElEQVR4nHXQr07CURxA8c/vegVkbhpkFpPBYDUYLG4yswUyiaDJZNRo8gF8C1/EJo/A5nDjEvg78WswaDGdcMrZqQImCfgPgx6JtyvEurUfRXzFOEoyH/RJasM+2ez5s02MYhUla3Yd34rR01kUMc2t+yJGR69RkuZpnaR2MSRbvWirIiomybx7STa9HmHeabXuSlq+36y2KHs2leTDmlx1xrblOHE4o0D5G1/JjUeWP64qqYEkZZBTg5At2JGqB3Yl5/SIhY0oSd0Bmfgd8g2XYk4g5y0w7QAAAABJRU5ErkJggg==" alt="" draggable="false"><img class="c" src="media/tile-fin.webp" alt="" draggable="false"></button><button class="tile" data-i="2" aria-label="Blue Rocket Coffee"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAf0lEQVR4nJ3PMQ4BYQBE4e8fG1EQOqU9ghOIoziCSnQcbVudG9jSDShkV7EqHS95mfYNf5PBgCohumFKJkRnSvTnmrB9Euo1ikOzkP54GV2xWt5g1L/AqSU0oDz2MO87YlZfGrSbdg2HHWE/tLRXojR3KOMJUbygqj7V+f7wM2/GtBwEfv3/1QAAAABJRU5ErkJggg==" alt="" draggable="false"><img class="c" src="media/tile-blue.webp" alt="" draggable="false"></button><button class="tile" data-i="3" aria-label="Up To Fate"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAABGklEQVR4nAXBPSxDURiA4fd8btKGAZNFtTajyWLoFdqExWQytPETg8Vi81OT0WZpJI3xLu0moUlP04GExVDpxBUGiWg/EtK4co/nIehGrqfkfnZdQQniWVdV2erMUIOge+V6KuW3y34Rgu5sWFVj2uXh5UmCOKr0lNzjri2obGbyUxnMaLXRfLoniBtRWmUVmwc5hzpIDUIwzhlnPoW4FIMQ+zINcwfuL6Ecxu73RCl87T0nVDJsLL1CWv2xpkqFUC24kJRRqUvyUyDlW4ziLMkB9frgO7ykRW+RItd34FWOpg6Bb9zxtcog7xfACuzP7xCVyLZU1hhvL+Cd3XC5iLe6bQfsBw2La6k3sW46QCPMRi/qnQ75DyP8A6g0getGBa9KAAAAAElFTkSuQmCC" alt="" draggable="false"><img class="c" src="media/tile-fate.webp" alt="" draggable="false"></button><button class="tile" data-i="4" aria-label="Up To Code"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAiElEQVR4nHXNsQnCYBCG4SeXWAiOIEacJIUbOI2FcL1L2LmCoMNkAhcQo8WvIhKvebn7uPcjDkAH761qk1AlwlCwUCfmbU1Y2/UCsoBAvpB/snopL9/Hnz/jGX2bvZAfZ2qQ/bvvtTViP5w0Hsd6pnG+bu+CW1FPirYq6mnBpiNYHT61pKXxeQJz6h8EpecMhAAAAABJRU5ErkJggg==" alt="" draggable="false"><img class="c" src="media/tile-code.webp" alt="" draggable="false"></button><button class="tile" data-i="5" aria-label="Letter Adventure"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAArklEQVR4nHXQsU3DUBhF4c+/jLAUKXIHQpbsETJCRsgoHsEjMAKjuHTHCFiiSfmgABdOHoWhQXCrc6uje/mVYiA2jI2C6x9tDnv0NMK0e+rQtEuv9P6W4SZnwpVBKDkKFZ2wbIaKWqinM8G4VqJkXmptfn7NqTQfLGhzXg60L59JSOdE8NAR3N0n3OY8Cuv3ks2+Yxbq4fIodOM6oS+ODVIx7IUTH8IY1v/W/nwCX/seOJHLkkaQAAAAAElFTkSuQmCC" alt="" draggable="false"><img class="c" src="media/tile-let.webp" alt="" draggable="false"></button><button class="tile" data-i="6" aria-label="Angel Drugstore"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAV0lEQVR4nL3OsQ2DMBQA0ceHMkMkDOV1WCciS2QJ2sxgKlxY+hRkBqqr7nRDwh7ALfhUZDdkDUd/IY9uqaFZvwLlEmZC82PCugkPBdnez6z/ymTMu+bhBDjqHmvIvKl2AAAAAElFTkSuQmCC" alt="" draggable="false"><img class="c" src="media/tile-pha.webp" alt="" draggable="false"></button><button class="tile" data-i="7" aria-label="LINK"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAYklEQVR4nI2QOwqAQAwFJ2GLFII5wt7/VHuEtYugaLG4+EOsHvMmaZ5sAJMCwD1mf5arA7WXwZSLYpCzElAOSgR5fHdXkiWZ4YqB0xwyLJijEVA5uy8qSErYj8v/f91JG2sHHGAuysYawyoAAAAASUVORK5CYII=" alt="" draggable="false"><img class="c" src="media/tile-link.webp" alt="" draggable="false"></button><button class="tile" data-i="8" aria-label="Promo design"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAABFUlEQVR4nD3HvUsCcRjA8e/z87QjUk8wHHo526Kgl0EShDwhmm+xMaStzcWlodwd/BOSaign9xb/BIdeptDCoSmKhso772kI+mwf+CcDAMzqXy0MlL8TGPCsCSAaGYwkkF1ItVVHgKt6B3ZZNcLYHvyArdrWJhkNZdo3E4yaPLFGyFmN2HNY1HdjhmTzI2P6HObzEtf63Pm2pFvjta8KSefUcweki3qhHdLZT1WfVPNSdcSyzDxOPSMbr2OpkXuqF6pY9ooze7PO0lQaVYcFbWl3i2S1cr/nkFJ9644k7oOGVnSgREWJ+wE9TxJXREcPIrFKEA8wnQ6bHcgMyGGlThbt6w/m3WHT9SndBi9uT3Ym+8eF0i9QC2RLSmWj9AAAAABJRU5ErkJggg==" alt="" draggable="false"><img class="c" src="media/tile-promo.webp" alt="" draggable="false"></button><button class="tile" data-i="9" aria-label="n8n automations, locked"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAeUlEQVR4nG2QsQ2EQAwEh6MAt+BO+NIcXlmUQAmU4M8IkPaD0wH3YhNrNVqv7KkCHDRNzlMVIG6vhNLZrJOAWSfgti542QF2qmEEGHYF+ug7DQNcUjpIyps1B98ht30I0LokxYFHn1IZoGy5t77GHIP3vj8Nt49/+QFeVDxAzF/m7QAAAABJRU5ErkJggg==" alt="" draggable="false"></button><button class="tile" data-i="10" aria-label="Work with me"><img class="px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsAQAAAAA2/2esAAAAIklEQVR4nGNgoC6Qb2BgYIIwiacYGOT//28gTiW5NlARAAC1JAQCZPVSRQAAAABJRU5ErkJggg==" alt="" draggable="false"></button></div>
+<div class="keys" aria-hidden="true"><span class="k"><kbd data-k="left"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M7 1 1 6l6 5z" fill="currentColor"></path></svg></kbd><kbd data-k="right"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M4 1l6 5-6 5z" fill="currentColor"></path></svg></kbd><em class="mv">Move</em></span><span class="k up"><kbd data-k="up"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M1 9l4.500-6L10 9z" fill="currentColor"></path></svg></kbd><em class="ft">Filter</em></span><span class="k"><kbd data-k="a" class="w">Enter</kbd><em>Open</em></span><span class="k"><kbd data-k="b" class="w">Esc</kbd>Back</span><span class="k"><kbd data-k="m">M</kbd><em class="ms">Sound on</em></span></div>
+<div class="pad"><div class="dpad" aria-hidden="true"><span class="arm h"></span><span class="arm v"></span><i class="u"></i><i class="d"></i><i class="l"></i><i class="r"></i></div><div class="ab"><button class="B" aria-label="B, go back">B<small>Back</small></button><button class="A" aria-label="A, choose">A<small></small></button></div></div>
 </div>
 <section class="cover"><video class="fill cut" data-p="media/cut.mp4" data-pp="media/cut.webp" data-l="media/cut-l.mp4" data-lp="media/cut-l.webp" muted loop playsinline preload="auto" aria-hidden="true"></video>
-<div class="knock"><h1 class="say"><span class="r"><span class="l"><b>Designer </b></span><span class="l"><b>who </b></span></span><span class="r"><span class="l"><b>builds </b></span><span class="l"><b>with AI<i class="stop"></i></b></span></span></h1></div>
+<div class="knock"><h1 class="say"><span class="l"><b>Hi, I’m </b></span><span class="l"><b>Patrick<i class="stop"></i></b></span></h1></div>
 <div class="boot" aria-hidden="true"><canvas class="px" width="136" height="136"></canvas><i></i></div>
 <span class="nm0">Patrick Sandoval</span><button class="snd0" aria-pressed="true">Sound on</button>
+<p class="who">I study IT, and I&nbsp;freelance while I&nbsp;do. I&nbsp;design things and build software.</p>
 <button class="press"><span class="t0">Loading</span><span class="t1">Press start</span><span class="t2">Press Enter</span></button>
 </section>
-<div class="world" aria-hidden="true"><div><picture><source media="(min-width:860px) and (min-height:480px) and (min-aspect-ratio:28/25)" srcset="media/world-l.webp"><img class="art px" src="media/world.webp" alt="" draggable="false"></picture></div></div>
-<p class="sr" aria-live="polite"></p>
+<div class="world" aria-hidden="true"><div><picture><source media="(min-width:860px) and (min-height:480px) and (min-aspect-ratio:28/25)" srcset="media/me-world-l.webp"><img class="art px" src="media/me-world.webp" alt="" draggable="false"></picture></div></div>
+<p class="sr" aria-live="polite"></p><i class="ruler" aria-hidden="true">Ruler</i>
 </div><p class="turn"><b>Turn your phone.</b>This needs a taller screen.</p></div>
-<noscript><div class="plain"><h1>Patrick Sandoval, designer who builds with AI</h1><p>Websites, apps, games and promo design by Patrick Sandoval from Malolos, Bulacan. Press start and pick a project.</p><ul><li>Finance Tracker. Accounting for your own money, without the accounting words. Built with Flutter, Dart, SQLite, GitHub Actions. <a href="https://github.com/frxstph/finance-tracker">See the code</a></li><li>Blue Rocket Coffee. A booking website for a coffee cart that serves weddings and events. Built with Astro, JavaScript, Google Apps Script. <a href="https://blue-rocket-site.vercel.app">Open the site</a></li><li>Up To Fate. An action RPG I’m making. Hunt monsters, craft gear, switch jobs. Built with Godot 4, C#, xUnit.</li><li>Up To Code. Write code, press play, and watch your hero fight exactly how you wrote it. Built with Godot, C#. <a href="https://frxstph.itch.io/up-to-code">Get it on itch.io</a></li><li>Letter Adventure. Five small games that teach kids their letters, with a voice to guide them. Built with HTML, CSS, JavaScript, Web Speech API.</li><li>Angel Drugstore. Find your medicine, see which branch is open, then order on Messenger. Built with HTML, CSS, JavaScript, Python. <a href="https://angel-farmaciasanjose.pages.dev">Open the site</a></li><li>LINK. One system to run a pharmacy: selling, stock, orders, staff and payroll. Built with React, TypeScript, Node.js, SQLite, MCP.</li><li>Promo design. Need promos every week? I make the full set, in every size, still or moving. Made with Canva, AI image tools. <a href="design/">See more designs</a></li></ul><p><a href="mailto:patrickangelosandoval@gmail.com">patrickangelosandoval@gmail.com</a>, <a href="https://linkedin.com/in/patrick-sandoval-8133aa132">LinkedIn</a>, <a href="https://github.com/frxstph">GitHub</a></p></div></noscript>
+<noscript><div class="plain"><h1>Patrick Sandoval, designer who builds with AI</h1><p>Websites, apps, games and promo design by Patrick Sandoval from Malolos, Bulacan. Press start and pick a project.</p><ul><li>Finance Tracker. Accounting for your own money, without the accounting words. Built with Flutter, Dart, SQLite, GitHub Actions. <a href="https://github.com/frxstph/finance-tracker">See the code</a></li><li>Blue Rocket Coffee. A booking website for a coffee cart that serves weddings and events. Built with Astro, JavaScript, Google Apps Script. <a href="https://blue-rocket-site.vercel.app">Open the site</a></li><li>Up To Fate. An action RPG I’m making. Hunt monsters, craft gear, switch jobs. Built with Godot 4, C#, xUnit.</li><li>Up To Code. Write code, press play, and watch your hero fight exactly how you wrote it. Built with Godot, C#. <a href="https://frxstph.itch.io/up-to-code">Get it on itch.io</a></li><li>Letter Adventure. Five small games that teach kids their letters, with a voice to guide them. Built with HTML, CSS, JavaScript, Web Speech API.</li><li>Angel Drugstore. Find your medicine, see which branch is open, then order on Messenger. Built with HTML, CSS, JavaScript, Python. <a href="https://angel-farmaciasanjose.pages.dev">Open the site</a></li><li>LINK. One system to run a pharmacy: selling, stock, orders, staff and payroll. Built with React, TypeScript, Node.js, SQLite, MCP.</li><li>Promo design. Need promos every week? I make the full set, in every size, still or moving. Made with Canva, AI image tools. <a href="design/">See more designs</a></li></ul><p><a href="mailto:patrickangelosandoval@gmail.com">patrickangelosandoval@gmail.com</a>, <a href="https://linkedin.com/in/patrick-sandoval-8133aa132">LinkedIn</a>, <a href="https://github.com/frxstph">GitHub</a>, <a href="resume/">Resume</a></p></div></noscript>
 <script>
 class Site {
   constructor(root, opts) {
@@ -1323,14 +1533,14 @@ class Site {
       };
     };
     const MAIL = "patrickangelosandoval@gmail.com";
-    const copy = async () => {
+    const copy = async (text) => {
       try {
-        await W.navigator.clipboard.writeText(MAIL);
+        await W.navigator.clipboard.writeText(text);
         return true;
       } catch (e) {}
       try {
         const t = D.createElement('textarea');
-        t.value = MAIL;
+        t.value = text;
         t.setAttribute('readonly', '');
         t.style.cssText = 'position:fixed;left:0;top:0;opacity:0;font-size:16px';
         app.appendChild(t);
@@ -1448,8 +1658,8 @@ class Site {
     ].map((v) => (v + 0.5) / 64);
     let pad = null;
     const bits = (src, gw, gh, lev, px, py) => {
-      const sw = src.videoWidth || src.naturalWidth,
-        sh = src.videoHeight || src.naturalHeight;
+      const sw = src.videoWidth || src.naturalWidth || src.width,
+        sh = src.videoHeight || src.naturalHeight || src.height;
       if (!sw || !sh) return null;
       if (!pad) {
         pad = D.createElement('canvas');
@@ -1578,12 +1788,14 @@ class Site {
       keys,
       snap,
     } = this.kit();
-    const L = [{"id": "fin", "t": "Finance Tracker", "k": "Android app", "one": "Accounting for your own money, without the accounting words.", "more": "Type a spend or snap the receipt. It tracks your cash, banks, bills and loans, and says what’s safe to spend. Works offline.", "made": ["Built with", "Flutter, Dart, SQLite, GitHub Actions"], "w": "", "facts": [["Kind", "Android app"], ["Version", "1.33"], ["Tests", "229"]], "go": ["See the code", "https://github.com/frxstph/finance-tracker"], "film": "media/film-finance.mp4", "post": "media/film-finance.webp", "len": "Watch the demo"}, {"id": "blue", "t": "Blue Rocket", "k": "Website", "one": "A booking website for a coffee cart that serves weddings and events.", "more": "Pick a date, type how many guests, and it suggests a package with the price. The request lands in the owner’s Google Sheet.", "made": ["Built with", "Astro, JavaScript, Google Apps Script"], "w": "", "facts": [["Kind", "Website"], ["Status", "Live"], ["Made for", "A friend’s cart"]], "go": ["Open the site", "https://blue-rocket-site.vercel.app"], "film": "media/film-blue-rocket.mp4", "post": "media/film-blue-rocket.webp", "len": "Watch the demo"}, {"id": "fate", "t": "Up To Fate", "k": "Action RPG", "one": "An action RPG I’m making. Hunt monsters, craft gear, switch jobs.", "more": "The kind of RPG we played on handhelds after school, made for PC. 9 jobs, 262 items and 34 monsters so far.", "made": ["Built with", "Godot 4, C#, xUnit"], "w": "", "facts": [["Kind", "Action RPG"], ["Status", "Prototype"], ["Tests", "289"]], "go": null, "film": "media/film-up-to-fate.mp4", "post": "media/film-up-to-fate.webp", "len": "Watch it played"}, {"id": "code", "t": "Up To Code", "k": "Learning game", "one": "Write code, press play, and watch your hero fight exactly how you wrote it.", "more": "It teaches beginners a first semester of Java. My college capstone. Free for Windows.", "made": ["Built with", "Godot, C#"], "w": "", "facts": [["Kind", "Learning game"], ["Lessons", "6 units"], ["Weapon", "Real Java"]], "go": ["Get it on itch.io", "https://frxstph.itch.io/up-to-code"], "film": "media/film-up-to-code.mp4", "post": "media/film-up-to-code.webp", "len": "Watch it played"}, {"id": "let", "t": "Letter Adventure", "k": "Reading game", "one": "Five small games that teach kids their letters, with a voice to guide them.", "more": "I made it so my daughter could learn by playing. A wrong tap shows the right answer, so every round ends in a win.", "made": ["Built with", "HTML, CSS, JavaScript, Web Speech API"], "w": "", "facts": [["Kind", "Reading game"], ["Plays on", "Phone, tablet"], ["Guide", "Sunny"]], "go": null, "film": null, "post": null, "len": ""}, {"id": "pha", "t": "Angel Drugstore", "k": "Website", "one": "Find your medicine, see which branch is open, then order on Messenger.", "more": "It answers what every drugstore gets asked: do you have it, and are you open? Works in English or Tagalog, for all three branches.", "made": ["Built with", "HTML, CSS, JavaScript, Python"], "w": "", "facts": [["Kind", "Website"], ["Status", "Live"], ["Items", "623"]], "go": ["Open the site", "https://angel-farmaciasanjose.pages.dev"], "film": "media/film-pharmacy.mp4", "post": "media/film-pharmacy.webp", "len": "Watch the demo"}, {"id": "link", "t": "LINK", "k": "Web app", "one": "One system to run a pharmacy: selling, stock, orders, staff and payroll.", "more": "It tells you what’s running out, what’s expiring and what to order next. The owner sees every branch in one place.", "made": ["Built with", "React, TypeScript, Node.js, SQLite, MCP"], "w": "", "facts": [["Kind", "Web app"], ["Status", "In progress"], ["Screens", "27"]], "go": null, "film": "media/film-link.mp4", "post": "media/film-link.webp", "len": "Watch the demo"}, {"id": "promo", "t": "Promo design", "k": "Graphic design", "one": "Need promos every week? I make the full set, in every size, still or moving.", "more": "My design job right now: 730+ files for 10 online brands, 220 of them animated. Every brand keeps its own look.", "made": ["Made with", "Canva, AI image tools"], "w": "", "facts": [["Kind", "Graphic design"], ["Formats", "9 a brand"], ["Text in", "Portuguese"]], "go": ["See more designs", "design/"], "film": null, "post": null, "len": ""}, {"more": "Promo designer by day, finishing my IT degree at STI College Malolos. Before this: seven years of music and three of accountancy.", "facts": [["Class", "Designer"], ["Graduating", "2027"], ["Open to", "Remote work"]], "made": null, "id": "me", "t": "Player one", "k": "That’s me", "one": "Patrick Sandoval, from Malolos, Bulacan. I design it, build it and test it.", "w": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAAB0AQAAAADlNTB6AAADr0lEQVR4nHWWv27jRhDGf8tsAMGV/AIngkUgCMgjBFAht6kEVwfGRaxHCJTmwHNxIPQGd5XhItDxHQI4L3FWgIBH30MEarJMMbN/SNPsdojZD99+882MYfYA7lQ14E5VXUC7lxDAdg1wtQGwctiswZItr+k6ilve3lDUnLsuW+7oOoA5AJdzAKMHwHBx769v9xxy3KnSA9gN/nr4XhAllK2aB8hWTZND0fgDo+vBxJDR64UQwk5CU4RgswUMRc25pKg5v+uyZcW/NxqaIqQhM7vLlRBfqgG7F4Tie1p9r6KmLMl+2PEIq1vadpKQhoxe33yp8J8qGAgNvu0asEUNXUdRxixVMFw/+ISplyvB0pDXxqZJKpdX6H3f9x0LFxSMhEz8pfDWK/QU79MCCXKlWZsNgClqUejpHfTfuT5D5crDE5q+753pXVTQNqpQxFIFZ0GuNEvhVyrXU58tvr6RJ7zln44c47EcC7dQLHmTz1rxCZYoeAz1l2ZJyP6hhvoJvvGcfw1y5aEajMM4eQ0N2c9qqIilct2H+kuyVC68od47FvJLDbcM9WfCryHWIU+wtIPkwVBJlj6h3XFzQ7HjR9PTS7VIB/kQDGX6vtesS8X6qIYaYLV7Dm/whkqyJGStN9SfwDeRSxT84BsUSUVdag1/0gY1xmqcarNdxyyvoL0+P5Itr/mrzyQpUwV/Vaw5xgEsXHjCuf3kTtXFfYKVHaWDOHz/i1mhJTaFKBR+ZargEZUrxdKQbbT//Z1guVN1yB1rNVTM0ifcmua3jqLm/Mt/GSw6ensUwzlULsla9L3zhpvbpt3P7nLa3wOWKqhZV5uYZX1/tM21GOrZZ7kdjyRYxCxvOOxRR0jAMh9FQc3arhMsr6B9KNVQGfBsIFMFnX/C+IX2a44iV7uPbyiGkyxvKBhMsDzpf5KlCh4nsIKCx6mRXB1yxZqaYBtsPjmSix1vvVwTE8zUUyN5duexJkaywE+MZA29OsFMNTWSZw8I1suRDNs1loSQdJCfVcEpQsgEM0yN5It7aJkcyeMJ1jTAqvGGmySkB0MkNJTrFAmF+vOIFgohVKMdRJaqshxeP1iqDC8J7XWCBUIDuSSkhIqEUJDLvLJwGF4SSna2lNAmlqQdEdpRlugOMinXYGeL9dfuCYabqL8oVzGqP1HwFbnwe9SYUMNgZxNC6Q5so6HKcrgDTxEa7myzu1Su0dp79ZpcSmgs17j+vIImMdSog6SGGnUQmxhq2EEGhhqx+x9MLWVNndaHVAAAAABJRU5ErkJggg==", "go": null, "film": null, "post": null, "len": ""}, {"more": "", "facts": null, "made": null, "id": "lock", "t": "n8n automations", "k": "Locked", "one": "Bookings, follow-ups and reminders. Not filmed yet, so this slot stays locked.", "w": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAAB0AQAAAADlNTB6AAACA0lEQVR4nO2WP5LTMBSHPymZrDvK7UBDySXCDegYKootOQEVIyoYLrD9Vjt7BKo9BlXGRwgFMy4y0hZ6cvTHtrxh6HhNnMQ///Tpye89BWDpSGIALEuhxisjn/3i/YmqK55tGVaoAHS8cOu8CioC2SKYeJnMq4mmaioAuwwmXnrcQujbaGrEMh8AuA/LGxbBgpfR4MLtr9eQqYil3efNCcUPNwW28T79uh2pzl70Fdgr71P7rWAZ7QLXgwvLG5ZUSqjA9f7rtz/bOws4+rCMjO9jssIOCxoTvWR9OdgJTgVXSNbu18hVg5UqK1iMXrIvLS+jAbsLqjss44bOqrqQLZN4Cdgars5dbzwcf9oBOORWe++9P5ZcRoO7HbnoC65KFbfN7kQ1YKNwXhXThbvl97vHaa69P+5LL22A7ot42aFO2N7bq0u47JU/vk29wjH8LqpPN5NchVfKxVy+JrlCvki4DvKXC5m7BuD9s7lqLzmHMV8T57BSyTnEnL0OlO/XLBc7ePEIbybSNXMOMfrMVWNNnkOpG+GHc91YUCki2Et5v/rJgpiHYlU9rFQCFltRLNeLTUWRdy9RNuu8gCVeNBvYpf1LwOLoENvXiv6VkTWpgqpuzK2B4+J5Y2LgWDlvJHPUmkEqqHKy5hh1YSh5eoLWHg//yovS65/E6JXt4f94TjwB3h0QBxMGkt0AAAAASUVORK5CYII=", "go": null, "film": null, "post": null, "len": ""}, {"more": "", "facts": null, "made": null, "id": "new", "t": "New game", "k": "Your project", "one": "Got something slow, boring or missing? We could build it together.", "w": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAAB0AQAAAADlNTB6AAAA80lEQVR4nO2TvQ3CMBBGvyQWQnQU9IhFoAgjsELmcMkYKCUjQEGmoIxgAWiRgJjOP5HOMkeIXOSK6KzP755tKcBQQ/2tlhd7ldIbhTS91J8fBkYSia1uHxLAOOheVmVKqeZr1xOkqz1QtCaaZSPMvgwALIzpWuj2CgDpXLsczn0N3htarrrlErULNmYt9ro9SwCTXdAJS+OSANIwiucKpNxKaCrJdfSqAIiVcRWGqgCMCkNtKJVKFBW9fdSJRfFcRxZ179F1oyLvyx9YFMslyCgWV/fUjKSs/6sj15TlWrMoniunIkTiIhn/CXt0xUKVVOKjPqDcivyMwdzkAAAAAElFTkSuQmCC", "go": null, "film": null, "post": null, "len": ""}],
+    const L = [{"more": "I freelance as a designer, and I build software while I finish my IT degree. Got an idea? Let’s collab and put it to work.", "facts": [["From", "Malolos, PH"], ["Graduating", "2027"], ["Open to", "Remote work"]], "stack": [["Canva, Figma", "design"], ["Astro, JavaScript", "websites"], ["Flutter, React", "apps"], ["Godot, C#", "games"], ["n8n", "automations"]], "id": "me", "t": "Hi, I’m Patrick", "k": "Player one", "one": "Pick a project, or open this slot to know more about me.", "go": null, "film": null, "art": ["media/me.webp", "media/me-room.png"]}, {"id": "fin", "t": "Finance Tracker", "k": "Android app", "one": "Accounting for your own money, without the accounting words.", "more": "Type a spend or snap the receipt. It tracks your cash, banks, bills and loans, and says what’s safe to spend. Works offline.", "stack": [["Flutter", "every screen"], ["Dart", "the code behind them"], ["SQLite", "keeps it all on the phone"], ["GitHub Actions", "builds each new version"]], "w": "", "facts": [["Kind", "Android app"], ["Version", "1.33"], ["Tests", "229"]], "go": ["See the code", "https://github.com/frxstph/finance-tracker"], "film": "media/film-finance.mp4", "post": "media/film-finance.webp", "len": "Watch the demo", "tall": "media/tall-fin.mp4", "tpost": "media/tall-fin.webp", "tale": [[0, "Type what you have in cash and banks."], [4.6, "It says what’s safe to spend each day."], [8, "Bills and salary take two taps each."], [13.2, "Pay off a loan and it celebrates."], [18, "See what each day adds up to."], [21.2, "Works offline, behind your own PIN."]]}, {"id": "blue", "t": "Blue Rocket", "k": "Website", "one": "A booking website for a coffee cart that serves weddings and events.", "more": "Pick a date, type how many guests, and it suggests a package with the price. The request lands in the owner’s Google Sheet.", "stack": [["Astro", "the page itself"], ["JavaScript", "the scroll and the form"], ["Google Apps Script", "fills in the Sheet"]], "w": "", "facts": [["Kind", "Website"], ["Status", "Live"], ["Made for", "A friend’s cart"]], "go": ["Open the site", "https://blue-rocket-site.vercel.app"], "film": "media/film-blue-rocket.mp4", "post": "media/film-blue-rocket.webp", "len": "Watch the demo", "tall": "media/tall-blue.mp4", "tpost": "media/tall-blue.webp", "tale": [[0, "A booking page for a coffee cart."], [3.4, "Every package shows its price."], [7.6, "Pick a date."], [10.1, "Type how many guests. It suggests a package."], [14.3, "Add the place, a name and a number."], [17.9, "Sent. The request lands in a Google Sheet."]]}, {"id": "fate", "t": "Up To Fate", "k": "Action RPG", "one": "An action RPG I’m making. Hunt monsters, craft gear, switch jobs.", "more": "The kind of RPG we played on handhelds after school, made for PC. 9 jobs, 262 items and 34 monsters so far.", "stack": [["Godot 4", "the game engine"], ["C#", "every rule of the game"], ["xUnit", "tests those rules"]], "w": "", "facts": [["Kind", "Action RPG"], ["Status", "Prototype"], ["Tests", "289"]], "go": null, "film": "media/film-up-to-fate.mp4", "post": "media/film-up-to-fate.webp", "len": "Watch it played", "tall": "media/tall-fate.mp4", "tpost": "media/tall-fate.webp", "tale": [[0, "Leave town and cross the bridge."], [3.6, "Greenwood Meadow, full of slimes."], [7.5, "Hunt them for parts."], [12.9, "Their parts make new gear at the smith."]]}, {"id": "code", "t": "Up To Code", "k": "Learning game", "one": "Write code, press play, and watch your hero fight exactly how you wrote it.", "more": "It teaches beginners a first semester of Java. My college capstone. Free for Windows.", "stack": [["Godot", "the game engine"], ["C#", "the game itself"]], "w": "", "facts": [["Kind", "Learning game"], ["Lessons", "6 units"], ["Weapon", "Real Java"]], "go": ["Get it on itch.io", "https://frxstph.itch.io/up-to-code"], "film": "media/film-up-to-code.mp4", "post": "media/film-up-to-code.webp", "len": "Watch it played", "tall": "media/tall-code.mp4", "tpost": "media/tall-code.webp", "tale": [[0, "You write the Java down here."], [5, "Your hero fights exactly that way."], [10.5, "Keep the chain going for more gold."]]}, {"id": "let", "t": "Letter Adventure", "k": "Reading game", "one": "Five small games that teach kids their letters, with a voice to guide them.", "more": "I made it so my daughter could learn by playing. A wrong tap shows the right answer, so every round ends in a win.", "stack": [["HTML, CSS", "how it looks"], ["JavaScript", "the five games"], ["Web Speech API", "the voice"]], "w": "", "facts": [["Kind", "Reading game"], ["Plays on", "Phone, tablet"], ["Guide", "Sunny"]], "go": null, "film": null, "post": null, "len": ""}, {"id": "pha", "t": "Angel Drugstore", "k": "Website", "one": "Find your medicine, see which branch is open, then order on Messenger.", "more": "It answers what every drugstore gets asked: do you have it, and are you open? Works in English or Tagalog, for all three branches.", "stack": [["HTML, CSS", "the pages"], ["JavaScript", "search and the chat helper"], ["Python", "builds pages from the list"]], "w": "", "facts": [["Kind", "Website"], ["Status", "Live"], ["Items", "623"]], "go": ["Open the site", "https://angel-farmaciasanjose.pages.dev"], "film": "media/film-pharmacy.mp4", "post": "media/film-pharmacy.webp", "len": "Watch the demo", "tall": "media/tall-pha.mp4", "tpost": "media/tall-pha.webp", "tale": [[0, "See which branch is open right now."], [3.6, "Find your medicine. Even “vit c” works."], [8.6, "Ask it anything, in Tagalog too."], [10.8, "It answers, then you message the staff."]]}, {"id": "link", "t": "LINK", "k": "Web app", "one": "One system to run a pharmacy: selling, stock, orders, staff and payroll.", "more": "It tells you what’s running out, what’s expiring and what to order next. The owner sees every branch in one place.", "stack": [["React", "the 27 screens"], ["TypeScript", "the code, front and back"], ["Node.js", "the server"], ["SQLite", "the records"], ["MCP", "lets Claude connect"]], "w": "", "facts": [["Kind", "Web app"], ["Status", "In progress"], ["Screens", "27"]], "go": null, "film": "media/film-link.mp4", "post": "media/film-link.webp", "len": "Watch the demo", "tall": "media/tall-link.mp4", "tpost": "media/tall-link.webp", "tale": [[0, "Every branch in one place."], [3.6, "Selling: search or scan, tap, done."], [9, "Senior discount and VAT, done for you."], [11.9, "It warns you what’s expiring."], [15.4, "It tells you what to order next."], [22.8, "Payroll is in there too."]]}, {"id": "promo", "t": "Promo design", "k": "Graphic design", "one": "Need promos every week? I make the full set, in every size, still or moving.", "more": "My design job right now: 730+ files for 10 online brands, 220 of them animated. Every brand keeps its own look.", "stack": [["Canva", "layouts, still and moving"], ["AI image tools", "characters and scenes"]], "w": "", "facts": [["Kind", "Graphic design"], ["Formats", "9 a brand"], ["Text in", "Portuguese"]], "go": ["See more designs", "design/"], "film": null, "post": null, "len": ""}, {"more": "", "facts": null, "stack": null, "id": "lock", "t": "n8n automations", "k": "Locked", "one": "Bookings, follow-ups and reminders. Not filmed yet, so this slot stays locked.", "go": null, "film": null, "w": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAAB0AQAAAADlNTB6AAACA0lEQVR4nO2WP5LTMBSHPymZrDvK7UBDySXCDegYKootOQEVIyoYLrD9Vjt7BKo9BlXGRwgFMy4y0hZ6cvTHtrxh6HhNnMQ///Tpye89BWDpSGIALEuhxisjn/3i/YmqK55tGVaoAHS8cOu8CioC2SKYeJnMq4mmaioAuwwmXnrcQujbaGrEMh8AuA/LGxbBgpfR4MLtr9eQqYil3efNCcUPNwW28T79uh2pzl70Fdgr71P7rWAZ7QLXgwvLG5ZUSqjA9f7rtz/bOws4+rCMjO9jssIOCxoTvWR9OdgJTgVXSNbu18hVg5UqK1iMXrIvLS+jAbsLqjss44bOqrqQLZN4Cdgars5dbzwcf9oBOORWe++9P5ZcRoO7HbnoC65KFbfN7kQ1YKNwXhXThbvl97vHaa69P+5LL22A7ot42aFO2N7bq0u47JU/vk29wjH8LqpPN5NchVfKxVy+JrlCvki4DvKXC5m7BuD9s7lqLzmHMV8T57BSyTnEnL0OlO/XLBc7ePEIbybSNXMOMfrMVWNNnkOpG+GHc91YUCki2Et5v/rJgpiHYlU9rFQCFltRLNeLTUWRdy9RNuu8gCVeNBvYpf1LwOLoENvXiv6VkTWpgqpuzK2B4+J5Y2LgWDlvJHPUmkEqqHKy5hh1YSh5eoLWHg//yovS65/E6JXt4f94TjwB3h0QBxMGkt0AAAAASUVORK5CYII="}, {"more": "", "facts": null, "stack": null, "id": "new", "t": "Work with me", "k": "Player two", "one": "Got an idea? Let’s collab and put it to work.", "talk": {"top": {"t": "What do you need?", "say": "Pick one and I’ll show you what I’ve made like it.", "go": [["A website", "site"], ["An app or a system", "app"], ["Promo designs", "promo"], ["Someone for our team", "team"]]}, "site": {"t": "A website", "say": "Two of mine are live: a booking page for a coffee cart, and a drugstore you can search.", "pic": "blue", "need": "a website", "go": [["Write to me about it", "mail"], ["See both", "see:Sites"]]}, "app": {"t": "An app or a system", "say": "LINK is one system for a whole pharmacy. Finance Tracker is an app for your own money.", "pic": "link", "need": "an app or a system", "go": [["Write to me about it", "mail"], ["See both", "see:Apps"]]}, "promo": {"t": "Promo designs", "say": "730+ files for 10 online brands so far, 220 of them animated. Every brand keeps its own look.", "pic": "promo", "need": "promo designs", "go": [["Write to me about it", "mail"], ["See them", "see:Design"]]}, "team": {"t": "Someone for our team", "say": "Entry level, but not starting from zero. I freelance and build real software while I finish my degree.", "pic": "me", "need": "to talk about a job", "facts": [["Work", "Remote"], ["Hours", "Part or full-time"], ["Degree", "2027"]], "go": [["Write to me about it", "mail"], ["See my resume", "resume/"], ["LinkedIn", "https://linkedin.com/in/patrick-sandoval-8133aa132"]]}}, "go": null, "film": null, "art": ["media/seats.png", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAAB0AQAAAADlNTB6AAAGtUlEQVR4Xo1WXWwc1RX+7s5dexpBPCu8xKSmO9pGUWRQ6lQVoqWFsXBF3+JUO06kysEqUoh4QBEt8ZYW7yU8dBtVKvShSv2AFkuVnHXkuJVaUeLiWUpRWyEREAWL4GUqp5FJrO4QAh6yu3Orc+/MroNUxHmYvbPnnvud7/zdYXPQ4se/X0hY/oZtUeftc09hJ7fs/MKyFSs5vgv4/4TFvD6fVklKKVvdM1h+8GL8tkq/7V1bgnNvso+Mtlrx8l3/jHX/to02BsvdE9MdV30YwGBXw/NeHEXtYyrV2crrtb2LW5hFXb68uv/6YsJq4D+AxpoC/oG0PN9J5i3gMZaU0uP55W8kKbPXMHvc7qScpZ/4sK+UUu+2ETXu1AGQQI2f/Nq30zEAkDI7S5iEFfTFhWP0hp/Bgv1RXFEc6uhY0qWxZzpWRmJVktLh1f2tKPcphcIsPw2IjYRX+UYsFnwG60vBVwFEsI32sM07hczrtT/0leraRaON1kVYsRf8tAMEl5+b+qCSk5TlX+5+bbvSmSzrALjyt+ttThq0+SvfWXZ0NG4dB7DZgHFibWSyZO/Ee9KLT8ySILcpPZ9RljkIjHixqtriAh/Au/DkXP+bj+Gmn1G+agyE5cmR998IVNkE1zqRV1YPSc8wU/baicrOi9fQLQ8ARgDW8mF4GLRBhbW5uelprPQ+G9HGSz+Qzw3ussF+LpQDnHOOXm/CmaY65IMErSW2soflyPPfuyB33frKloSR9PVuujkfvZauKG2pPUz75ulnewAzgBDAXAUIgVGSB3Pt1b5L6LWc2wWcxOoIWWXHUvlKC61ATIBV7CSIlmUhl9t8vJc8dAbBkt7VWP3MPPktWnjKjaMV5cYMPb8Mp37qt4oMPcJQqTSWxPajKsvR008BMRbLZDK4z9qBXjUB2sh+HJPmp2lRmH0U5WM6G49sE2VBJ/IZCwje+sVfxl5QKoMeh4pdrELtnitx6wtVPUoyJNO5KfcBNTck8ZrUMVQuF2rmr+NhJZ4C5kxiwGcYIN+s17//wj4dcKZC2+FVeJlddVQXK5nU0XiYnq/Vb5vu+bP6mw7UUdRZLni1o+u3qb13j7xveyoczCWeQ8/XVx77icLyOsXBSYVCLbXbsW06qFs2/OFRoPVWeNy/+s3OkKUiIF7cwVJ2xMH5T1U8Vipgpkn+s+9SE27DdHjsXOI407FiVbXKNjJrh9UfClCrVFcubd+Xnu8wTlTVUStoeekxWY23F9HzhLZSzsuP/vTOnXrzwDq4HvbczQANsNTufKTMrgHxNcAVRGvxxxf07CCVFegDF0YsNJbgNhfISMD4GHef11lx3VXXLaQnColfAqpIAD7en6+eC8azzXEaIEri4a49bP6+0OxOe0eXKFs4AMgNL8aimhA6XYK5pkBRBhm5EZez58RWhIXfLSIjA1/xYl6n5DXWorsFK/H17BiIV/aOl3yoDIbYs6KV7sTqqlvg2VGu3xkwHK/mC8A5FRnNy2hjWF9AzK1MElYCQKoEq2EpXoAOfGiGMEMKJpg7dJh4AS3Na2AdN6mRCD5eAPGiWa7M7G1RSquYO9tT9IEl3tRZItHh0Lxq98Dj7xIt48mUXZ8cUKqD09VxPRlVvpWDiZXl4Fy6OVyTIRXiUGiKovm2stoRfwPY/hVCGFgn31ThaKwMGlZwvYLQ/Do5w9+l6cAmdImIiq9CYl1zgCXt/MLNcDxqpOXguC9mhWr+iMYDy92ludi+PAOntnwAznKgWpMtOEwyaqQGZoT315zad+8piuGDn9A1BnHKl2esYY+PWDra5GHLCvpVIzXC3+x52VT0n3n1Rl6Yt4ZfbfY7aJ1V7NjZ5igytFMGLwbre1sYRcuLVgjrYASk1OiK7l9Z5z9VB9YIgR9qAlnIfZ7FfngEXxFYs27GJdXROzKue1DK3v2y7QBWSXpBSZIXwNlqtSpl1PyVjObK5otS/jeSskojhD0QWUjNyR/VF6P7b3/o2H7x9z8aQmFhXlvd8bqMZktRXsrLV6WcVc4Yz2YyhPW6fNxyXZSk96GcGiEVm5dgo5Zk54dl9WCrkUUAC6eJV2pmZ7V6FBBFyLnD/3pbYOUTgQHF68ilcVYAvItgh96xr96HPfSho/I1RYBliJWKQD1llxFGJxSrNmtQ1uPS7EpAKupKFUM/KpqiqKZ0PRSApNnL+lUFwHXjHssvuUCUWBXjLhoSdEHRvJLsMl3LCkxuAFylDo3WFitE8KkuhwSZKyx1OxAxQJ7RnytxZ0TsAICeuVAgwnsA9hYhENFK/g9vmOIe4blHkwAAAABJRU5ErkJggg=="]}],
+      GROUPS = ["Sites", "Apps", "Games", "Design"],
+      MAIL = "patrickangelosandoval@gmail.com",
       MASK = ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAALElEQVR4XmNgYGD4D8W4AF55JpzahjQgKUyGSRiQ5Gd0MEzCAB2QFCbDIAwAsdIP+VIGF+IAAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAJUlEQVR4XmNgYGD4D8UwQBKfCa5tSAOS/IweZqNhwDAaBsMjDABNWx/ppEvuWQAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAASElEQVR4XmNgYGD4D8UwQBKfCa6NCgDdZnSAVZ4qLiDJz+hhRrELGPGEHchlIIBLDVieYhdg+InUdEEVF+BKgaPpAJJLaZ8OABISK+khuqRUAAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAOklEQVR4XmNgYGD4D8UwQBKfCa6NTMCIpA9kMwjAxIjiU+wCECDJz+jqKXbBaBgg4hwWuqPpYCDyAgCd5S/xB26uwQAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAPUlEQVR4XmNkYGD4z4AdMEKF8coz4dBMNIDZAgIwm9Btxsunigtw2YwOsIYJVVwAAwMfBuhgNB1gguGaDgDmGxoTBGrtjwAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAALElEQVR4XmNkYGD4z0ABYKJALxgwIhkAcwlMjCg+VVwwGgaj6QCU6kZ6OgAAf4gUESnrUGAAAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAO0lEQVR4XmNkYGD4z0ABYKJALxhgM4CRgQGMcQEUeYpdADJtYMMA2a+4XAJTg1V+GITBaDpATfMDkw4AAwAIHWQFrhUAAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAH0lEQVR4XmNkYGD4z0ABYKJALxiMGjAaBqPpYLDkBQBNQAEfwTP4sgAAAABJRU5ErkJggg=="],
       CUR = "<svg width=\"10\" height=\"12\" viewBox=\"0 0 10 12\" aria-hidden=\"true\" shape-rendering=\"crispEdges\"><path d=\"M0 0h2v2h2v2h2v1h2v2H6v1H4v2H2v2H0z\" fill=\"currentColor\"><\/path><\/svg>",
       LEV = {"fin": [0.12, 0.88, 1], "blue": [0.05, 0.88, 0.9], "fate": [0.05, 0.88, 0.95], "code": [0.3, 0.9, 0.62], "let": [0.05, 0.88, 1], "pha": [0.05, 0.88, 1], "link": [0.2, 0.88, 1], "promo": [0.05, 0.88, 1]},
-      KIND = [1, 0, 2, 2, 2, 0, 1, 3, -1, -1, -1],
-      NEED = {"font": 46, "p": {"films": [301, 154], "world": 64, "pics": [["media/fin-w.webp", 12], ["media/blue-w.webp", 22], ["media/fate-w.webp", 34], ["media/tile-fin.webp", 3], ["media/tile-blue.webp", 2], ["media/tile-fate.webp", 5], ["media/tile-code.webp", 3], ["media/tile-let.webp", 3], ["media/tile-pha.webp", 1], ["media/tile-link.webp", 1], ["media/tile-promo.webp", 5]], "rest": ["media/code-w.webp", "media/let-w.webp", "media/pha-w.webp", "media/link-w.webp", "media/promo-w.webp"]}, "l": {"films": [435, 210], "world": 64, "pics": [["media/fin-l.webp", 37], ["media/blue-l.webp", 42], ["media/fate-l.webp", 55], ["media/tile-fin.webp", 3], ["media/tile-blue.webp", 2], ["media/tile-fate.webp", 5], ["media/tile-code.webp", 3], ["media/tile-let.webp", 3], ["media/tile-pha.webp", 1], ["media/tile-link.webp", 1], ["media/tile-promo.webp", 5]], "rest": ["media/code-l.webp", "media/let-l.webp", "media/pha-l.webp", "media/link-l.webp", "media/promo-l.webp"]}};
+      KIND = [-1, 1, 0, 2, 2, 2, 0, 1, 3, -1, -1],
+      NEED = {"font": 46, "p": {"films": [301, 154], "world": 7, "pics": [["media/me.webp", 51], ["media/me-room.png", 5], ["media/fin-w.webp", 12], ["media/blue-w.webp", 22], ["media/fate-w.webp", 34], ["media/tile-fin.webp", 3], ["media/tile-blue.webp", 2], ["media/tile-fate.webp", 5], ["media/tile-code.webp", 3], ["media/tile-let.webp", 3], ["media/tile-pha.webp", 1], ["media/tile-link.webp", 1], ["media/tile-promo.webp", 5]], "rest": ["media/code-w.webp", "media/let-w.webp", "media/pha-w.webp", "media/link-w.webp", "media/promo-w.webp"]}, "l": {"films": [435, 210], "world": 7, "pics": [["media/me.webp", 51], ["media/me-room.png", 5], ["media/fin-l.webp", 37], ["media/blue-l.webp", 42], ["media/fate-l.webp", 55], ["media/tile-fin.webp", 3], ["media/tile-blue.webp", 2], ["media/tile-fate.webp", 5], ["media/tile-code.webp", 3], ["media/tile-let.webp", 3], ["media/tile-pha.webp", 1], ["media/tile-link.webp", 1], ["media/tile-promo.webp", 5]], "rest": ["media/code-l.webp", "media/let-l.webp", "media/pha-l.webp", "media/link-l.webp", "media/promo-l.webp"]}};
     let COLS = 6,
       wide = false;
     const cover = $('.cover'),
@@ -1591,17 +1803,18 @@ class Site {
       cut = $('.cut'),
       world = $('.world'),
       press = $('.press'),
+      who = $('.who'),
       menu = $('.menu'),
       view = $('.view'),
       still = $('.view .b'),
-      vids = $$('.view video[data-i]'),
+      vids = L.map((_, i) => $('.view video[data-i="' + i + '"]')),
+      hero = $('.hero'),
       film = $('.view .film'),
       box = $('.box'),
       nm = $('.box .nm'),
       kd = $('.box .kd'),
-      mk = $('.box .mk'),
-      typed = $('.typed'),
-      full = $('.full'),
+      typed = $('.box .typed'),
+      full = $('.box .full'),
       tiles = $$('.tile'),
       facts = $('.facts dl'),
       opts = $('.opts'),
@@ -1619,7 +1832,14 @@ class Site {
       slot = $('.slots i'),
       ft = $('.keys .ft'),
       disc = $('.boot'),
-      stop = $('.stop');
+      stop = $('.stop'),
+      sub = $('.sub'),
+      said = $('.sub .typed'),
+      line0 = $('.sub .full'),
+      pips = $('.pips'),
+      bA = $('.ab .A'),
+      mv = $('.keys .mv'),
+      ruler = $('.ruler');
     let at = 0,
       mode = 'boot',
       o = 0,
@@ -1732,6 +1952,8 @@ class Site {
       /* every filter key has its own note, so two keys down is two notes, and all four is a chord */
       keys: (a) => a.forEach((i, k) => blip(note(i), note(i), 0.18, k * 0.06, 0.055)),
       up: (i) => blip(note(i), note(i) / 2, 0.09, 0, 0.04),
+      wider: () => whoosh(280, 1500, 0.42, 0.07),
+      smaller: () => whoosh(1400, 260, 0.34, 0.06),
     };
     const snd0 = $('.snd0'),
       mute = () => {
@@ -1750,13 +1972,13 @@ class Site {
     });
 
     /* words arrive one letter at a time; tap the box to finish the line */
-    const say = (name, kind, text, made) => {
+    const neat = (t) => t.replace(/ (\S{1,10})$/, '\u00a0$1').replace(/(^|[ “])I /g, '$1I\u00a0');
+    const say = (name, kind, text) => {
+      text = neat(text);
       nm.textContent = name;
       kd.textContent = kind || '';
       full.textContent = text;
-      mk.textContent = made ? made[1] : '';
-      mk.dataset.k = made ? made[0] + ' ' : '';
-      live.textContent = name + '. ' + text + (made ? ' ' + made.join(' ') + '.' : '');
+      live.textContent = name + '. ' + text;
       W.clearInterval(tk);
       if (calm) {
         typed.textContent = text;
@@ -1798,48 +2020,114 @@ class Site {
       if (done) soon(MASK.length * 46, done);
     };
     const hush = () => {
-      vids.forEach((v) => {
+      vids.filter(Boolean).forEach((v) => {
         v.style.visibility = 'hidden';
         run(v, false);
       });
+      unflip();
       film.pause();
       film.style.visibility = 'hidden';
-      view.classList.remove('demo');
     };
     /* the black and white picture is made on the spot, so every square lands on whole screen dots */
     let cell = 2,
-      artZ = 2;
-    const paint = async (i) => {
-      const g = L[i],
-        r = view.getBoundingClientRect(),
-        v = vids[i];
-      view.style.setProperty('--z', String(snap(r.width / 206, true)));
-      view.classList.toggle('big', !!v);
-      cv.style.visibility = 'hidden';
-      if (!v) return;
-      const px = (cell = snap(wide ? Math.max(3, Math.round(r.width / 250)) : 2)),
+      artZ = 2,
+      pic = 0,
+      turn = 0,
+      beat = 0;
+    const ink = (c, w, h, z) => {
+      c.width = w;
+      c.height = h;
+      c.style.width = w + 'px';
+      c.style.height = h + 'px';
+      c.style.transform = 'scale(' + z + ')';
+    };
+    /* two pictures move by flipping between two frames, like an old game: the room behind his photo, and the seats in the last slot */
+    let flip = () => {};
+    const flips = (ms, step) => {
+      let n = 0;
+      flip = () => step((n = 1 - n));
+      flip();
+      W.clearInterval(beat);
+      if (!calm) beat = every(ms, () => flip());
+    };
+    const unflip = () => {
+      W.clearInterval(beat);
+      hero.style.visibility = 'hidden';
+    };
+    /* his photo is a cut-out. It's put in the room here, so his collar ends where the text box begins on any phone */
+    const him = (r, he, back) => {
+      const d = Math.max(1, W.devicePixelRatio || 1),
+        w = Math.round(r.width * d),
+        h = Math.round(r.height * d),
+        end = wide ? h : h - Math.round(24 * d),
+        z = Math.ceil(Math.max(w / 206, h / 116)),
+        k = end / he.naturalHeight,
+        c = hero.getContext('2d');
+      ink(hero, w, h, 1 / d);
+      flips(480, (n) => {
+        c.imageSmoothingEnabled = false;
+        c.drawImage(back, 0, n * 116, 206, 116, w - 206 * z, Math.round((h - 116 * z) * (wide ? 0.7 : 0)), 206 * z, 116 * z);
+        c.imageSmoothingEnabled = true;
+        c.imageSmoothingQuality = 'high';
+        c.drawImage(he, 0, end - he.naturalHeight * k, he.naturalWidth * k, he.naturalHeight * k);
+      });
+      dots(hero, [0.06, 0.9, 0.95]);
+    };
+    /* player one has the first seat. The second one is empty, until a visitor's email is ready */
+    let taken = false;
+    const seats = (r, strip, twin) => {
+      const z = (cell = snap(Math.max(r.width / 206, r.height / 116), true)),
+        w = Math.min(206, Math.ceil(r.width / z)),
+        h = Math.min(116, Math.ceil(r.height / z)),
+        x = (206 - w) >> 1,
+        y = wide ? Math.round((116 - h) * 0.7) : Math.min(2, 116 - h);
+      ink(cv, w, h, z);
+      cv.getContext('2d').drawImage(twin, x, y, w, h, 0, 0, w, h);
+      ink(hero, w, h, z);
+      flips(420, (n) => hero.getContext('2d').drawImage(strip, x, (n + (taken ? 2 : 0)) * 116 + y, w, h, 0, 0, w, h));
+    };
+    const pose = async (g) => {
+      const me = (turn += 1),
+        [a, b] = await Promise.all(g.art.map(load));
+      if (me !== turn || !a || !b) return;
+      (g.id === 'me' ? him : seats)(view.getBoundingClientRect(), a, b);
+      cv.style.visibility = 'visible';
+      soon(calm ? 0 : 340, () => dissolve(hero));
+    };
+    /* any picture as black and white dots, big enough to fill the view */
+    const dots = (m, lev) => {
+      const r = view.getBoundingClientRect(),
+        px = (cell = snap(wide ? Math.max(3, Math.round(r.width / 250)) : 2)),
         gw = Math.ceil(r.width / px),
         gh = Math.ceil(r.height / px),
-        m = await load(v.getAttribute(wide ? 'data-lp' : 'data-pp'));
-      if (i !== at || !m) return;
-      const b = bits(m, gw, gh, LEV[g.id], 0.5, 0.5);
-      if (!b) return;
-      cv.style.visibility = 'visible';
-      cv.width = gw;
-      cv.height = gh;
-      cv.style.width = gw + 'px';
-      cv.style.height = gh + 'px';
-      cv.style.transform = 'scale(' + px + ')';
+        b = bits(m, gw, gh, lev);
+      if (!b) return false;
+      ink(cv, gw, gh, px);
       const c = cv.getContext('2d'),
         im = c.createImageData(gw, gh),
         q = new Uint32Array(im.data.buffer);
       for (let k = 0; k < b.length; k++) q[k] = b[k] ? 0xffffffff : 0xff000000;
       c.putImageData(im, 0, 0);
+      return true;
+    };
+    const paint = async (i) => {
+      const g = L[i],
+        r = view.getBoundingClientRect(),
+        v = vids[i];
+      view.style.setProperty('--z', String(snap(r.width / 206, true)));
+      view.classList.toggle('big', !!(v || g.art));
+      cv.style.visibility = 'hidden';
+      if (g.art) pose(g);
+      if (!v) return;
+      const m = await load(v.getAttribute(wide ? 'data-lp' : 'data-pp'));
+      if (i === pic && m && dots(m, LEV[g.id])) cv.style.visibility = 'visible';
     };
     const show = (i) => {
       clear();
       hush();
-      if (!vids[i]) still.src = L[i].w;
+      pic = i;
+      turn += 1;
+      if (L[i].w) still.src = L[i].w;
       paint(i);
       const v = vids[i];
       if (!v) return;
@@ -2022,7 +2310,7 @@ class Site {
         const e = D.createElement(x.href ? 'a' : 'button');
         if (x.href) {
           e.href = x.href;
-          e.target = '_blank';
+          if (!x.href.startsWith('mailto:')) e.target = '_blank';
           e.rel = 'noopener';
         }
         e.className = 'opt';
@@ -2038,37 +2326,43 @@ class Site {
             tick(12);
           }
         });
-        e.addEventListener('pointerenter', () => {
-          if (o !== k) lit(k);
+        e.addEventListener('pointermove', (ev) => {
+          if (o !== k && (ev.movementX || ev.movementY)) lit(k);
         });
         opts.appendChild(e);
       });
       lit(0);
     };
-    /* three facts. What it was made with only shows once a project is open: a row of its own on a laptop, the last line of the box on a phone */
-    const setFacts = (a, made) => {
-      facts.textContent = '';
-      (a || []).concat(a && made ? [made] : []).forEach(([k, v], i) => {
-        const d = D.createElement('div'),
-          t = D.createElement('dt'),
-          s = D.createElement('dd');
-        d.className = i > 2 ? 'mw' : '';
-        t.textContent = k;
-        s.textContent = v;
-        d.append(t, s);
-        facts.appendChild(d);
-      });
+    const make = (tag, ...inside) => {
+      const e = D.createElement(tag);
+      e.append(...inside);
+      return e;
+    };
+    const three = (a) => a.map(([k, v]) => make('div', make('dt', k), make('dd', v)));
+    const rows = (a) => a.flatMap(([k, v]) => [make('dt', k), make('dd', v)]);
+    const setFacts = (a) => {
+      facts.replaceChildren(...three(a || []));
       facts.style.display = a ? '' : 'none';
     };
+    /* straight to another slot, and into it if asked */
+    const to = (i, open) => {
+      back();
+      pick(i, true);
+      if (open) enter();
+    };
     const back = () => {
+      path = [];
       mode = 'menu';
       openT.textContent = 'Open';
-      menu.classList.remove('info');
+      menu.classList.remove('info', 'stk');
       hd.textContent = head2();
       const g = L[at];
       if (wide) setFacts(g.facts);
       say(g.t, g.k, g.one);
-      if (view.classList.contains('demo')) show(at);
+      if (pic !== at || taken) {
+        taken = false;
+        show(at);
+      }
       S.back();
       tick(8);
       if (tiles.includes(D.activeElement) || (list.length && opts.contains(D.activeElement)))
@@ -2090,81 +2384,331 @@ class Site {
       S.ok();
       tick(14);
       if (g.id === 'new') {
-        hd.textContent = 'New game';
-        setFacts(null);
-        say(
-          'Start a project together?',
-          '',
-          'Tell me what slows you down and who will use it. You’ll see a design before I build anything.',
-        );
-        setOpts([
-          { t: 'Yes', f: yes },
-          {
-            t: 'Not yet',
-            f: () => {
-              say('No rush.', '', 'Your slot stays empty until you’re ready.');
-              S.back();
-              tick(8);
-              setOpts([{ t: 'Back to the projects', f: back }]);
-            },
-          },
-        ]);
+        path = ['top'];
+        talk();
         return;
       }
       hd.textContent = g.t;
-      setFacts(g.facts, g.made);
-      say(g.t, '', g.more, g.made);
+      setFacts(g.facts);
+      say(g.t, '', g.more);
+      setOpts(choices(g));
+      if (g.film) load(!wide && g.tall ? g.tpost : g.post);
+    };
+    const choices = (g) => {
       const a = [];
+      if (g.id === 'me') a.push({ t: 'See my projects', f: () => to(1) }, { t: 'See what I use', f: stack }, { t: 'Let’s collab', f: () => to(L.length - 1, true) });
       if (g.film) a.push({ t: g.len, f: play });
       if (g.go) a.push({ t: g.go[0], href: g.go[1] });
+      if (g.stack && g.id !== 'me') a.push({ t: 'See the tech stack', f: stack });
       a.push({ t: 'Back', f: back });
+      return a;
+    };
+    /* what it's built with, and what each part does. Only for the people who ask */
+    const stack = () => {
+      const g = L[at],
+        had = opts.contains(D.activeElement);
+      menu.classList.add('stk');
+      hd.textContent = g.id === 'me' ? 'What I use' : 'Tech stack';
+      live.textContent = hd.textContent + '. ' + g.stack.map((x) => x.join(', ')).join('. ') + '.';
+      facts.replaceChildren(...rows(g.stack));
+      Array.from(facts.children).forEach((x, i) => {
+        x.style.animationDelay = (i >> 1) * 80 + 'ms';
+      });
+      if (!calm) g.stack.slice(1).forEach((x, i) => soon((i + 1) * 80, S.move));
+      S.ok();
+      tick(12);
+      setOpts([{ t: 'Back', f: unstack }]);
+      if (had) opts.children[0].focus({ preventScroll: true });
+    };
+    const unstack = () => {
+      const g = L[at],
+        a = choices(g),
+        had = opts.contains(D.activeElement),
+        i = a.findIndex((x) => x.f === stack);
+      menu.classList.remove('stk');
+      hd.textContent = g.t;
+      setFacts(g.facts);
       setOpts(a);
+      lit(i);
+      S.back();
+      tick(8);
+      if (had) opts.children[i].focus({ preventScroll: true });
     };
-    const yes = () => {
-      S.start();
-      tick([12, 40, 12, 40, 26]);
-      say('Let’s go.', '', "patrickangelosandoval@gmail.com");
-      const c = {
-        t: 'Copy the email',
-        f: async () => {
-          const ok = await copy();
-          const e = opts.children[0].lastChild;
-          e.textContent = ok ? 'Copied' : 'Hold the address to copy it';
-          if (ok) {
-            S.ok();
-            tick([10, 40, 14]);
-          }
-          later(1700, () => {
-            e.textContent = 'Copy the email';
-          });
-        },
+    /* talking in the last slot. path is the way in, one step a screen, so B goes back out one step at a time */
+    let path = [];
+    const letter = (need) => {
+      const text = 'Hi Patrick, I saw your portfolio and I’d like ' + need + '.',
+        rest = need.includes('job') ? 'The role: \nHow to reach me: ' : 'What it’s for: \nWhat it should do: \nWhen I need it: ';
+      return {
+        t: 'Your email is ready',
+        say: '“' + text + '” Fill in the rest, then send it.',
+        go: [
+          { t: 'Open it in my email', href: 'mailto:' + MAIL + '?subject=Your%20portfolio&body=' + encodeURIComponent(text + '\n\n' + rest) },
+          {
+            t: 'Copy it instead',
+            f: async () => {
+              const e = opts.children[1].lastChild,
+                ok = await copy('To: ' + MAIL + '\n\n' + text + '\n\n' + rest);
+              e.textContent = ok ? 'Copied, with my address' : MAIL;
+              if (ok) {
+                S.ok();
+                tick([10, 40, 14]);
+              }
+              later(ok ? 1900 : 6000, () => {
+                e.textContent = 'Copy it instead';
+              });
+            },
+          },
+        ],
       };
-      setOpts([c, { t: {"t": "LinkedIn", "href": "https://linkedin.com/in/patrick-sandoval-8133aa132"}.t, href: {"t": "LinkedIn", "href": "https://linkedin.com/in/patrick-sandoval-8133aa132"}.href }, { t: 'Back', f: back }]);
     };
-    const play = () => {
-      const g = L[at];
-      if (view.classList.contains('demo') && !film.paused) {
-        film.pause();
-        opts.children[0].lastChild.textContent = 'Keep watching';
-        S.back();
-        return;
-      }
-      if (!view.classList.contains('demo')) {
-        clear();
-        hush();
-        view.classList.add('demo');
-        film.src = g.film;
-        film.poster = g.post;
-        film.style.visibility = 'visible';
-        film.currentTime = 0;
-      }
-      run(film, true);
-      opts.children[0].lastChild.textContent = 'Pause';
+    const screen = (g, p) => {
+      const n = p[p.length - 1];
+      if (n === 'mail') return letter(g.talk[p[p.length - 2]].need);
+      const k = g.talk[n];
+      return Object.assign({}, k, {
+        go: k.go.map(([t, a]) =>
+          a === 'mail' || g.talk[a]
+            ? { t, f: () => further(a) }
+            : a.startsWith('see:')
+              ? { t, f: () => only(GROUPS.indexOf(a.slice(4))) }
+              : { t, href: a },
+        ),
+      });
+    };
+    const talk = () => {
+      const g = L[at],
+        x = screen(g, path),
+        had = opts.contains(D.activeElement),
+        now = x.pic ? L.findIndex((y) => y.id === x.pic) : at;
+      hd.textContent = g.t;
+      setFacts(x.facts || null);
+      say(x.t, '', x.say);
+      setOpts(x.go.concat({ t: 'Back', f: less }));
+      if (had) opts.children[0].focus({ preventScroll: true });
+      taken = path.includes('mail');
+      if (now !== pic) show(now);
+      else flip();
+    };
+    const further = (k) => {
+      path.push(k);
+      talk();
       S.ok();
       tick(12);
     };
+    const less = () => {
+      if (path.length < 2) {
+        back();
+        return;
+      }
+      path.pop();
+      talk();
+      S.back();
+      tick(8);
+    };
+    /* back to the shelf with only one kind of project on it */
+    const only = (i) => {
+      back();
+      down.clear();
+      fks.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      toggle(i);
+    };
+    /* the demo. The screen grows over the words and the choices, and the text box rides down on its edge to tell the story.
+       A pauses, B goes back, left and right jump from scene to scene. On a laptop the screen fills the window */
+    let demo = null,
+      loop = 0,
+      sk = 0;
+    const box4 = (el) => {
+      const s = stage.getBoundingClientRect(),
+        r = el.getBoundingClientRect();
+      return { left: r.left - s.left + 'px', top: r.top - s.top + 'px', width: r.width + 'px', height: r.height + 'px' };
+    };
+    const glide = (el, a, b, ms, then) => {
+      el.getAnimations().forEach((x) => x.cancel());
+      if (calm) {
+        if (then) then();
+        return;
+      }
+      const m = el.animate([a, b], { duration: ms, easing: 'cubic-bezier(.22,1,.3,1)', fill: then ? 'forwards' : 'none' });
+      if (then) m.onfinish = then;
+    };
+    /* how big it can get: down to the d-pad on a phone, up to the row of keys on a laptop */
+    const room = () => {
+      const s = stage.getBoundingClientRect();
+      let l = 0,
+        t = 44,
+        ww = s.width,
+        low = Math.min(dpad.getBoundingClientRect().top - s.top - 14, t + (ww * 4) / 3 + 31),
+        h = low - 31 - t;
+      if (wide) {
+        const end = $('.keys').getBoundingClientRect().top - s.top - 20;
+        h = Math.min(end - 24, ((s.width - 72) * 9) / 16);
+        ww = (h * 16) / 9;
+        l = (s.width - ww) / 2;
+        t = 24 + (end - 24 - h) / 2;
+        low = end;
+      }
+      [
+        ['--bl', l],
+        ['--bt', t],
+        ['--bw', ww],
+        ['--bh', h],
+        ['--low', low],
+      ].forEach(([k, v]) => menu.style.setProperty(k, v.toFixed(2) + 'px'));
+    };
+    const does = (t) => {
+      openT.textContent = bA.lastChild.textContent = t;
+      bA.setAttribute('aria-label', 'A, ' + t.toLowerCase());
+    };
+    const tell = (n) => {
+      const t = neat(demo.tale[n][1]);
+      demo.n = n;
+      line0.textContent = live.textContent = t;
+      W.clearInterval(sk);
+      if (calm) {
+        said.textContent = t;
+        return;
+      }
+      let i = 0;
+      said.textContent = '';
+      sk = every(20, () => {
+        i += 1;
+        said.textContent = t.slice(0, i);
+        if (i % 4 === 0) S.talk(i / 4);
+        if (i >= t.length) W.clearInterval(sk);
+      });
+    };
+    const follow = () => {
+      if (!demo) return;
+      loop = W.requestAnimationFrame(follow);
+      const k = demo.tale,
+        t = film.currentTime;
+      if (!k) return;
+      let n = 0;
+      while (n < k.length - 1 && t >= k[n + 1][0] - 0.02) n += 1;
+      if (n !== demo.n) tell(n);
+      const end = n < k.length - 1 ? k[n + 1][0] : film.duration || k[n][0] + 5;
+      Array.from(pips.children).forEach((p, i) =>
+        p.style.setProperty('--p', (i < n ? 1 : i > n ? 0 : clamp((t - k[n][0]) / (end - k[n][0]), 0, 1)).toFixed(3)),
+      );
+    };
+    const roll = () => {
+      demo.held = demo.over = false;
+      run(film, true);
+      does('Pause');
+      hd.textContent = L[at].t;
+    };
+    const play = () => {
+      const g = L[at],
+        tall = !wide && g.tall,
+        v0 = box4(view),
+        b0 = box4(box);
+      if (demo) return;
+      clear();
+      demo = { tale: tall ? g.tale : null, n: -1, held: false, over: false, shut: false, had: opts.contains(D.activeElement) };
+      if (demo.had) app.focus({ preventScroll: true });
+      room();
+      film.poster = tall ? g.tpost : g.post;
+      film.src = tall ? g.tall : g.film;
+      menu.classList.add('demo');
+      menu.classList.toggle('told', !!demo.tale);
+      mv.textContent = 'Skip';
+      pips.innerHTML = (demo.tale || []).map(() => '<i></i>').join('');
+      if (demo.tale) {
+        tell(0);
+        glide(sub, b0, box4(sub), 440);
+      }
+      glide(view, v0, box4(view), 440);
+      dissolve(film, () =>
+        vids.filter(Boolean).forEach((v) => {
+          v.style.visibility = 'hidden';
+          run(v, false);
+        }),
+      );
+      roll();
+      follow();
+      S.ok();
+      S.wider();
+      tick([12, 30, 10]);
+    };
+    const pause = () => {
+      if (demo.over) {
+        film.currentTime = 0;
+        roll();
+        S.ok();
+      } else if (film.paused) {
+        roll();
+        S.ok();
+      } else {
+        demo.held = true;
+        film.pause();
+        does('Play');
+        hd.textContent = 'Paused';
+        S.back();
+      }
+      tick(10);
+    };
+    const jump = (d) => {
+      const k = demo.tale,
+        t = film.currentTime,
+        z = film.duration || 0;
+      let to = clamp(t + d * 5, 0, Math.max(0, z - 0.1));
+      if (k) {
+        const n = d < 0 && t - k[demo.n][0] > 1.2 ? demo.n : demo.n + d;
+        to = n >= k.length ? Math.max(0, z - 0.05) : k[Math.max(0, n)][0] + 0.01;
+      }
+      film.currentTime = to;
+      if (demo.over) roll();
+      S.move();
+      tick(7);
+    };
+    const leave = () => {
+      if (demo.shut) return;
+      const had = demo.had,
+        v1 = box4(view),
+        b1 = box4(sub),
+        ph = !!demo.tale;
+      demo.shut = true;
+      film.pause();
+      W.cancelAnimationFrame(loop);
+      W.clearInterval(sk);
+      hd.textContent = L[at].t;
+      does('Choose');
+      mv.textContent = 'Move';
+      S.back();
+      S.smaller();
+      tick(8);
+      const still2 = () => [view, sub].forEach((x) => x.getAnimations().forEach((m) => m.cancel()));
+      still2();
+      menu.classList.remove('demo');
+      const v0 = box4(view),
+        b0 = box4(box);
+      menu.classList.add('demo', 'shut');
+      if (ph) glide(sub, b1, b0, 300, () => {});
+      glide(view, v1, v0, 300, () => {
+        still2();
+        menu.classList.remove('demo', 'told', 'shut');
+        demo = null;
+        film.style.visibility = 'hidden';
+        film.removeAttribute('src');
+        film.load();
+        show(at);
+        if (had && opts.children[0]) opts.children[0].focus({ preventScroll: true });
+      });
+    };
     on(film, 'ended', () => {
-      if (mode === 'info' && opts.children[0]) opts.children[0].lastChild.textContent = 'Watch it again';
+      if (!demo || demo.shut) return;
+      demo.over = true;
+      does('Replay');
+    });
+    on(film, 'waiting', () => {
+      if (demo && !demo.held) hd.textContent = 'Loading';
+    });
+    on(film, 'playing', () => {
+      if (demo && !demo.shut) hd.textContent = L[at].t;
+    });
+    on(view, 'click', () => {
+      if (demo && !demo.shut) pause();
     });
 
     /* the opening: 0 is the words, 1 is the pixel world behind the full stop */
@@ -2192,6 +2736,7 @@ class Site {
             ? 'scale(' + (1 + 5 * c * c * c + 0.35 * c).toFixed(4) + ')'
             : 'none';
       press.style.opacity = String(clamp(1 - c * 5, 0, 1));
+      who.style.opacity = press.style.opacity;
       const far = Math.hypot(Math.max(dot.x, w - dot.x), Math.max(dot.y, H - dot.y)) + 4;
       world.style.clipPath =
         c >= 1
@@ -2275,6 +2820,13 @@ class Site {
         start();
         return;
       }
+      if (demo) {
+        if (demo.shut) return;
+        if (k === 'a') pause();
+        else if (k === 'b') leave();
+        else if (k === 'left' || k === 'right') jump(k === 'right' ? 1 : -1);
+        return;
+      }
       if (k === 'a') {
         if (mode === 'menu') {
           if (inKeys) toggle(fi);
@@ -2288,7 +2840,9 @@ class Site {
       }
       if (going) return;
       if (k === 'b') {
-        if (mode === 'info') back();
+        if (menu.classList.contains('stk')) unstack();
+        else if (path.length) less();
+        else if (mode === 'info') back();
         else if (down.size) letGo();
         else quit();
         return;
@@ -2479,9 +3033,101 @@ class Site {
         } else act(k);
       }),
     );
+    /* Some phones and apps draw every word bigger than the page asks, so no height here is a guess. A hidden copy of the menu holds each
+       project in turn, to see where its list ends. No room above the buttons? The picture gives up height first, then the three facts
+       step aside, and last the words shrink, though never below the size they were drawn for */
+    let fitted = '';
+    const fit = () => {
+      const big = Math.max(1, ruler.offsetHeight / 100),
+        key = [wide, stage.offsetWidth, stage.offsetHeight, ruler.offsetWidth, big].join(),
+        type = (k) => app.style.setProperty('--type', k.toFixed(4));
+      if (key === fitted) return;
+      fitted = key;
+      app.style.setProperty('--fixed', (1 / big).toFixed(4));
+      type(1 / big);
+      if (wide) return;
+      const t = make('div'),
+        copy = (e, all) => t.appendChild(e.cloneNode(all)),
+        bar = copy($('.top'), true),
+        pic = copy(view, false),
+        b = copy(box, true),
+        f = copy($('.facts'), true),
+        keys = copy($('.flt'), true),
+        shelf = copy(grid, false),
+        pad = $('.dpad', copy($('.pad'), true)),
+        [h, n, k, p, dl, ol] = ['h2', '.nm', '.kd', '.full', 'dl', '.opts'].map((s) => $(s, t)),
+        air = (e) => pad.getBoundingClientRect().top - e.getBoundingClientRect().bottom - 8,
+        fill = (x, y, z) => {
+          n.textContent = x;
+          k.textContent = y;
+          p.textContent = neat(z);
+        };
+      const test = (lean) => {
+        let left = 0,
+          tall = 98,
+          spill = false;
+        const is = (c) => (t.className = 'menu ' + c + (lean ? ' lean' : '')),
+          list = (a, m) => {
+            dl.replaceChildren(...a);
+            dl.style.display = a.length ? '' : 'none';
+            ol.innerHTML = '<i class="opt"></i>'.repeat(m);
+            left = Math.min(left, air(ol));
+          };
+        /* choosing: the box gets one height, so nothing jumps from project to project */
+        is('');
+        b.style.height = 'auto';
+        L.forEach((x) => {
+          fill(x.t, x.k, x.one);
+          tall = Math.max(tall, b.offsetHeight);
+          spill = spill || [bar, h, ...$$('span', keys)].some((e) => e.scrollWidth > e.clientWidth + 1);
+        });
+        b.style.height = tall + 'px';
+        left = air(shelf);
+        b.style.height = '';
+        /* open, and its tech stack */
+        L.filter((x) => x.facts).forEach((x) => {
+          fill(x.t, '', x.more);
+          is('info');
+          list(three(x.facts), choices(x).length);
+          if (!x.stack) return;
+          is('info stk');
+          list(rows(x.stack), 1);
+        });
+        is('info');
+        L.filter((x) => x.talk).forEach((x) =>
+          Object.keys(x.talk)
+            .flatMap((y) => (x.talk[y].need ? [[y], [y, 'mail']] : [[y]]))
+            .forEach((y) => {
+              const s = screen(x, y);
+              fill(s.t, '', s.say);
+              list(three(s.facts || []), s.go.length + 1);
+            }),
+        );
+        is('');
+        const spare = Math.max(0, pic.offsetHeight - 96);
+        return { lean, tall, less: clamp(-left, 0, spare), ok: !spill && -left <= spare };
+      };
+      t.style.visibility = 'hidden';
+      dl.style.display = '';
+      stage.appendChild(t);
+      let r, z = 1;
+      for (;;) {
+        type(z);
+        r = test(false);
+        if (!r.ok) r = test(true);
+        if (r.ok || z * big < 1.001) break;
+        z = Math.max(1 / big, z - 0.04);
+      }
+      t.remove();
+      menu.classList.toggle('lean', r.lean);
+      menu.style.setProperty('--less', r.less.toFixed(2) + 'px');
+      menu.style.setProperty('--box', r.tall + 'px');
+    };
     const lay = () => {
       wide = shape();
       stage.classList.toggle('touch', W.navigator.maxTouchPoints > 0);
+      fit();
+      stage.style.setProperty('--who', who.offsetHeight + 'px');
       cols();
       const s = stage.getBoundingClientRect(),
         aw = wide ? 384 : 240,
@@ -2512,7 +3158,13 @@ class Site {
       stage.style.setProperty('--tz', whole(t));
       stage.style.setProperty('--tz2', whole(t * 2 + 8));
       if (mode === 'boot') seat();
-      if (!front() && !view.classList.contains('demo')) show(at);
+      if (demo) {
+        /* turned or resized while playing: a phone cut can't become a laptop one, so go back to the choices */
+        if (!!demo.tale === wide && L[at].tall) {
+          demo.had = false;
+          leave();
+        } else room();
+      } else if (!front()) show(pic);
     };
 
     /* loading. The pixel world comes up inside a circle as the files arrive, then the circle drops into place as the full stop */
@@ -2558,13 +3210,14 @@ class Site {
         }
       dg.putImageData(im, 0, 0);
     };
-    const look = () => {
+    const look = async () => {
+      const m = await load("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIgAAACIAQAAAAAUwZ7/AAAFLUlEQVR4Xu1W3W8UVRT/3Znp7lCX7hJLWUihKyEUE0i2fEfFXRSBqATiE0QijT4QjXwkEooi3YES44PBxq9gQFsTIzwQUzTaSB92rQYa+WhVJGg/dgvEUqDMlq27053ZOebe3RkW/wbvw83sb8/vd84959wzA/y/ELP/k4QIUfoBiFHC+6CRPwXUaeVGTwKQU+WIwX+UCxX/XilsJLEr7Xz/u4w1Rzz7y2xmieeJMmdFTZZwdVga0nqAQq4QSyCSAbDbRWSNEfU57vnyQo7ZVjniwUNEnUCtq6ziRWBBFPdcHR+bYRb+7IBHxM+3QE5TjE9mgrksS+6xe9a9UnasYHAj2dmRhOzahGbctA5mfimepZiNy6qyr6YjC35UoWwsbix8FWwaL+ZK7Dlcf0n6uFdUo8ia21H9xvALS+5nA1PD1r7CH3OiLita0Aq3pt/dEuWQYI1HYc7dGK7vu69TCTXzwyrscqO+FiPKX/qrOySk+bqeJLIXvzZP44UU8Vx7DGBtA/W6qyOysHDkOzceNkU4jF8MODLsIpEZsy98GuA6PB6qAi42suHZ+xwdNgF69iQ83292Wb1khCso21/tsNAH1mdqowNPuN5tVPSgvdYjdPjyd1LGgse+e8dhBVT45HSeTRUH4N5DPAtH0HzjloNETgH2JuSDImZu808LcO9YoqfpLUc5NkIUGU1TI5yu14ls6ovYGhpLrMBd2JNPiUIUM8YgQVaQsjVwaa6cAiwVfQyie0U8PWCXVZB8tYQQaZCPImXXuvfJriOygxEjtMephbkJOUlNK/6gm1UfppwbbrV+Xe7EbOpEY2vIKF4e7usAb+AmDVAchPmAM5YGNDvxyDeAdfN58A4ibQYGPwDYYbde7wK1AcDmzGKPpYGCBjinByI6UZJoMuB163UHqAbk+T4XUYDzgPG7uO+iRFVAA6D8LHreKVolgFcbynU8gDK4yUFSPwGp3cAZdyT5O4nMXjIWbXdsjPWA7IPicePJHweMq5Buht2uixNRPeWfv+KwKAzcWgBp1lHHBgWiz5PnrCWnXFaSKNsp52cfd1m1ACv4sifcywQimrRj6RVuhyNHlIyZ2FIckXwlyc6RxS50uAgRkV5oeV0MjuIEAChgV64Vs04gA7AKA8ilRA45wqqhTMwD1opsCJs+G+8Bz2wQfI5UnZSsw7Ano+7NDdekFQMeZB3nspUj2mb5gy0O4s3khijx41lPfUmHGeM3PhtKr/46nyvZeGnMpNxSHFWOlJC6+MjbWXPMUJWFJVYj7uwfbZ/WZBRK7ws/6f0W6bG6BEpXmUi/pD8eoyu2VCoOUbLfTGbp7FCgNEWjaVgtOS8WfTRRQk4G0tmDw9fgmU/FRpB8CEkDy2t3VpxSS6W4TXo/7YjbsajoA0CyYUwk3gkPsi+Kx4LyMGBHUo9UYqWY4ICU11RpuBYV47e3lhA5alBoT4odGXCyY1NGp1yE9FZxl3ieGxWjuVtDJVYXX2gSC1k4tCyAQoPKpwa3iapTjVYVQ93LxIsIiLVN5pL9S+JbZCoJxZKFTHN2dKzba5IQYvFwleXprDm9or8xNU2Mkrhuj3WZe2vWz46TJZTbVfiX/rZqB7ZF4qIJJHiQf//R6YP9hwYbVgudZAgHzDXfHNv/3GmAce3tJsXqxr6dK+uRZJuYEqqCKKXZThhbgyr3pSwkhh12cKbmX9OzspULdRIlz+81X346s9Ps5Z8CUhYJWG92qYH8BiX0Jbc5RqSnugpdH5ptuzI8xH8B7AM6DsVz8iAAAAAASUVORK5CYII=");
+      if (!m) return;
       try {
         const c = D.createElement('canvas');
         c.width = c.height = N;
-        const g = c.getContext('2d'),
-          a = art.naturalWidth > 300 ? [57, 36] : [44, 122];
-        g.drawImage(art, -a[0], -a[1]);
+        const g = c.getContext('2d');
+        g.drawImage(m, 0, 0);
         const d8 = g.getImageData(0, 0, N, N).data;
         seen = new Uint8Array(N * N);
         for (let i = 0; i < seen.length; i++) seen[i] = d8[i * 4] > 127 ? 1 : 0;
@@ -2690,8 +3343,8 @@ class Site {
         }
       });
       clipIn(cut, k.films[0]);
-      clip(vids[0], wide);
-      clipIn(vids[0], k.films[1]);
+      clip(vids[1], wide);
+      clipIn(vids[1], k.films[1]);
       k.pics.forEach(([u, kb]) =>
         add(kb, (set) => {
           load(u).then(() => set(1));
@@ -2741,7 +3394,7 @@ class Site {
       landed();
       fly(1);
       world.style.visibility = 'hidden';
-      pick(0, true);
+      pick(Math.max(0, L.findIndex((g) => g.id === this.opts.start)), true);
     } else {
       live.textContent = 'Loading';
       wait();

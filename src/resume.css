@@ -1,0 +1,41 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #ffffff; color: #000000; font: 400 1.0625rem/1.55 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #000000; outline-offset: 3px; }
+h1, h2, p { margin: 0; }
+.sheet { max-width: 60rem; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px) 72px; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 76px; }
+.bar a:first-child { display: flex; align-items: center; min-height: 44px; }
+.get { display: flex; align-items: center; min-height: 48px; padding: 0 20px; background: #000000; color: #ffffff; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; transition: transform 0.09s; }
+.get:active { transform: scale(0.97); }
+h1 { margin-top: clamp(20px, 5vw, 44px); font-size: clamp(3rem, 12.2vw, 6.25rem); line-height: 0.9; font-weight: 900; letter-spacing: -0.05em; }
+.line { margin-top: clamp(16px, 2.4vw, 24px); max-width: 34ch; font-size: clamp(1.2rem, 2.6vw, 1.5rem); line-height: 1.32; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+.reach { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 16px; }
+.reach > * { padding: 4px 0; overflow-wrap: anywhere; }
+section { margin-top: clamp(34px, 6vw, 52px); padding-top: 14px; border-top: 2px solid #000000; }
+h2 { font-size: 1.35rem; line-height: 1.2; font-weight: 800; letter-spacing: -0.03em; }
+section p { max-width: 66ch; text-wrap: pretty; }
+section p + p { margin-top: 18px; }
+section b { font-weight: 800; letter-spacing: -0.02em; }
+section div { margin-top: 12px; }
+@media (min-width: 760px) {
+  section { display: grid; grid-template-columns: 10.5rem 1fr; }
+  section div { margin-top: 0; }
+}
+@page { size: A4; margin: 13mm 16mm 12mm; }
+@media print {
+  body { font-size: 10.6pt; line-height: 1.43; }
+  .sheet { max-width: none; padding: 0; }
+  .bar { display: none; }
+  h1 { margin: 0; font-size: 38pt; }
+  .line { max-width: none; margin-top: 9pt; font-size: 12.5pt; }
+  .reach { margin-top: 5pt; gap: 0 14pt; }
+  .reach > * { padding: 1pt 0; }
+  section { display: block; margin-top: 13pt; padding-top: 6pt; border-top-width: 1.2pt; break-inside: avoid; }
+  h2 { font-size: 13pt; }
+  section div { margin-top: 4pt; }
+  section p { max-width: none; }
+  section p + p { margin-top: 6pt; }
+}

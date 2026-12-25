@@ -16,8 +16,11 @@ body {
   overflow: hidden;
   background: #000000;
   color: #ffffff;
+  /* site.js, fit: how far words may follow a phone's bigger text, and what cancels it for the headline */
+  --type: 1;
+  --fixed: 1;
   font-family: 'Schibsted Grotesk', system-ui, sans-serif;
-  font-size: 16px;
+  font-size: calc(16px * var(--type));
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
@@ -98,11 +101,11 @@ body {
     padding: 20px;
     background: #000000;
     text-align: center;
-    font-size: 15px;
+    font-size: calc(15px * var(--type));
   }
   .app .turn b {
     font-weight: 900;
-    font-size: min(11vw, 18vh, 56px);
+    font-size: calc(min(11vw, 18vh, 56px) * var(--fixed));
     line-height: 0.95;
     letter-spacing: -0.045em;
   }
@@ -114,11 +117,19 @@ body {
   overflow: hidden;
   clip-path: inset(50%);
 }
+.app .ruler {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+  font-size: 100px;
+  line-height: 1;
+}
 .app .stage {
   background: #000000;
   color: #ffffff;
   --tile: calc((100cqw - 24px - 40px) / 6);
-  --vh: clamp(150px, calc(100cqh - 482px), 56.3cqw);
 }
 .app .px {
   image-rendering: pixelated;
@@ -154,17 +165,18 @@ body {
   position: absolute;
   left: 14px;
   right: 0;
-  bottom: 92px;
+  bottom: calc(114px + var(--who, 48px));
   font-weight: 900;
-  font-size: min(21.8cqw, 17.4cqh);
+  --hs: min(24.8cqw, 22cqh);
+  font-size: calc(var(--hs) * var(--fixed));
   line-height: 0.87;
-  letter-spacing: -0.05em;
+  letter-spacing: calc(var(--hs) * -0.05);
 }
 .app .say .l {
   display: block;
   overflow: hidden;
-  padding: 0.06em 0 0.17em;
-  margin: -0.06em 0 -0.17em;
+  padding: calc(var(--hs) * 0.06) 0 calc(var(--hs) * 0.17);
+  margin: calc(var(--hs) * -0.06) 0 calc(var(--hs) * -0.17);
 }
 .app .say .l b {
   display: inline-block;
@@ -173,11 +185,24 @@ body {
 }
 .app .stop {
   display: inline-block;
-  width: 0.205em;
-  height: 0.205em;
+  width: calc(var(--hs) * 0.205);
+  height: calc(var(--hs) * 0.205);
   border-radius: 50%;
   background: currentColor;
-  margin-left: 0.055em;
+  margin-left: calc(var(--hs) * 0.055);
+}
+.app .who {
+  position: absolute;
+  z-index: 2;
+  left: 16px;
+  right: 16px;
+  bottom: 98px;
+  margin: 0;
+  font-size: calc(18px * var(--type));
+  line-height: 1.34;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+  text-wrap: pretty;
 }
 .app .cover .nm0 {
   position: absolute;
@@ -186,7 +211,7 @@ body {
   height: 52px;
   display: flex;
   align-items: center;
-  font-size: 15px;
+  font-size: calc(15px * var(--type));
   font-weight: 500;
   letter-spacing: -0.01em;
   color: #ffffff;
@@ -198,7 +223,7 @@ body {
   top: 0;
   height: 52px;
   padding: 0 10px;
-  font-size: 15px;
+  font-size: calc(15px * var(--type));
   font-weight: 500;
   letter-spacing: -0.01em;
   color: #ffffff;
@@ -214,7 +239,7 @@ body {
   background: #ffffff;
   color: #000000;
   font-weight: 900;
-  font-size: 20px;
+  font-size: calc(20px * var(--type));
   letter-spacing: -0.02em;
   display: grid;
   place-items: center;
@@ -239,8 +264,18 @@ body {
 }
 
 /* loading: the button fills up while the pixel world comes up inside a circle. The circle then drops into place as the full stop */
-.app.booting .say {
+.app.booting .say,
+.app.booting .who {
   visibility: hidden;
+}
+.app:not(.booting) .who {
+  animation: who 0.5s 0.3s backwards;
+}
+@keyframes who {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 .app .press .t0 {
   display: none;
@@ -310,35 +345,34 @@ body {
   max-width: none;
   image-rendering: pixelated;
 }
-.app .wide .say .r {
-  display: block;
-  white-space: nowrap;
-}
-.app .wide .say .l {
-  display: inline-block;
-  vertical-align: top;
-}
 .app .wide .say {
   left: 30px;
-  bottom: 112px;
-  font-size: min(14.4cqw, 33cqh);
+  bottom: calc(136px + var(--who, 30px));
+  --hs: min(17cqw, calc((100cqh - 240px) / 1.76));
+}
+.app .wide .who {
+  left: 38px;
+  right: auto;
+  max-width: 34em;
+  bottom: 110px;
+  font-size: calc(min(1.75cqw, 3.4cqh, 28px) * var(--type));
 }
 .app .wide .cover .nm0 {
   left: 36px;
   height: 64px;
-  font-size: 17px;
+  font-size: calc(17px * var(--type));
 }
 .app .wide .snd0 {
   right: 26px;
   height: 64px;
-  font-size: 17px;
+  font-size: calc(17px * var(--type));
 }
 .app .wide .press {
   left: 36px;
   bottom: 30px;
   height: 58px;
   padding: 0 26px;
-  font-size: 23px;
+  font-size: calc(23px * var(--type));
 }
 .app .wide .press .t1 {
   display: none;
@@ -359,6 +393,11 @@ body {
   inset: 0;
   display: flex;
   flex-direction: column;
+  /* the picture: what the screen can spare, less what bigger text needs (site.js, fit) */
+  --pic: clamp(150px, calc(100cqh - 482px), 56.3cqw);
+  --vh: calc(var(--pic) - var(--less, 0px));
+  /* the buttons keep one place, so your thumb never has to look for them */
+  --rest: max(8px, calc((100cqh - var(--pic) - 467px) / 2));
 }
 .app .top {
   height: 44px;
@@ -367,7 +406,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 0 4px 0 14px;
-  font-size: 15px;
+  font-size: calc(15px * var(--type));
   font-weight: 500;
 }
 .app .top button {
@@ -403,11 +442,30 @@ body {
 .app .view video {
   visibility: hidden;
 }
-.app .view.demo video {
-  object-fit: contain;
+.app .view .film {
+  top: 0;
   height: 100%;
   aspect-ratio: auto;
+  transform: none;
+  object-position: 50% 0;
   background: #000000;
+}
+.app .stage:not(.wide) .film {
+  /* never cut more than a fifth off a tall demo: on a short phone the screen gets narrower instead */
+  left: 50%;
+  width: min(100%, calc(var(--bh, 0px) * 0.92));
+  transform: translateX(-50%);
+}
+.app .wide .view .film {
+  object-fit: contain;
+}
+/* his photo in its room, and the seats in the last slot */
+.app .view .hero {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  transform-origin: 0 0;
 }
 .app .box {
   position: relative;
@@ -415,7 +473,7 @@ body {
   display: flex;
   flex-direction: column;
   margin: -26px 12px 0;
-  height: 98px;
+  height: var(--box, 98px);
   background: #000000;
   border: 2px solid #ffffff;
   padding: 10px 14px;
@@ -423,7 +481,7 @@ body {
 }
 .app .box h2 {
   font-weight: 900;
-  font-size: 20px;
+  font-size: calc(20px * var(--type));
   line-height: 1.1;
   letter-spacing: -0.03em;
   display: flex;
@@ -433,28 +491,15 @@ body {
 }
 .app .box h2 small {
   font-weight: 500;
-  font-size: 14px;
+  font-size: calc(14px * var(--type));
   letter-spacing: -0.01em;
   color: #b4b4b4;
   line-height: 22px;
 }
 .app .box p {
   margin-top: 5px;
-  font-size: 15.5px;
+  font-size: calc(15.5px * var(--type));
   line-height: 1.32;
-}
-.app .box .mk {
-  margin-top: auto;
-  font-size: 14px;
-  letter-spacing: -0.01em;
-  color: #b4b4b4;
-  white-space: nowrap;
-}
-.app .box .mk:empty {
-  display: none;
-}
-.app .box .mk::before {
-  content: attr(data-k);
 }
 .app .box .full {
   visibility: hidden;
@@ -468,12 +513,6 @@ body {
 .app .menu.info .box {
   height: auto;
   min-height: 118px;
-}
-.app .menu.info .box .mk {
-  padding-top: 7px;
-}
-.app .facts .mw {
-  display: none;
 }
 .app .grid {
   position: relative;
@@ -576,31 +615,155 @@ body {
 }
 .app .menu.info .facts {
   display: block;
+  padding-top: 8px;
 }
 .app .facts dl {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, auto);
   gap: 0 10px;
-  padding: 0 2px 8px;
+  padding: 0 2px 7px;
 }
 .app .facts dt {
-  font-size: 13px;
+  font-size: calc(13px * var(--type));
   color: #b4b4b4;
 }
 .app .facts dd {
-  font-size: 15.5px;
+  font-size: calc(15.5px * var(--type));
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
+}
+.app .menu.lean:not(.stk) .facts dl {
+  display: none;
+}
+/* the tech stack, once someone asks for it: the name, then what it does here */
+.app .menu.stk .facts dl {
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px 14px;
+  align-items: baseline;
+  padding: 5px 2px 14px;
+}
+.app .menu.stk .facts dt {
+  font-size: calc(16px * var(--type));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #ffffff;
+}
+.app .menu.stk .facts dd {
+  font-size: calc(14.5px * var(--type));
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: #b4b4b4;
+}
+.app .menu.stk .facts dl > * {
+  animation: arrive 1ms steps(1) backwards;
+}
+@keyframes arrive {
+  from {
+    visibility: hidden;
+  }
+}
+
+/* the demo: the screen grows over the words and the choices, and the text box rides on its lower edge */
+.app .menu.demo .view {
+  position: absolute;
+  grid-area: auto;
+  z-index: 6;
+  left: var(--bl);
+  top: var(--bt);
+  width: var(--bw);
+  height: var(--bh);
+  cursor: pointer;
+}
+.app .menu.demo .top {
+  margin-bottom: var(--vh);
+}
+.app .menu.demo .facts {
+  visibility: hidden;
+  transition: visibility 0s 0.4s;
+}
+.app .menu.told .box {
+  visibility: hidden;
+}
+.app .menu.demo.shut .facts {
+  visibility: visible;
+  transition: none;
+}
+.app .sub {
+  display: none;
+  position: absolute;
+  z-index: 7;
+  left: 12px;
+  right: 12px;
+  bottom: calc(100% - var(--low));
+  background: #000000;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 4px #000000;
+  padding: 9px 14px 12px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.app .menu.told .sub {
+  display: block;
+}
+.app .menu.shut .sub > * {
+  visibility: hidden;
+}
+.app .sub p {
+  position: relative;
+  font-size: calc(15.5px * var(--type));
+  line-height: 1.32;
+}
+.app .sub .full {
+  visibility: hidden;
+}
+.app .sub .typed {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+}
+.app .pips {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 5px;
+  margin-top: 9px;
+}
+.app .pips i {
+  height: 3px;
+  background: linear-gradient(#ffffff, #ffffff) 0 0 / calc(var(--p, 0) * 100%) 100% no-repeat #4a4a4a;
+}
+.app .ab small {
+  display: none;
+}
+.app .menu.demo .ab button {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  font-size: calc(21px * var(--type));
+  line-height: 1.05;
+}
+.app .menu.demo .ab small {
+  display: block;
+  font-size: calc(12px * var(--type));
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.app .menu.demo .dpad .u,
+.app .menu.demo .dpad .d {
+  opacity: 0.22;
 }
 .app .opts {
   display: grid;
 }
 .app .opt {
   position: relative;
-  height: 40px;
+  height: 38px;
   padding-left: 30px;
-  font-size: 17px;
+  font-size: calc(17px * var(--type));
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #ffffff;
@@ -628,22 +791,53 @@ body {
 }
 
 /* short phones: a smaller picture, and the three facts step aside. Very narrow ones: smaller text.
-   Tablets on their side and very short laptops: an open project shows what it was made with, the three facts were on the page before */
+   Small laptops: the three facts were on the page before, so an open project leaves them out */
 @container (max-height:600px) and (max-width:859px) {
   .app .menu {
-    --vh: clamp(76px, calc(100cqh - 424px), 56.3cqw);
+    --pic: clamp(76px, calc(100cqh - 424px), 56.3cqw);
+    --rest: max(8px, calc((100cqh - var(--pic) - 402px) / 2));
   }
-  .app .menu.info .facts dl {
+  .app .menu.info:not(.stk) .facts dl {
     display: none;
   }
+  .app .menu.stk .facts dl {
+    gap: 6px 14px;
+    padding: 2px 2px 9px;
+  }
+  .app .menu.stk .facts dt {
+    font-size: calc(15px * var(--type));
+  }
+  .app .menu.stk .facts dd {
+    font-size: calc(13.5px * var(--type));
+  }
 }
-@container (min-width:860px) and (max-height:590px) {
-  .app .wide .menu.info .facts dl:has(.mw) div:not(.mw) {
+@container (max-width:345px) {
+  .app .menu.stk .facts dl {
+    column-gap: 11px;
+  }
+  .app .menu.stk .facts dt {
+    font-size: calc(14px * var(--type));
+  }
+  .app .menu.stk .facts dd {
+    font-size: calc(13px * var(--type));
+  }
+}
+@container (min-width:860px) and (max-height:620px) {
+  .app .wide .menu.info:not(.stk) .facts dl {
     display: none;
   }
 }
 @container (min-width:860px) and (max-width:1239px) {
-  .app .wide .menu.info .facts dl:has(.mw) div:not(.mw) {
+  .app .wide .menu.info:not(.stk) .facts dl,
+  .app .wide .menu.stk .box p {
+    display: none;
+  }
+  .app .stage.wide .opt {
+    height: min(48px, 6.2cqh);
+  }
+}
+@container (min-width:860px) and (max-height:540px) {
+  .app .wide .menu.stk .box p {
     display: none;
   }
 }
@@ -660,23 +854,12 @@ body {
 }
 @container (max-width:345px) {
   .app .box p {
-    font-size: 14px;
+    font-size: calc(14px * var(--type));
   }
   .app .box h2 small {
-    font-size: 13px;
+    font-size: calc(13px * var(--type));
   }
 }
-@container (max-width:380px) {
-  .app .box .mk {
-    font-size: 13px;
-  }
-}
-@container (max-width:345px) {
-  .app .box .mk::before {
-    content: none;
-  }
-}
-
 /* filter keys: they stay down until you press them again */
 .app .flt {
   flex: none;
@@ -707,7 +890,7 @@ body {
   border-radius: 8px;
   background: #000000;
   color: #ffffff;
-  font-size: 16px;
+  font-size: calc(16px * var(--type));
   font-weight: 700;
   letter-spacing: -0.02em;
   box-shadow:
@@ -750,9 +933,9 @@ body {
   flex: 1;
   min-height: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  padding: 0 18px 6px 14px;
+  padding: 0 18px var(--rest) 14px;
   touch-action: none;
   -webkit-touch-callout: none;
 }
@@ -835,7 +1018,7 @@ body {
   background: #ffffff;
   color: #000000;
   font-weight: 900;
-  font-size: 24px;
+  font-size: calc(24px * var(--type));
   text-align: center;
   letter-spacing: -0.02em;
   transition:
@@ -884,7 +1067,7 @@ body {
   .app .ab button {
     width: 60px;
     height: 60px;
-    font-size: 22px;
+    font-size: calc(22px * var(--type));
   }
   .app .opt {
     height: 36px;
@@ -941,7 +1124,7 @@ body {
   grid-column: 1;
   height: 68px;
   padding: 0;
-  font-size: 17px;
+  font-size: calc(17px * var(--type));
 }
 .app .wide .flt,
 .app .wide .menu.info .flt {
@@ -965,7 +1148,7 @@ body {
 .app .wide .fk span {
   height: 36px;
   padding: 0 17px;
-  font-size: 17px;
+  font-size: calc(17px * var(--type));
 }
 .app .wide .top .snd {
   display: none;
@@ -1015,21 +1198,21 @@ body {
 }
 .app .wide .box h2 {
   display: block;
-  font-size: min(4.1cqw, 9cqh, 88px);
+  font-size: calc(min(4.1cqw, 9cqh, 88px) * var(--type));
   line-height: 0.95;
   letter-spacing: -0.045em;
   white-space: normal;
 }
 .app .wide .box h2 small {
   display: block;
-  font-size: 17px;
+  font-size: calc(17px * var(--type));
   line-height: 1.3;
   margin-top: 12px;
   letter-spacing: -0.01em;
 }
 .app .wide .box p {
   margin-top: 16px;
-  font-size: min(1.75cqw, 3.7cqh, 33px);
+  font-size: calc(min(1.75cqw, 3.7cqh, 33px) * var(--type));
   line-height: 1.36;
 }
 .app .wide .box .typed {
@@ -1040,7 +1223,7 @@ body {
   display: none;
 }
 .app .wide .menu.info .box p {
-  font-size: min(1.45cqw, 3.1cqh, 27px);
+  font-size: calc(min(1.45cqw, 3.1cqh, 27px) * var(--type));
   line-height: 1.42;
 }
 .app .wide .grid,
@@ -1083,27 +1266,15 @@ body {
   flex: none;
 }
 .app .wide .facts dl {
+  grid-template-columns: repeat(3, 1fr);
   padding: 0 0 14px;
   gap: 0 18px;
 }
-.app .wide .facts .mw {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  grid-column: 1/-1;
-  margin-top: 10px;
-}
-.app .wide .facts .mw dt {
-  flex: none;
-}
-.app .wide .box .mk {
-  display: none;
-}
 .app .wide .facts dt {
-  font-size: max(15px, 0.95cqw);
+  font-size: calc(max(15px, 0.95cqw) * var(--type));
 }
 .app .wide .facts dd {
-  font-size: max(18px, 1.2cqw);
+  font-size: calc(max(18px, 1.2cqw) * var(--type));
 }
 .app .wide .menu:not(.info) .facts {
   display: block;
@@ -1116,7 +1287,7 @@ body {
 }
 .app .wide .opt {
   height: min(56px, 6.5cqh);
-  font-size: max(19px, 1.25cqw);
+  font-size: calc(max(19px, 1.25cqw) * var(--type));
   padding-left: 34px;
 }
 .app .wide .pad {
@@ -1129,7 +1300,7 @@ body {
   grid-column: 1/-1;
   grid-row: 4;
   align-self: center;
-  font-size: 15px;
+  font-size: calc(15px * var(--type));
   color: #b4b4b4;
 }
 .app .keys .k {
@@ -1150,7 +1321,7 @@ body {
   background: #ffffff;
   color: #000000;
   font:
-    700 14px/1 'Schibsted Grotesk',
+    700 calc(14px * var(--type)) / 1 'Schibsted Grotesk',
     sans-serif;
   box-shadow: 0 4px 0 #8c8c8c;
   transform: translateY(-4px);
@@ -1162,4 +1333,41 @@ body {
 .app .keys kbd.dn {
   transform: none;
   box-shadow: 0 0 0 #8c8c8c;
+}
+.app .wide .menu.demo .top {
+  margin-bottom: 0;
+}
+.app .wide .menu.demo .top,
+.app .wide .menu.demo .side,
+.app .wide .menu.demo .flt,
+.app .wide .menu.demo .grid {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.22s,
+    visibility 0s 0.22s;
+}
+.app .wide .menu.demo.shut .top,
+.app .wide .menu.demo.shut .side,
+.app .wide .menu.demo.shut .flt,
+.app .wide .menu.demo.shut .grid {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s;
+}
+.app .menu.demo .keys .up {
+  display: none;
+}
+.app .wide .menu.stk .facts dl {
+  gap: clamp(4px, calc((100cqh - 480px) * 0.07), 13px) 26px;
+  padding: 0 0 clamp(8px, calc((100cqh - 480px) * 0.1), 18px);
+}
+.app .wide .menu.stk .facts dt {
+  font-size: calc(clamp(15.5px, 2.75cqh, max(18px, 1.2cqw)) * var(--type));
+}
+.app .wide .menu.stk .facts dd {
+  font-size: calc(clamp(14px, 2.45cqh, max(16px, 1.05cqw)) * var(--type));
+}
+.app .wide .opt {
+  height: min(56px, 6.2cqh);
 }
